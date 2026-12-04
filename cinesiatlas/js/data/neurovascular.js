@@ -12,7 +12,7 @@
       tipo: 'nervo',
       latim: 'Plexus brachialis',
       origem: 'Ramos anteriores dos nervos espinais C5–T1, que são as raízes do plexo',
-      trajeto: 'Sai do pescoço entre os escalenos anterior e médio, junto com a artéria subclávia. Passa por trás da clavícula, por cima da primeira costela, e entra na axila por baixo do peitoral menor. No caminho, as cinco raízes se reorganizam em três troncos e depois em três fascículos, dispostos em volta da artéria axilar.',
+      trajeto: 'Sai do pescoço entre os escalenos anterior e médio, junto com a artéria subclávia. Passa por trás da clavícula, por cima da primeira costela, e entra na axila, onde segue por trás do peitoral menor. No caminho, as cinco raízes formam três troncos, que se dividem e se reagrupam em três fascículos, dispostos em volta da artéria axilar.',
       supre: 'Dá a inervação motora de quase todos os músculos do ombro e de todos os do braço, do antebraço e da mão (o trapézio é exceção: nervo acessório), além da maior parte da sensibilidade do membro superior. Seus ramos terminais são os nervos musculocutâneo, axilar, radial, mediano e ulnar.',
       relevancia: 'Atravessa três passagens estreitas: entre os escalenos, entre a clavícula e a primeira costela e sob o peitoral menor. Braço mantido acima da cabeça por muito tempo ou alça pesada de mochila sobre o ombro podem dar formigamento passageiro na mão. Por isso rolo e bolinha não vão na fossa acima da clavícula nem no fundo da axila.',
       /* Músculos dos ramos colaterais e dos nervos axilar e musculocutâneo; mediano, ulnar e radial têm ficha própria. */
@@ -61,7 +61,7 @@
       origem: 'Plexo lombar, raízes L2–L4',
       trajeto: 'Forma-se dentro do psoas maior, sai pela borda lateral dele e desce no sulco entre o psoas e o ilíaco. Passa por baixo do ligamento inguinal, lateralmente à artéria femoral, e logo abaixo, no trígono femoral, abre-se em vários ramos. O mais longo, o nervo safeno, acompanha os vasos no canal dos adutores e desce pela face medial da perna até o pé.',
       supre: 'Motor: ilíaco, pectíneo, sartório e quadríceps femoral. Sensitivo: frente e parte medial da coxa e, pelo nervo safeno, face medial do joelho, da perna e do tornozelo.',
-      relevancia: 'É o nervo do quadríceps: estende o joelho e freia a descida no agachamento e na escada. O reflexo patelar, o do martelinho logo abaixo da patela, testa esse nervo e as raízes L3–L4. Na virilha, a ordem de fora para dentro é nervo, artéria e veia femorais.',
+      relevancia: 'É o nervo do quadríceps, o músculo que estende o joelho e freia a descida no agachamento e na escada. O reflexo patelar, o do martelinho logo abaixo da patela, testa esse nervo e as raízes L3–L4. Na virilha, a ordem de fora para dentro é nervo, artéria e veia femorais.',
       estruturas: ['iliaco', 'pectineo', 'sartorio', 'reto-femoral', 'vasto-lateral', 'vasto-medial', 'vasto-intermedio']
     },
     {
@@ -83,7 +83,7 @@
       origem: 'Ramo terminal maior do nervo isquiático (plexo sacral), raízes L4–S3',
       trajeto: 'Atravessa o meio da fossa poplítea, atrás do joelho, mais superficial que os vasos poplíteos, e mergulha sob o arco tendíneo do sóleo. Desce pela parte profunda da panturrilha junto à artéria tibial posterior, contorna o maléolo medial por trás, dentro do túnel do tarso, e se divide em nervos plantar medial e plantar lateral.',
       supre: 'Motor: todos os músculos posteriores da perna (gastrocnêmio, sóleo, plantar, poplíteo, tibial posterior e flexores longos dos dedos e do hálux) e os músculos da planta do pé. Sensitivo: calcanhar e planta do pé; ajuda a formar o nervo sural, da parte de trás da perna e da borda lateral do pé.',
-      relevancia: 'É o nervo da panturrilha e da impulsão: é ele que comanda a subida na ponta dos pés. O reflexo aquileu, o do martelinho no tendão do calcâneo, testa esse nervo e principalmente a raiz S1. O túnel do tarso, atrás do maléolo medial, é o ponto mais estreito do trajeto: ali ele passa junto com tendões e vasos.',
+      relevancia: 'É o nervo da panturrilha e da impulsão: é ele que comanda a subida na ponta dos pés. O reflexo aquileu, o do martelinho no tendão do calcâneo, testa esse nervo e principalmente a raiz S1. O túnel do tarso, atrás do maléolo medial, é o ponto estreito mais conhecido do trajeto: ali ele passa junto com tendões e vasos.',
       estruturas: ['gastrocnemio', 'soleo', 'popliteo', 'tibial-posterior', 'flexores-longos-dos-dedos', 'intrinsecos-do-pe']
     },
     {
@@ -92,9 +92,9 @@
       tipo: 'nervo',
       latim: 'Nervus fibularis communis',
       origem: 'Ramo terminal menor do nervo isquiático (plexo sacral), raízes L4–S2',
-      trajeto: 'Segue a borda medial do tendão do bíceps femoral, na margem lateral da fossa poplítea, e contorna o colo da fíbula, logo abaixo da cabeça desse osso. Ali, sob o fibular longo, divide-se em nervo fibular superficial, que desce pelo compartimento lateral da perna, e nervo fibular profundo, que desce pelo compartimento anterior junto à artéria tibial anterior.',
+      trajeto: 'Segue a borda medial do tendão do bíceps femoral, na margem lateral da fossa poplítea, e passa por trás da cabeça da fíbula, coberto só por pele e fáscia. Contorna então o colo desse osso por baixo do fibular longo e ali se divide em nervo fibular superficial, que desce pelo compartimento lateral da perna, e nervo fibular profundo, que desce pelo compartimento anterior junto à artéria tibial anterior.',
       supre: 'Motor: fibulares longo e curto (ramo superficial); tibial anterior, extensores longos dos dedos e do hálux, fibular terceiro e extensores curtos do pé (ramo profundo). Na coxa, a parte fibular do isquiático inerva a cabeça curta do bíceps femoral. Sensitivo: face lateral da perna e dorso do pé.',
-      relevancia: 'No colo da fíbula fica entre a pele e o osso, sem músculo por cima: é o ponto mais exposto dos nervos do membro inferior. Cruzar as pernas por muito tempo ou apoiar a lateral do joelho em algo duro costuma dar formigamento no dorso do pé. É o nervo que levanta a ponta do pé para ela não arrastar no chão durante o passo.',
+      relevancia: 'Junto à cabeça e ao colo da fíbula, antes de entrar sob o fibular longo, fica entre a pele e o osso: é o ponto mais exposto dos nervos do membro inferior. Cruzar as pernas por muito tempo ou apoiar a lateral do joelho em algo duro costuma dar formigamento no dorso do pé. Comanda os músculos que levantam a ponta do pé, para ela não arrastar no chão durante o passo.',
       estruturas: ['tibial-anterior', 'extensores-longos-dos-dedos', 'fibulares', 'biceps-femoral']
     },
 
@@ -106,7 +106,7 @@
       latim: 'Aorta',
       origem: 'Ventrículo esquerdo do coração, de onde sai pela valva da aorta',
       trajeto: 'Sai do coração subindo atrás do esterno, faz o arco da aorta atrás do manúbrio (a parte de cima do esterno), curvando-se para trás e para a esquerda, e desce encostada na coluna torácica. Passa por trás do diafragma na altura de T12, segue à frente da coluna lombar e termina em L4, na altura do topo das cristas ilíacas, perto do umbigo, onde se divide nas duas artérias ilíacas comuns.',
-      supre: 'Distribui sangue oxigenado para o corpo todo. Do arco saem os ramos para a cabeça e os braços. Da parte descendente saem os ramos para as vísceras e as artérias intercostais posteriores e lombares, que irrigam a parede do tronco, o diafragma e os músculos das costas.',
+      supre: 'Distribui sangue oxigenado para o corpo todo. Do arco saem os ramos para a cabeça e os braços. Da parte descendente saem os ramos para as vísceras, as artérias frênicas, que irrigam o diafragma, e as artérias intercostais posteriores e lombares, que irrigam a parede do tronco e os músculos das costas.',
       relevancia: 'É a maior artéria do corpo: tem cerca de 3 cm de diâmetro na saída do coração e 2 cm no abdome. A parede elástica estica a cada batimento e recolhe em seguida, o que mantém o sangue correndo entre um batimento e outro. Como ela passa por trás do diafragma, e não por dentro dele, a respiração não a aperta.',
       estruturas: ['intercostais', 'diafragma', 'eretores-da-espinha', 'multifidos', 'quadrado-do-lombo', 'psoas-maior']
     },
@@ -141,7 +141,7 @@
       latim: 'Arteria brachialis',
       origem: 'Continuação da artéria axilar, a partir da borda inferior do redondo maior',
       trajeto: 'Desce pela face medial do braço, no sulco entre o bíceps e o tríceps, acompanhada pelo nervo mediano. Passa para a frente do cotovelo, medialmente ao tendão do bíceps e por baixo da aponeurose bicipital, e se divide em artérias radial e ulnar na altura do colo do rádio.',
-      supre: 'Irriga os músculos do braço. Ramos diretos vão para o bíceps braquial, o braquial e o coracobraquial. A artéria braquial profunda, que acompanha o nervo radial, vai para o tríceps. Dá também a artéria nutrícia do úmero e os ramos que formam a rede arterial em volta do cotovelo.',
+      supre: 'Irriga os músculos do braço. Ramos diretos vão para o bíceps braquial, o braquial e o coracobraquial. A artéria profunda do braço (braquial profunda), que acompanha o nervo radial, vai para o tríceps. Dá também a artéria nutrícia do úmero e os ramos que formam a rede arterial em volta do cotovelo.',
       relevancia: 'É a artéria usada para medir a pressão: o manguito do aparelho a comprime contra o úmero e o estetoscópio fica na dobra do cotovelo, medialmente ao tendão do bíceps. O pulso braquial se sente nesse mesmo ponto ou na face medial do braço, no sulco entre o bíceps e o tríceps.',
       estruturas: ['biceps-braquial', 'braquial', 'triceps-braquial']
     },
@@ -151,9 +151,9 @@
       tipo: 'arteria',
       latim: 'Arteria radialis et arteria ulnaris',
       origem: 'Ramos terminais da artéria braquial, na fossa cubital, na altura do colo do rádio',
-      trajeto: 'A radial desce pelo lado do polegar, sob o braquiorradial, fica superficial no punho, entre o tendão do flexor radial do carpo e o rádio, cruza a tabaqueira anatômica e volta à palma entre o primeiro e o segundo metacarpais. A ulnar desce pelo lado do dedo mínimo, sob o flexor ulnar do carpo e junto ao nervo ulnar, e entra na mão ao lado do pisiforme, por fora do túnel do carpo.',
+      trajeto: 'A radial desce pelo lado do polegar, sob o braquiorradial, fica superficial no punho, sobre o rádio, lateralmente ao tendão do flexor radial do carpo, cruza a tabaqueira anatômica e volta à palma entre o primeiro e o segundo metacarpais. A ulnar desce pelo lado do dedo mínimo, sob o flexor ulnar do carpo e junto ao nervo ulnar, e entra na mão ao lado do pisiforme, por fora do túnel do carpo.',
       supre: 'Irrigam os músculos do antebraço e a mão. A ulnar dá as artérias interósseas, que suprem os flexores profundos e os extensores. Na palma, as duas se unem em dois arcos: o superficial, formado principalmente pela ulnar, e o profundo, principalmente pela radial. Dos arcos saem as artérias dos dedos.',
-      relevancia: 'O pulso radial, o mais usado para contar os batimentos, se sente no punho, do lado do polegar, entre o tendão do flexor radial do carpo e o rádio. Use o indicador e o dedo médio, não o polegar, que tem pulso próprio. Como os arcos da palma se comunicam, a mão costuma receber sangue por duas vias.',
+      relevancia: 'O pulso radial, o mais usado para contar os batimentos, se sente no punho, sobre o rádio, entre o tendão do flexor radial do carpo e a borda do lado do polegar. Use o indicador e o dedo médio, não o polegar, que tem pulso próprio. Como os arcos da palma se comunicam, a mão costuma receber sangue por duas vias.',
       estruturas: ['braquiorradial', 'pronador-redondo', 'flexores-do-antebraco', 'extensores-do-antebraco', 'musculos-tenares', 'musculos-hipotenares']
     },
 
@@ -165,7 +165,7 @@
       latim: 'Arteria iliaca externa et arteria femoralis',
       origem: 'A ilíaca externa nasce da artéria ilíaca comum, à frente da articulação sacroilíaca. A femoral é a continuação dela a partir do ligamento inguinal',
       trajeto: 'A ilíaca externa acompanha a borda medial do psoas maior até o ligamento inguinal. Passa por baixo dele a meio caminho entre a espinha ilíaca anterossuperior e a sínfise púbica e vira femoral. A femoral desce pelo trígono femoral, segue no canal dos adutores, sob o sartório, e atravessa o hiato dos adutores, no adutor magno, onde passa a se chamar poplítea.',
-      supre: 'É a principal via de sangue do membro inferior. Pela artéria femoral profunda, seu maior ramo, irriga quase toda a coxa: quadríceps, adutores e, pelos ramos perfurantes, os isquiotibiais. A ilíaca externa dá ainda a artéria epigástrica inferior, que sobe por trás do reto do abdome.',
+      supre: 'É a principal via de sangue do membro inferior. Pela artéria profunda da coxa (femoral profunda), seu maior ramo, irriga quase toda a coxa: quadríceps, adutores e, pelos ramos perfurantes, os isquiotibiais. A ilíaca externa dá ainda a artéria epigástrica inferior, que sobe por trás do reto do abdome.',
       relevancia: 'O pulso femoral se sente na dobra da virilha, logo abaixo do ligamento inguinal, a meio caminho entre a espinha ilíaca anterossuperior e a sínfise púbica. Ali a artéria é superficial, com a veia do lado de dentro e o nervo do lado de fora. Por isso a virilha é uma região para poupar de pressão forte com rolo ou bolinha.',
       estruturas: ['sartorio', 'reto-femoral', 'vasto-lateral', 'vasto-medial', 'vasto-intermedio', 'pectineo', 'adutor-longo', 'adutor-curto', 'adutor-magno', 'gracil', 'biceps-femoral', 'semitendineo', 'semimembranaceo', 'reto-do-abdome']
     },

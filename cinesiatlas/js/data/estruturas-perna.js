@@ -114,12 +114,12 @@
         'Flexão plantar do tornozelo, fraca',
         'Fibular longo: abaixa o primeiro metatarsal e mantém a base do hálux firme no chão no impulso',
         'Fibular longo: ajuda a sustentar os arcos transverso e longitudinal lateral do pé',
-        'Freiam a inversão brusca: protegem contra a entorse em que a planta do pé vira para dentro',
+        'Freiam a inversão brusca: ajudam a proteger contra a entorse em que a planta do pé vira para dentro',
         'No apoio numa perna só, pressionam a borda interna do pé contra o chão e evitam que a perna caia para dentro'
       ],
       inervacao: { nervo: 'Nervo fibular superficial', raizes: 'L5–S2' },
       articulacoes: ['tornozelo', 'pe'],
-      funcaoSimples: 'Viram a planta do pé para fora e ajudam a apontar o pé. Protegem o tornozelo da torção em que a planta vira para dentro e mantêm a base do dedão firme no chão no impulso.',
+      funcaoSimples: 'Viram a planta do pé para fora e ajudam a apontar o pé. Ajudam a proteger o tornozelo da torção em que a planta vira para dentro e mantêm a base do dedão firme no chão no impulso.',
       relevancia: 'São a principal proteção muscular contra a entorse mais comum do tornozelo, a que vira a planta do pé para dentro. Depois de uma entorse, costumam ficar mais fracos e lentos para reagir, e o equilíbrio numa perna só piora. O fibular curto se prende na base do quinto metatarsal, ponto que costuma doer depois de uma torção forte. O fibular longo cruza a planta e controla o apoio da base do hálux.',
       tendencia: 'variavel',
       tendenciaTexto: 'Depende do pé. Em quem pisa para dentro, com o pé achatado e virado para fora, costumam ficar tensos. Em quem já torceu o tornozelo, costumam estar fracos e lentos para reagir. O apoio numa perna só e a força de virar o pé para fora contra a mão ajudam a diferenciar.',
@@ -130,7 +130,7 @@
         'Pés virados para fora e achatados no agachamento, quando estão tensos'
       ],
       emCasa: {
-        soltar: 'Deitada de lado, rolo ou bolinha na face de fora da perna, entre o joelho e o tornozelo. Não pressione logo abaixo da cabeça da fíbula, onde o nervo fibular comum passa rente ao osso. 30 a 60 s por lado.',
+        soltar: 'Deitada de lado, rolo ou bolinha na parte carnuda da face de fora da perna, entre o joelho e o tornozelo. Não pressione logo abaixo da cabeça da fíbula, onde o nervo fibular comum passa rente ao osso, nem sobre o maléolo. 30 a 60 s por lado.',
         alongar: 'Sentada, cruze a perna, segure o pé e vire a planta para dentro, na direção do teto. 30 a 60 s por lado, sem forçar o tornozelo.',
         ativar: 'Sentada, elástico em volta dos dois pés perto dos dedos, calcanhares no chão: vire a planta de um pé para fora sem girar o joelho. Segure 2 s e volte devagar. 10 a 15 repetições lentas.',
         fortalecer: 'Elevação de calcanhar no degrau apertando a base do hálux contra o degrau, sem deixar o tornozelo abrir para fora. Desça em 3 s, perto da falha. Evolua para uma perna só.'
@@ -150,7 +150,7 @@
         'Cabeça lateral: face lateral do côndilo lateral do fêmur',
         'As duas cabeças também se prendem à cápsula posterior do joelho'
       ],
-      insercao: ['Tuberosidade do calcâneo, pelo tendão do calcâneo (de Aquiles), junto com o sóleo'],
+      insercao: ['Túber do calcâneo, pelo tendão do calcâneo (de Aquiles), junto com o sóleo'],
       acoes: [
         'Flexão plantar do tornozelo, mais forte com o joelho estendido',
         'Flexão do joelho, como auxiliar',
@@ -161,13 +161,13 @@
       inervacao: { nervo: 'Nervo tibial', raizes: 'S1–S2' },
       articulacoes: ['joelho', 'tornozelo'],
       funcaoSimples: 'Aponta o pé para baixo e ajuda a dobrar o joelho. Dá o impulso para andar depressa, correr, saltar e ficar na ponta dos pés.',
-      relevancia: 'Cruza o joelho e o tornozelo, por isso só alonga por completo com o joelho estendido. Comparar a dorsiflexão com o joelho reto e dobrado ajuda a separar o gastrocnêmio do sóleo. Encurtado, limita a dorsiflexão: o calcanhar sobe no agachamento, ou o pé gira para fora e achata para compensar. A cabeça medial é o local típico da distensão em arrancadas.',
+      relevancia: 'Cruza o joelho e o tornozelo, por isso só alonga por completo com o joelho estendido. Comparar a dorsiflexão com o joelho reto e dobrado ajuda a separar o gastrocnêmio do sóleo. Encurtado, limita a dorsiflexão, sobretudo com o joelho estendido: o calcanhar sobe cedo no passo, ou o pé gira para fora e achata para compensar. No fundo do agachamento, com o joelho dobrado, pesa mais o sóleo. A cabeça medial é o local típico da distensão em arrancadas.',
       tendencia: 'prender',
       tendenciaTexto: 'Costuma prender em quem passa muito tempo sentado ou usa salto com frequência. Preso não quer dizer forte: é comum estar encurtado e fraco ao mesmo tempo. Se a dorsiflexão é curta com o joelho estendido e melhora com o joelho dobrado, o limite costuma ser dele.',
       sinais: [
-        'Calcanhar sobe no fundo do agachamento',
-        'Pés giram para fora e o arco achata ao agachar ou caminhar',
-        'Tronco inclina demais à frente no agachamento',
+        'Calcanhar sobe cedo no passo, com o joelho ainda estendido, antes de o corpo passar à frente do pé',
+        'Pés giram para fora e o arco achata ao caminhar',
+        'No alongamento na parede com o joelho estendido, o calcanhar de trás descola cedo',
         'Dorsiflexão menor com o joelho estendido do que com o joelho dobrado'
       ],
       emCasa: {
@@ -191,7 +191,7 @@
         'Linha do músculo sóleo e terço médio da margem medial da tíbia',
         'Arco tendíneo do músculo sóleo, estendido entre a tíbia e a fíbula'
       ],
-      insercao: ['Tuberosidade do calcâneo, pelo tendão do calcâneo (de Aquiles), junto com o gastrocnêmio'],
+      insercao: ['Túber do calcâneo, pelo tendão do calcâneo (de Aquiles), junto com o gastrocnêmio'],
       acoes: [
         'Flexão plantar do tornozelo, em qualquer posição do joelho',
         'Em pé, impede que a tíbia caia para a frente sobre o pé (músculo postural)',
@@ -206,7 +206,7 @@
       tendenciaTexto: 'Costuma prender em quem passa muito tempo sentado ou usa salto com frequência, junto com o gastrocnêmio. Se a dorsiflexão continua curta com o joelho dobrado, o limite costuma estar nele ou na própria articulação. O teste do joelho na parede ajuda a confirmar.',
       sinais: [
         'Calcanhar sobe no fundo do agachamento',
-        'No teste do joelho na parede, o joelho não alcança a parede sem o calcanhar descolar do chão',
+        'No teste do joelho na parede, com o dedão a 10 cm dela, o joelho não encosta sem o calcanhar descolar do chão',
         'Pé gira para fora e o arco achata para ganhar amplitude',
         'Em pé, joelhos empurrados para trás (hiperextensão) quando o tornozelo dobra pouco'
       ],
@@ -359,7 +359,7 @@
         'Aponeurose do sóleo, que se junta por baixo; as fibras musculares do sóleo descem até perto do tornozelo'
       ],
       insercao: [
-        'Parte média da face posterior do calcâneo (tuberosidade do calcâneo)',
+        'Parte média da face posterior do calcâneo (túber do calcâneo)',
         'Uma bolsa sinovial separa o tendão da parte de cima do calcâneo e reduz o atrito'
       ],
       acoes: [
@@ -397,7 +397,7 @@
       grupo: 'Fáscia da planta do pé',
       onde: 'Na planta do pé, logo abaixo da pele e da gordura. É uma faixa fibrosa grossa que vai do calcanhar até a base dos dedos.',
       origem: [
-        'Processo medial da tuberosidade do calcâneo (parte central, a mais espessa)',
+        'Processo medial do túber do calcâneo (parte central, a mais espessa)',
         'As partes medial e lateral, mais finas, cobrem os músculos do hálux e do dedo mínimo'
       ],
       insercao: [
@@ -437,11 +437,11 @@
     {
       id: 'intrinsecos-do-pe',
       nome: 'Músculos intrínsecos do pé',
-      latim: 'Musculi pedis (M. abductor hallucis, M. flexor digitorum brevis, M. quadratus plantae, Mm. lumbricales, Mm. interossei e outros)',
+      latim: 'Musculi pedis (M. abductor hallucis, M. flexor digitorum brevis, M. quadratus plantae, Mm. lumbricales, Mm. interossei et alii)',
       grupo: 'Musculatura intrínseca do pé (4 camadas plantares e dorso)',
       onde: 'Dentro do próprio pé: começam e terminam nele. A maioria fica na planta, em quatro camadas por baixo da fáscia plantar. Dois ficam no dorso (extensores curtos).',
       origem: [
-        '1ª camada (abdutor do hálux, flexor curto dos dedos, abdutor do dedo mínimo): tuberosidade do calcâneo e fáscia plantar',
+        '1ª camada (abdutor do hálux, flexor curto dos dedos, abdutor do dedo mínimo): túber do calcâneo e fáscia plantar',
         '2ª camada: quadrado plantar no calcâneo; lumbricais nos tendões do flexor longo dos dedos',
         '3ª camada (flexor curto do hálux, adutor do hálux, flexor curto do dedo mínimo): cuboide, cuneiforme lateral, bases dos metatarsais e ligamentos da planta',
         '4ª camada (interósseos plantares e dorsais): corpos dos metatarsais',

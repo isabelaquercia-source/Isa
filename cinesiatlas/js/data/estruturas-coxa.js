@@ -10,7 +10,7 @@
       nome: 'Sartório',
       latim: 'Musculus sartorius',
       grupo: 'Compartimento anterior da coxa',
-      onde: 'Cruza a frente da coxa em diagonal, do lado de fora do quadril até a parte de dentro do joelho.',
+      onde: 'Cruza a frente da coxa em diagonal, da ponta de osso na frente do quadril até a parte de dentro do joelho.',
       origem: ['Espinha ilíaca anterossuperior e a incisura logo abaixo dela'],
       insercao: ['Parte superior da face medial da tíbia, pela pata de ganso, à frente do grácil e do semitendíneo'],
       acoes: ['Flexão do quadril', 'Abdução do quadril', 'Rotação lateral do quadril', 'Flexão do joelho', 'Rotação medial da perna com o joelho dobrado'],
@@ -22,7 +22,7 @@
       tendenciaTexto: 'Não tem um padrão fixo. Fica em posição encurtada na cadeira, mas raramente limita o movimento sozinho. Costuma compensar quando os flexores profundos do quadril estão fracos: a coxa abre e gira para fora ao subir.',
       sinais: ['Ao levantar o joelho, a coxa abre e gira para fora em vez de subir reta', 'Dificuldade para levar o tornozelo até o joelho oposto sem ajuda das mãos'],
       emCasa: {
-        soltar: 'Rolo na frente da coxa, em diagonal do lado de fora do quadril até o meio da coxa, com pressão leve, 30 a 60 s. Evite a virilha e a parte de dentro do joelho.',
+        soltar: 'Rolo na frente da coxa, em diagonal, do alto da coxa (logo abaixo da ponta de osso na frente do quadril) até o meio, com pressão leve, 30 a 60 s. Não role sobre o osso, a virilha nem a parte de dentro do joelho.',
         alongar: 'Afundo ajoelhado com o glúteo contraído e a coxa de trás alinhada, sem deixá-la abrir nem girar para fora. 30 a 60 s.',
         ativar: 'Sentada na cadeira, deslize o calcanhar pela canela da outra perna até o joelho, sem ajuda das mãos, e volte devagar. 10 a 15 repetições lentas.',
         fortalecer: 'Elevação do joelho em pé com elástico preso nos pés e subida no degrau, com descida de 3 s, perto da falha.'
@@ -39,7 +39,7 @@
       onde: 'Na frente da coxa, por cima dos vastos, do quadril até o joelho.',
       origem: ['Espinha ilíaca anteroinferior (cabeça reta)', 'Sulco logo acima da margem do acetábulo (cabeça reflexa)'],
       insercao: ['Base da patela, pelo tendão do quadríceps', 'Tuberosidade da tíbia, pelo ligamento da patela'],
-      acoes: ['Extensão do joelho', 'Flexão do quadril', 'Inclina a pelve para a frente quando a coxa está fixa', 'Estabiliza a patela durante o movimento'],
+      acoes: ['Extensão do joelho', 'Flexão do quadril', 'Inclina a pelve para a frente quando a coxa está fixa', 'Freia a flexão do joelho em descidas e aterrissagens, junto com os vastos'],
       inervacao: { nervo: 'Nervo femoral', raizes: 'L2–L4' },
       articulacoes: ['quadril', 'joelho'],
       funcaoSimples: 'Estica o joelho e ajuda a dobrar o quadril. Trabalha ao chutar, subir escada e levantar da cadeira.',
@@ -181,7 +181,7 @@
       emCasa: {
         soltar: 'Deitada de bruços com a perna aberta de lado e o joelho dobrado, rolo sob a parte de dentro da coxa, com pressão moderada, devagar, 30 a 60 s. Pare antes da virilha.',
         alongar: 'Borboleta sentada, com as solas dos pés juntas e a coluna alongada, deixando os joelhos descerem. 30 a 60 s.',
-        ativar: 'Deitada de costas com os joelhos dobrados, aperte uma toalha enrolada ou uma bola entre os joelhos. Isometria de 20 a 40 s.',
+        ativar: 'Deitada de costas com os joelhos dobrados, aperte uma toalha enrolada entre os joelhos. Isometria de 20 a 40 s.',
         fortalecer: 'Deitada de lado, eleve a perna de baixo esticada e desça em 3 s, perto da falha. Depois evolua para a prancha lateral com o joelho de cima apoiado na cadeira e a perna de baixo solta.'
       },
       sinergistas: ['adutor-curto', 'adutor-magno', 'pectineo', 'gracil'],
@@ -222,7 +222,7 @@
       origem: ['Ramo inferior do púbis e ramo do ísquio (parte adutora)', 'Túber isquiático (parte isquiocondilar)'],
       insercao: ['Tuberosidade glútea, linha áspera e linha supracondilar medial do fêmur (parte adutora)', 'Tubérculo do adutor, no côndilo medial do fêmur (parte isquiocondilar)'],
       acoes: ['Adução do quadril', 'Extensão do quadril, sobretudo a partir da posição dobrada (parte isquiocondilar)', 'Auxilia a flexão do quadril (fibras mais anteriores da parte adutora)', 'Estabiliza a pelve sobre a perna de apoio'],
-      inervacao: { nervo: 'Nervo obturatório (parte adutora) e parte tibial do nervo isquiático (parte isquiocondilar)', raizes: 'L2–L4 (obturatório) e L4 (isquiático)' },
+      inervacao: { nervo: 'Nervo obturatório, ramo posterior (parte adutora) e parte tibial do nervo isquiático (parte isquiocondilar)', raizes: 'L2–L4 (obturatório) e L4 (isquiático)' },
       articulacoes: ['quadril'],
       funcaoSimples: 'Fecha a coxa e ajuda a esticar o quadril com força. Trabalha ao sair do fundo do agachamento, subir escada e correr.',
       relevancia: 'Funciona como dois músculos em um: a parte adutora fecha a coxa e a parte isquiocondilar age como um isquiotibial. No fundo do agachamento, é um dos principais extensores do quadril. Entre as duas inserções fica o hiato dos adutores, por onde os vasos femorais passam para trás do joelho.',
@@ -259,7 +259,7 @@
         soltar: 'Deitada de bruços com a perna aberta de lado, rolo sob a parte de dentro da coxa, devagar, 30 a 60 s. Pare antes da virilha e não role sobre a parte de dentro do joelho.',
         alongar: 'Em pé, com as pernas bem afastadas e os pés para a frente, dobre só um joelho e leve o peso para esse lado. A outra perna fica esticada. 30 a 60 s.',
         ativar: 'Deitada de lado, com a perna de cima apoiada à frente, eleve a perna de baixo esticada e segure 2 s. 10 a 15 repetições lentas.',
-        fortalecer: 'Em pé, com um pé sobre uma toalha em piso liso, deslize a perna para o lado e puxe de volta em 3 s. Some a adução com elástico no tornozelo, perto da falha.'
+        fortalecer: 'Em pé, com um pé sobre uma toalha em piso liso, deslize a perna para o lado em 3 s e puxe de volta. Some a adução com elástico no tornozelo, perto da falha.'
       },
       sinergistas: ['adutor-longo', 'adutor-curto', 'adutor-magno', 'sartorio', 'semitendineo'],
       antagonistas: ['gluteo-medio', 'gluteo-minimo', 'tensor-da-fascia-lata', 'vasto-lateral', 'vasto-medial'],
@@ -317,7 +317,7 @@
       },
       sinergistas: ['semimembranaceo', 'biceps-femoral', 'gluteo-maximo', 'gracil', 'sartorio'],
       antagonistas: ['reto-femoral', 'vasto-lateral', 'vasto-medial', 'vasto-intermedio', 'psoas-maior'],
-      curiosidade: 'O nome quer dizer "metade tendão": o ventre muscular termina perto do meio da coxa e o resto do caminho é um tendão em forma de cordão.'
+      curiosidade: 'O nome quer dizer "metade tendão": o ventre muscular termina um pouco abaixo do meio da coxa e o resto do caminho é um tendão em forma de cordão.'
     },
     {
       id: 'semimembranaceo',

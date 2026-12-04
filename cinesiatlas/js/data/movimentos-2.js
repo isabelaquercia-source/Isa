@@ -43,7 +43,7 @@
             'Fêmur aduz e roda para dentro',
             'Arco do pé achata',
             'Pelve cai ou gira junto',
-            'Glúteo não segura o fêmur'
+            'Piora no fundo e no início da subida'
           ],
           porQue: 'O valgo dinâmico do joelho soma adução e rotação medial do quadril com queda do arco do pé. Costuma aparecer quando glúteo médio e glúteo máximo não seguram o fêmur, ou quando o tornozelo dobra pouco e o pé desaba para ganhar amplitude. O joelho, articulação de estabilidade, fica no meio e recebe a torção. Adutores e tensor da fáscia lata mais tensos puxam na mesma direção. O teste ajuda a separar quadril de tornozelo.',
           presos: ['adutor-longo', 'adutor-curto', 'tensor-da-fascia-lata', 'gastrocnemio', 'soleo'],
@@ -52,7 +52,7 @@
           articulacaoChave: 'quadril',
           correcao: [
             { passo: 'soltar', titulo: 'Solte adutores e lateral do quadril', texto: 'Rolo na parte interna da coxa. Depois, bolinha na parede logo abaixo e atrás da espinha ilíaca anterossuperior, a ponta da bacia na frente. 30 a 60 s por região, devagar. O efeito dura minutos: siga logo para o próximo passo.', estruturas: ['adutor-longo', 'adutor-magno', 'tensor-da-fascia-lata'] },
-            { passo: 'mobilizar', titulo: 'Joelho na parede', texto: 'Pé a um palmo da parede. Leve o joelho até a parede na direção do segundo dedo, sem tirar o calcanhar do chão nem deixar o arco do pé cair. 10 a 15 repetições por lado.', estruturas: ['soleo', 'gastrocnemio'] },
+            { passo: 'mobilizar', titulo: 'Joelho na parede', texto: 'De frente para a parede, ponta do pé a uns 5 cm dela. Leve o joelho até a parede na direção do segundo dedo, sem tirar o calcanhar do chão nem deixar o arco do pé cair. Se ficar fácil, afaste o pé aos poucos. 10 a 15 repetições por lado.', estruturas: ['soleo'] },
             { passo: 'ativar', titulo: 'Ostra com elástico', texto: 'Deitada de lado, joelhos dobrados e pés juntos, elástico acima dos joelhos. Abra o joelho de cima sem rolar a pelve para trás. 10 a 15 repetições lentas por lado, segurando 2 s aberto.', estruturas: ['gluteo-medio', 'gluteo-maximo', 'rotadores-profundos-do-quadril'] },
             { passo: 'integrar', titulo: 'Afundo parado com elástico no joelho', texto: 'Prenda um elástico num móvel firme e passe por fora do joelho da frente, de modo que ele puxe o joelho para dentro. Faça o afundo parado resistindo ao puxão, com descida de 3 s. 5 a 8 repetições por lado.', estruturas: ['gluteo-medio', 'gluteo-maximo'] }
           ],
@@ -64,8 +64,8 @@
           ],
           teste: {
             nome: 'Descida do degrau numa perna',
-            como: 'De frente para o espelho, fique com um pé num degrau baixo. Dobre o joelho de apoio devagar até o calcanhar da outra perna tocar o chão à frente e volte. Faça 5 vezes de cada lado.',
-            referencia: 'Bom: joelho na linha do segundo dedo e pelve nivelada. Se o joelho cai, faça o joelho na parede. Menos de 10 cm do dedão à parede aponta o tornozelo. Com 10 cm ou mais, o suspeito é o quadril.'
+            como: 'De frente para o espelho, fique com um pé num degrau baixo. Dobre o joelho de apoio devagar até o calcanhar da outra perna tocar o chão à frente e volte. Faça 5 vezes de cada lado. Se o joelho cair, meça também o joelho na parede: a maior distância entre o dedão e a parede em que o joelho ainda encosta, sem o calcanhar subir.',
+            referencia: 'Bom: joelho na linha do segundo dedo e pelve nivelada. Se o joelho cai, veja o joelho na parede: menos de 10 cm do dedão à parede aponta para o tornozelo. Com 10 cm ou mais, o suspeito é o quadril.'
           }
         },
         {
@@ -77,7 +77,7 @@
             'Coluna perde a posição neutra',
             'Quadril de trás não estende',
             'Peso na ponta do pé da frente',
-            'Lombar segura o tronco sozinha'
+            'Pelve tomba para a frente'
           ],
           porQue: 'O quadril de trás precisa estender. Se reto femoral e iliopsoas estão curtos, puxam a pelve para a frente e o tronco vai junto. Na perna da frente, tornozelo que dobra pouco empurra o peso para a ponta do pé. Cair à frente também tira carga do quadríceps e passa para o quadril e a lombar, saída comum quando a coxa cansa. Se glúteo máximo e abdome não seguram pelve e costelas, a coluna perde o neutro e os eretores da espinha assumem o tronco.',
           presos: ['reto-femoral', 'psoas-maior', 'iliaco', 'soleo'],
@@ -99,7 +99,7 @@
           teste: {
             nome: 'Teste de Thomas em casa',
             como: 'Sente na beirada de uma cama firme. Deite abraçando um joelho junto ao peito, com a lombar apoiada, e deixe a outra perna pender relaxada para fora da cama.',
-            referencia: 'Bom: a coxa solta fica na horizontal ou abaixo, com o joelho dobrado perto de 90 graus. Coxa que sobe sugere iliopsoas curto. Joelho que estica sugere reto femoral curto.'
+            referencia: 'Bom: a coxa solta fica na horizontal ou abaixo, com o joelho dobrado em cerca de 80 graus ou mais. Coxa acima da horizontal sugere iliopsoas curto. Joelho que estica sugere reto femoral curto.'
           }
         },
         {
@@ -111,7 +111,7 @@
             'Quadril da frente escapa para o lado',
             'Tronco inclina para compensar',
             'Joelho da frente tende a cair para dentro',
-            'Lateral da lombar trabalha demais'
+            'Corpo balança de um lado para o outro'
           ],
           porQue: 'No afundo a base é estreita e a perna da frente segura a maior parte do peso. Quem mantém a pelve nivelada são os abdutores desse quadril, sobretudo glúteo médio e glúteo mínimo. Se eles não dão conta, a pelve cai do lado oposto, e o quadrado do lombo e o tensor da fáscia lata tentam segurar. Adutores curtos na perna da frente e oblíquos sem controle aumentam o desvio.',
           presos: ['adutor-longo', 'adutor-curto', 'tensor-da-fascia-lata'],
@@ -120,9 +120,9 @@
           articulacaoChave: 'quadril',
           correcao: [
             { passo: 'soltar', titulo: 'Solte adutores e tensor da fáscia lata', texto: 'Rolo na parte interna da coxa e bolinha na parede na lateral do quadril, logo abaixo da crista ilíaca, mais para a frente. 30 a 60 s por região. Não insista sobre o trato iliotibial: ele é rígido demais para soltar.', estruturas: ['adutor-longo', 'adutor-magno', 'tensor-da-fascia-lata'] },
-            { passo: 'mobilizar', titulo: 'Alongue os adutores de joelhos', texto: 'De joelhos, estenda uma perna para o lado, com o pé inteiro no chão. Leve o quadril para trás, com a coluna reta, até sentir a parte interna da coxa. 30 a 60 s por lado.', estruturas: ['adutor-longo', 'adutor-magno', 'gracil'] },
+            { passo: 'mobilizar', titulo: 'Alongue os adutores em quatro apoios', texto: 'Em quatro apoios, estenda uma perna para o lado, com o pé inteiro no chão. Leve o quadril para trás, com a coluna reta, até sentir a parte interna da coxa. 30 a 60 s por lado.', estruturas: ['adutor-longo', 'adutor-magno', 'gracil'] },
             { passo: 'ativar', titulo: 'Sobe e desce da bacia no degrau', texto: 'De lado num degrau, uma perna solta no ar. Com o joelho de apoio estendido, deixe a bacia do lado solto descer e traga de volta ao nível, devagar. 10 a 15 repetições por lado. Quem trabalha é a lateral do quadril de apoio.', estruturas: ['gluteo-medio', 'gluteo-minimo'] },
-            { passo: 'integrar', titulo: 'Afundo parado com peso do lado oposto', texto: 'Afundo parado diante do espelho, vigiando a linha da cintura. Quando ficar fácil, segure uma garrafa ou galão na mão oposta à perna da frente: o peso desse lado pede mais da lateral do quadril. Descida de 3 s, 5 a 8 repetições por lado.', estruturas: ['gluteo-medio', 'gluteo-maximo', 'obliquo-externo'] }
+            { passo: 'integrar', titulo: 'Afundo com peso do lado oposto', texto: 'Afundo parado diante do espelho, vigiando a linha da cintura. Descida de 3 s, 5 a 8 repetições por lado. Quando ficar fácil, passe ao afundo com passo à frente, com uma garrafa ou galão na mão oposta à perna que avança: o peso desse lado tende a pedir mais do glúteo médio da perna da frente.', estruturas: ['gluteo-medio', 'gluteo-maximo', 'obliquo-externo'] }
           ],
           dicas: [
             { titulo: 'Bacia como uma bandeja', texto: 'Imagine a bacia como uma bandeja com copos cheios. Ela desce e sobe sem entornar para os lados.' },
@@ -157,7 +157,7 @@
         pontos: [
           'Corpo em linha reta',
           'Lombar neutra, sem afundar',
-          'Glúteos e abdome firmes',
+          'Cotovelos embaixo dos ombros',
           'Escápulas abertas, peito longe do chão',
           'Pescoço longo, olhar no chão'
         ],
@@ -177,9 +177,9 @@
             'Arco fundo na lombar',
             'Pelve em anteversão, tombada à frente',
             'Costelas de baixo abertas',
-            'Compressão na parte de trás da lombar'
+            'Barriga pende em direção ao chão'
           ],
-          porQue: 'Na prancha, a gravidade estende a lombar. Quando reto do abdome, oblíquos e transverso cansam ou não entram na hora certa, a pelve tomba para a frente. O corpo passa a se pendurar nas estruturas passivas da coluna, como as articulações posteriores das vértebras (zigapofisárias) e os ligamentos. Glúteos desligados deixam de segurar a pelve, e flexores do quadril curtos podem puxá-la na mesma direção.',
+          porQue: 'Na prancha, a gravidade estende a lombar. Quando reto do abdome, oblíquos e transverso cansam ou não entram na hora certa, a pelve tomba para a frente. O corpo passa a se pendurar nas estruturas passivas da coluna, como as articulações posteriores das vértebras (zigapofisárias) e os ligamentos. Glúteos pouco ativos deixam de segurar a pelve, e flexores do quadril curtos podem puxá-la na mesma direção.',
           presos: ['psoas-maior', 'iliaco', 'reto-femoral'],
           fracos: ['reto-do-abdome', 'obliquo-externo', 'obliquo-interno', 'transverso-do-abdome', 'gluteo-maximo'],
           sobrecarga: ['eretores-da-espinha'],
@@ -188,7 +188,7 @@
             { passo: 'soltar', titulo: 'Solte a frente da coxa', texto: 'Rolo na frente da coxa, do quadril até acima do joelho, 30 a 60 s por lado. Devagar e respirando. O alívio dura minutos: siga logo para os próximos passos.', estruturas: ['reto-femoral', 'tensor-da-fascia-lata'] },
             { passo: 'mobilizar', titulo: 'Alongue o flexor do quadril ajoelhada', texto: 'Um joelho no chão sobre uma toalha dobrada, o outro pé à frente. Encaixe a pelve, aperte o glúteo do lado de trás e avance um pouco, sem arquear a lombar. 30 a 60 s por lado.', estruturas: ['psoas-maior', 'iliaco', 'reto-femoral'] },
             { passo: 'ativar', titulo: 'Dead bug (inseto morto)', texto: 'Deitada de costas, braços para o teto, quadris e joelhos a 90 graus. Solte o ar, mantenha a lombar apoiada e estenda devagar uma perna e o braço oposto. 10 a 15 repetições lentas, alternando os lados.', estruturas: ['transverso-do-abdome', 'reto-do-abdome', 'obliquo-interno', 'obliquo-externo'] },
-            { passo: 'integrar', titulo: 'Prancha curta e alinhada', texto: 'Comece com os joelhos no chão ou com os antebraços numa cadeira firme. Encaixe a pelve, aperte os glúteos e segure 20 a 40 s com a lombar neutra. Encerre a série antes de a lombar ceder.', estruturas: ['reto-do-abdome', 'transverso-do-abdome', 'gluteo-maximo'] }
+            { passo: 'integrar', titulo: 'Prancha curta e alinhada', texto: 'Comece com os joelhos no chão ou com os antebraços numa cadeira firme encostada na parede. Encaixe a pelve, aperte os glúteos e segure 20 a 40 s com a lombar neutra. Encerre a série antes de a lombar ceder.', estruturas: ['reto-do-abdome', 'transverso-do-abdome', 'gluteo-maximo'] }
           ],
           dicas: [
             { titulo: 'Encaixe a pelve', texto: 'Aproxime o púbis do umbigo, de leve, antes de tirar os joelhos do chão.' },
@@ -210,8 +210,8 @@
             'Quadril acima da linha do corpo',
             'Corpo em V invertido',
             'Quadris dobrados em vez de estendidos',
-            'Menos trabalho de abdome',
-            'Esforço migra para os ombros'
+            'Ombros recuam para trás dos cotovelos',
+            'Tronco inclinado, cabeça abaixo do quadril'
           ],
           porQue: 'Subir o quadril encurta a alavanca e alivia o abdome: é a saída mais comum quando o tronco cansa. Os flexores do quadril, que já ajudam a sustentar a prancha, dobram o quadril e levam a bacia para cima, e o glúteo deixa de mantê-lo estendido. O esforço migra para os ombros, que passam a trabalhar com o braço mais elevado. Costuma ser estratégia, não falta de mobilidade, embora flexores do quadril curtos favoreçam. Também pode ser falta de referência: sem espelho, é difícil sentir onde o quadril está.',
           presos: ['psoas-maior', 'iliaco', 'reto-femoral', 'tensor-da-fascia-lata'],
@@ -219,7 +219,7 @@
           sobrecarga: ['deltoide', 'trapezio-descendente'],
           articulacaoChave: 'quadril',
           correcao: [
-            { passo: 'soltar', titulo: 'Solte a frente do quadril', texto: 'Bolinha na parede ou no chão, na frente do quadril, logo abaixo da ponta da bacia, onde começam o tensor da fáscia lata e o reto femoral. 30 a 60 s por lado, com pressão tolerável.', estruturas: ['tensor-da-fascia-lata', 'reto-femoral'] },
+            { passo: 'soltar', titulo: 'Solte a frente do quadril', texto: 'Bolinha na parede ou no chão, na frente do quadril, logo abaixo da ponta da bacia, onde começam o tensor da fáscia lata e o reto femoral. Fique mais para fora, longe da virilha, onde passam nervos e vasos. 30 a 60 s por lado, com pressão tolerável.', estruturas: ['tensor-da-fascia-lata', 'reto-femoral'] },
             { passo: 'mobilizar', titulo: 'Alongamento com o pé no sofá', texto: 'De costas para o sofá, um joelho no chão sobre uma toalha e o peito desse pé apoiado no assento. Encaixe a pelve e suba o tronco até sentir a frente da coxa. 30 a 60 s por lado. Se for forte demais, afaste o joelho do sofá.', estruturas: ['reto-femoral', 'iliaco', 'psoas-maior'] },
             { passo: 'ativar', titulo: 'Ponte de glúteo com isometria', texto: 'Deitada, pés apoiados no chão. Suba o quadril até alinhar joelho, quadril e ombro, aperte os glúteos e segure 20 a 40 s. Sinta a frente do quadril aberta: é a posição que a prancha pede.', estruturas: ['gluteo-maximo'] },
             { passo: 'integrar', titulo: 'Prancha com espelho ou vídeo', texto: 'Faça a prancha de lado para um espelho ou filmando. Desça o quadril até alinhar ombro, quadril e tornozelo, aperte os glúteos e segure 20 a 40 s. Se o quadril voltar a subir, encerre a série.', estruturas: ['reto-do-abdome', 'gluteo-maximo'] }
@@ -245,15 +245,15 @@
             'Peito afunda entre os ombros',
             'Escápulas juntas e salientes (aladas)',
             'Ombros perto das orelhas',
-            'Pescoço e topo dos ombros tensos'
+            'Orelha sai da linha do ombro'
           ],
           porQue: 'Na prancha, o tronco fica suspenso entre as escápulas. Quem o afasta do chão é o serrátil anterior, que puxa as escápulas para a frente, em volta das costelas. Quando ele cede, o peito afunda, as escápulas se juntam e o corpo se pendura nas estruturas passivas do ombro. Na cabeça, os extensores do pescoço deixam de sustentá-la e ela pende, ou o queixo avança sem o freio dos flexores profundos, e os suboccipitais encurtam.',
           presos: ['peitoral-menor', 'suboccipitais'],
-          fracos: ['serratil-anterior', 'trapezio-ascendente', 'longo-do-pescoco'],
+          fracos: ['serratil-anterior', 'trapezio-ascendente', 'longo-do-pescoco', 'esplenios'],
           sobrecarga: ['trapezio-descendente', 'levantador-da-escapula'],
           articulacaoChave: 'escapula',
           correcao: [
-            { passo: 'soltar', titulo: 'Solte o peitoral e o topo do ombro', texto: 'Bolinha na parede, na frente do ombro, logo abaixo da clavícula. Depois, entre o pescoço e o ombro, no trapézio superior. 30 a 60 s por região, com pressão leve. Se formigar o braço, mude o ponto.', estruturas: ['peitoral-menor', 'peitoral-maior', 'trapezio-descendente'] },
+            { passo: 'soltar', titulo: 'Solte o peitoral e o topo do ombro', texto: 'Bolinha na parede, na frente do ombro, logo abaixo da clavícula. Depois, entre o pescoço e o ombro, na parte descendente (superior) do trapézio. 30 a 60 s por região, com pressão leve. Se formigar o braço, mude o ponto.', estruturas: ['peitoral-menor', 'peitoral-maior', 'trapezio-descendente'] },
             { passo: 'mobilizar', titulo: 'Alongue o peitoral no batente da porta', texto: 'Antebraço apoiado no batente, cotovelo na altura do ombro. Dê um passo à frente e gire o tronco para o lado oposto, sem deixar o ombro subir. 30 a 60 s por lado.', estruturas: ['peitoral-maior', 'peitoral-menor'] },
             { passo: 'ativar', titulo: 'Empurre a parede com as escápulas', texto: 'Mãos na parede, braços esticados. Sem dobrar os cotovelos, deixe o peito ir à parede juntando as escápulas. Depois empurre, afastando-as ao máximo, com o queixo levemente recolhido. 10 a 15 repetições lentas.', estruturas: ['serratil-anterior', 'longo-do-pescoco'] },
             { passo: 'integrar', titulo: 'Prancha empurrando o chão', texto: 'Na prancha, empurre o chão com os antebraços até o peito se afastar e as escápulas abrirem. Recolha o queixo de leve e olhe para o chão, entre as mãos. Segure 20 a 40 s.', estruturas: ['serratil-anterior', 'longo-do-pescoco'] }
@@ -285,7 +285,7 @@
         'Firme abdome e glúteos e desça em bloco, com os cotovelos a cerca de 45 graus do tronco.',
         'Leve o peito até perto do chão, sem deixar a cabeça ou o quadril chegarem antes.',
         'Empurre o chão até estender os cotovelos e afastar as escápulas no alto.',
-        'Se ainda não der no chão, apoie as mãos numa cadeira firme ou na parede.'
+        'Se ainda não der no chão, apoie as mãos na parede ou numa cadeira firme encostada na parede.'
       ],
       ideal: {
         pontos: [
@@ -311,7 +311,7 @@
             'Lombar em arco fundo',
             'Sobe em onda, ombros primeiro',
             'Costelas abertas, barriga solta',
-            'Lombar comprime a cada repetição'
+            'Pelve tomba para a frente'
           ],
           porQue: 'A flexão é uma prancha em movimento. Se reto do abdome, oblíquos e glúteos não mantêm costelas e pelve alinhadas, a lombar estende e o tronco deixa de transmitir a força dos braços. Também acontece quando os braços ainda não dão conta do peso: o corpo sobe em partes para facilitar. Flexores do quadril curtos podem puxar a pelve para a frente e somar. O teste separa falta de controle do tronco de falta de força de empurrar.',
           presos: ['psoas-maior', 'iliaco', 'reto-femoral'],
@@ -319,7 +319,7 @@
           sobrecarga: ['eretores-da-espinha'],
           articulacaoChave: 'lombar',
           correcao: [
-            { passo: 'soltar', titulo: 'Solte a frente do quadril', texto: 'Bolinha na frente do quadril, logo abaixo da ponta da bacia, na parede ou deitada de bruços. 30 a 60 s por lado, com pressão tolerável e respiração solta.', estruturas: ['tensor-da-fascia-lata', 'reto-femoral'] },
+            { passo: 'soltar', titulo: 'Solte a frente do quadril', texto: 'Bolinha na frente do quadril, logo abaixo da ponta da bacia, na parede ou deitada de bruços. Fique mais para fora, longe da virilha, onde passam nervos e vasos. 30 a 60 s por lado, com pressão tolerável e respiração solta.', estruturas: ['tensor-da-fascia-lata', 'reto-femoral'] },
             { passo: 'mobilizar', titulo: 'Gato e vaca com foco na pelve', texto: 'Em quatro apoios, arredonde a lombar levando o cóccix para baixo, soltando o ar. Volte só até a posição neutra, sem afundar. 10 a 15 repetições lentas, para aprender o encaixe da pelve.', estruturas: ['eretores-da-espinha', 'multifidos'] },
             { passo: 'ativar', titulo: 'Prancha alta com pelve encaixada', texto: 'Na posição alta da flexão, mãos sob os ombros. Encaixe a pelve, aperte os glúteos e aproxime as costelas da bacia. Segure 20 a 40 s sem deixar o quadril descer.', estruturas: ['reto-do-abdome', 'obliquo-externo', 'transverso-do-abdome', 'gluteo-maximo'] },
             { passo: 'integrar', titulo: 'Flexão inclinada em bloco', texto: 'Mãos numa cadeira firme encostada na parede. Desça em 3 s, com peito e quadril juntos, e suba em bloco. Faça 5 a 8 repetições. Quando ficar fácil, use um apoio mais baixo, como um degrau.', estruturas: ['peitoral-maior', 'triceps-braquial', 'reto-do-abdome'] }
@@ -345,7 +345,7 @@
             'Mãos altas, na linha do pescoço',
             'Ombros sobem para as orelhas',
             'Dedos virados para dentro',
-            'Frente do ombro sobrecarregada'
+            'Ombro rola para a frente no fundo'
           ],
           porQue: 'Com o braço aberto a 90 graus, o ombro recebe a carga em abdução, com a frente da articulação esticada no fundo. Essa posição tende a deixar menos espaço para os tendões do manguito rotador sob o acrômio, sobretudo se as mãos giram para dentro, e costuma incomodar ombros sensíveis. Aparece quando as mãos ficam altas ou abertas demais, quando peitorais e latíssimo do dorso puxam o braço em rotação medial, ou quando tríceps e serrátil anterior são o elo fraco.',
           presos: ['peitoral-maior', 'peitoral-menor', 'latissimo-do-dorso'],
@@ -356,7 +356,7 @@
             { passo: 'soltar', titulo: 'Solte peitoral e latíssimo do dorso', texto: 'Bolinha na parede, na frente do ombro, abaixo da clavícula. Depois, rolo na lateral das costas, abaixo da axila. 30 a 60 s por região, com pressão leve perto da axila, onde passam nervos e vasos.', estruturas: ['peitoral-maior', 'peitoral-menor', 'latissimo-do-dorso'] },
             { passo: 'mobilizar', titulo: 'Rotação lateral com cabo de vassoura', texto: 'Cotovelos dobrados a 90 graus e colados ao corpo, cabo de vassoura nas duas mãos. Com uma mão, empurre o cabo para girar o outro antebraço para fora, sem afastar o cotovelo das costelas. 10 a 15 por lado, devagar.', estruturas: ['subescapular', 'peitoral-maior'] },
             { passo: 'ativar', titulo: 'Rotação lateral com elástico', texto: 'Cotovelo dobrado a 90 graus, com uma toalha enrolada entre o braço e as costelas. Gire o antebraço para fora contra o elástico, sem deixar a toalha cair. 10 a 15 repetições lentas por lado.', estruturas: ['infraespinal', 'redondo-menor'] },
-            { passo: 'integrar', titulo: 'Flexão inclinada em flecha', texto: 'Mãos numa cadeira firme, na linha do peito. Faça força como se fosse girar as mãos para fora, sem movê-las, e desça em 3 s com os cotovelos a cerca de 45 graus do tronco. 5 a 8 repetições.', estruturas: ['triceps-braquial', 'peitoral-maior', 'serratil-anterior'] }
+            { passo: 'integrar', titulo: 'Flexão inclinada em flecha', texto: 'Mãos numa cadeira firme encostada na parede, na linha do peito. Faça força como se fosse girar as mãos para fora, sem movê-las, e desça em 3 s com os cotovelos a cerca de 45 graus do tronco. 5 a 8 repetições.', estruturas: ['triceps-braquial', 'peitoral-maior', 'serratil-anterior'] }
           ],
           dicas: [
             { titulo: 'Flecha, não T', texto: 'Vistos de cima, braços e tronco formam uma seta. Cotovelos a cerca de 45 graus do corpo.' },
@@ -379,7 +379,7 @@
             'Nariz chega antes do peito',
             'Nuca dobrada e encurtada',
             'Parte alta das costas arredonda',
-            'Amplitude real menor do que parece'
+            'Cotovelos dobram pouco, peito fica alto'
           ],
           porQue: 'Levar a cabeça ao chão dá a sensação de descer mais sem que os braços dobrem tanto: é um atalho quando falta força no fundo. Nessa protração da cabeça, a parte baixa do pescoço flete e a parte alta estende. Suboccipitais e esternocleidomastóideo encurtam, e os flexores profundos (longo do pescoço e longo da cabeça) deixam de segurar o queixo. Coluna torácica rígida e serrátil anterior que cede levam o peito a afundar, e a cabeça vai junto.',
           presos: ['suboccipitais', 'esternocleidomastoideo', 'peitoral-menor'],
@@ -390,7 +390,7 @@
             { passo: 'soltar', titulo: 'Solte a base do crânio', texto: 'Deitada de costas, bolinha sob a base do crânio, um pouco ao lado da linha média. Deixe o peso da cabeça agir e faça um aceno de sim bem pequeno. 30 a 60 s por lado, com pressão leve. Se der tontura, pare.', estruturas: ['suboccipitais'] },
             { passo: 'mobilizar', titulo: 'Extensão torácica no rolo', texto: 'Deitada com o rolo atravessado sob a parte alta das costas, mãos apoiando a cabeça. Estenda a coluna sobre o rolo e volte, 10 a 15 vezes, sem arquear a lombar. Mude o rolo de altura duas ou três vezes.', estruturas: [] },
             { passo: 'ativar', titulo: 'Aceno de queixo deitada', texto: 'Deitada de costas, cabeça no chão ou numa toalha fina. Faça um sim pequeno, alongando a nuca, sem tirar a cabeça do apoio nem saltar os músculos da frente do pescoço. 10 a 15 repetições lentas, 3 s em cada.', estruturas: ['longo-do-pescoco'] },
-            { passo: 'integrar', titulo: 'Flexão com alvo para o peito', texto: 'Ponha uma toalha dobrada no chão, na linha do peito. Com o queixo recolhido, desça em 3 s até o peito tocar a toalha antes do nariz. 5 a 8 repetições. Se pesar, faça com as mãos numa cadeira firme.', estruturas: ['longo-do-pescoco', 'serratil-anterior', 'peitoral-maior'] }
+            { passo: 'integrar', titulo: 'Flexão com alvo para o peito', texto: 'Ponha uma toalha dobrada no chão, na linha do peito. Com o queixo recolhido, desça em 3 s até o peito tocar a toalha antes do nariz. 5 a 8 repetições. Se pesar, faça com as mãos numa cadeira firme encostada na parede.', estruturas: ['longo-do-pescoco', 'serratil-anterior', 'peitoral-maior'] }
           ],
           dicas: [
             { titulo: 'Peito chega primeiro', texto: 'O alvo é o peito, não o nariz. Se a cabeça chega antes, o pescoço está fazendo o caminho dos braços.' },
