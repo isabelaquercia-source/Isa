@@ -24,10 +24,15 @@ e no celular, em tema claro e escuro.
   pontos de referência e limites.
 - **Telas**: Início, Anatomia (modos Cadeias, Músculos, Esqueleto e Camadas; busca, lista e fichas), Comparação
   (dois bonecos lado a lado, correto x compensação, com controles ligados) e Prática (seis modos de perguntas).
-- **Boneco 3D** (`js/rig/rig.js`): manequim articulado, poses, guias de alinhamento e pintura.
+- **Boneco 3D** (`js/rig/rig.js`, `js/rig/movimentos.js`): manequim articulado, guias de alinhamento e pintura.
+  Movimento pronto: agachamento overhead, correto e com seis compensações (tronco inclina, joelhos para dentro,
+  calcanhar sobe, lombar arqueia, lombar arredonda, braços caem).
 
 ### Falta
 
+0. **Oito movimentos do boneco** e suas 21 compensações: dobrar o quadril, afundo, prancha, flexão de braço,
+   postura em pé, elevação dos braços, apoio unipodal e ponte de glúteo. As fichas existem; a tela Comparação só
+   oferece o que tem animação. Defeito conhecido no núcleo: os marcos `eiasD`/`eiasE` não podem ser usados em guias.
 1. **Camada profunda** do mapa: `js/atlas/geo-profunda-anterior.js` e `geo-profunda-posterior.js` (28 músculos
    profundos ainda sem desenho; as fichas existem e aparecem na lista com o aviso de "sem desenho").
 2. **Nervos e artérias** no mapa: `js/atlas/geo-neurovascular.js` (16 fichas sem desenho).
