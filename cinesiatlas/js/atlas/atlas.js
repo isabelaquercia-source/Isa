@@ -233,6 +233,7 @@
     var layer = LAYERS.indexOf(part.layer) >= 0 ? part.layer : 'detalhe';
     var ok = function (d) { return typeof d === 'string' && d && !/NaN|undefined|Infinity/.test(d); };
     var paths = (part.paths || []).filter(ok), lines = (part.lines || []).filter(function (l) { return l && ok(l.d); });
+    var tend = (part.tendons || []).filter(ok);
     var polys = [], bb = null, area = 0, per = 0;
     paths.forEach(function (d) {
       flatten(d).forEach(function (sp) {
@@ -241,6 +242,7 @@
       });
     });
     lines.forEach(function (l) { flatten(l.d).forEach(function (sp) { bb = growBox(bb, sp.pts); }); });
+    tend.forEach(function (d) { flatten(d).forEach(function (sp) { bb = growBox(bb, sp.pts); }); });
     if (!bb) return null;                                    // peça sem desenho nenhum
     var m = meta(part.id), hasArea = paths.length > 0, lado = part.lado === 'esq' || part.lado === 'dir' ? part.lado : 'meio';
     var nome = m ? m.nome : String(part.id).replace(/-/g, ' '), ln = ladoNome(view, lado);
@@ -249,7 +251,7 @@
     var tone = 0; for (var i = 0; i < String(part.id).length; i++) tone = (tone * 31 + String(part.id).charCodeAt(i)) % 97;
     return {
       id: String(part.id), layer: layer, lado: lado, view: view, area: hasArea,
-      d: paths.join(' '), lines: lines.map(function (l) { return { d: l.d, w: isFinite(l.w) && l.w > 0 ? Number(l.w) : 2 }; }),
+      d: paths.join(' '), dTen: tend.join(' '), lines: lines.map(function (l) { return { d: l.d, w: isFinite(l.w) && l.w > 0 ? Number(l.w) : 2 }; }),
       bbox: bb, anchor: anchor, polys: polys, fibers: part.fibers || null, fibCache: {}, seed: 101 + idx * 7,
       small: !hasArea || thick < 13 || Math.min(bb[2] - bb[0], bb[3] - bb[1]) < 24,
       size: (bb[2] - bb[0]) * (bb[3] - bb[1]), tone: tone % 3 === 0 ? 2 : 1,
@@ -300,7 +302,7 @@
       /* acetinado de tendões e fáscias: uma faixa de luz ao longo da peça */
       S('linearGradient', { id: uid + '-sat', x1: '0', y1: '0', x2: '1', y2: '0.25' },
         S('stop', { offset: '0', class: 'atl-g-lo', 'stop-opacity': '0.12' }),
-        S('stop', { offset: '0.3', class: 'atl-g-hi', 'stop-opacity': '0.6' }),
+        S('stop', { offset: '0.3', class: 'atl-g-hi', 'stop-opacity': '0.42' }),
         S('stop', { offset: '0.55', class: 'atl-g-hi', 'stop-opacity': '0.05' }),
         S('stop', { offset: '1', class: 'atl-g-lo', 'stop-opacity': '0.16' })),
       /* sombra no chão, sob os pés */
@@ -321,6 +323,10 @@
         g.appendChild(S('path', { class: 'atl-vol', d: P.d, fill: 'url(#' + ctx.uid + (P.layer === 'conectivo' ? '-sat' : P.layer === 'esqueleto' ? '-bone' : '-vol') + ')' }));
         var fib = fiberPath(P, ctx.fibGap);
         if (fib) g.appendChild(S('path', { class: 'atl-fib', d: fib }));
+      }
+      if (P.dTen) {                                            // tendões do próprio músculo: tom claro, acetinado, sem fibras
+        g.appendChild(S('path', { class: 'atl-ten', d: P.dTen }));
+        if (!ctx.lite) g.appendChild(S('path', { class: 'atl-vol', d: P.dTen, fill: 'url(#' + ctx.uid + '-sat)' }));
       }
       if (P.lines.length) g.appendChild(S('path', { class: 'atl-det', d: P.lines.map(function (l) { return l.d; }).join(' ') }));
     } else if (P.layer === 'detalhe' || P.layer === 'pele') {

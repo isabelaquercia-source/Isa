@@ -98,6 +98,10 @@
   fill: var(--p-fill); stroke: var(--p-line); stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
   transition: fill var(--atl-t) var(--ease), stroke var(--atl-t) var(--ease), fill-opacity var(--atl-t) var(--ease), stroke-opacity var(--atl-t) var(--ease), stroke-width 0.14s var(--ease);
 }
+.atl-ten {
+  fill: color-mix(in srgb, var(--p-fill) 26%, var(--tissue-tendon)); stroke: color-mix(in srgb, var(--p-line) 42%, var(--tissue-tendon-line)); stroke-width: 0.7px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  transition: fill var(--atl-t) var(--ease), stroke var(--atl-t) var(--ease);
+}
 .atl-vol { pointer-events: none; opacity: calc(var(--p-vol) * var(--atl-vol-k, 1)); transition: opacity var(--atl-t) var(--ease); }
 .atl-fib {
   fill: none; stroke: var(--p-line); stroke-width: 0.7px; stroke-linecap: round; vector-effect: non-scaling-stroke;

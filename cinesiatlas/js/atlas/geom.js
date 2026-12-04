@@ -26,6 +26,8 @@
        lines: [                // traços ABERTOS: nervos e artérias (camadas nervos/arterias) ou detalhes internos (costelas,
          { pts: [[x, y], ...], w: 2, smooth: 1 }               // interseções tendíneas, septos). Em estruturas com área, viram detalhe.
        ],
+       tendons: [ ...formas ], // opcional: partes de TENDÃO do mesmo músculo (mesmos tipos de shapes). Saem em tom claro,
+                               // sem fibras, e acompanham a seleção e a pintura do músculo.
        fibers: { angle: 80 },  // direção das fibras para a textura: { angle: graus } (0 = horizontal, 90 = vertical),
                                // { fan: [x, y] } (fibras convergem para um ponto: peitoral, glúteo, trapézio)
                                // ou null (sem fibras: fáscia, tendão, osso)
@@ -184,10 +186,11 @@
         var layer = geo.layerOf(it), side = it.side || 'par', shapes = it.shapes || [], lines = it.lines || [];
         function part(lado, mirrored) {
           var sh = mirrored ? shapes.map(mirrorShape) : shapes, ln = mirrored ? lines.map(mirrorLine) : lines;
+          var tn = mirrored ? (it.tendons || []).map(mirrorShape) : (it.tendons || []);
           var label = it.label ? (mirrored ? [2 * MID - it.label[0], it.label[1]] : it.label) : (sh.length ? shapeCenter(sh[0]) : (ln.length ? ln[0].pts[Math.floor(ln[0].pts.length / 2)].slice(0, 2) : [MID, H / 2]));
           out.push({
             id: it.id, layer: layer, z: it.z || 0, lado: lado, order: idx,
-            paths: sh.map(shapeToPath), lines: ln.map(function (l) { return { d: lineToPath(l), w: l.w || 2 }; }),
+            paths: sh.map(shapeToPath), tendons: tn.map(shapeToPath), lines: ln.map(function (l) { return { d: lineToPath(l), w: l.w || 2 }; }),
             fibers: mirrored ? mirrorFibers(it.fibers) : (it.fibers || null), label: label, src: it
           });
         }

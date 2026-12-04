@@ -235,22 +235,27 @@
       [de(PAT, 19.5, 2.5), de(PAT, 23.7, 1), de(PAT, 27.1, -5.5)],                 // fundo da "gota"
       pela(sartLat, [942, 926, 901, 876, 846, 816, 786, 762], 1.5)))]              // junto ao sartório (entra um pouco por baixo dele)
   };
+  function meioSart(y) { return r((sartLat(y) + sartMed(y)) / 2); }
+  function meioGracil(y) { return r((peleMed(y) - 2.6 + gracilLat(y)) / 2); }
   var sartorio = {
     id: 'sartorio', side: 'par', z: 7, fibers: { angle: 76 }, label: [258.5, 756],
     shapes: [blob([canto(de(EIAS, 0.4, 1))].concat(                                // eias
-      pela(sartLat, [632, 641, 666, 696, 726, 756, 786, 816, 846, 876, 901, 926, 950, 975, 996, 1010]),
-      [de(GANSO, -1.8, 3.3), de(GANSO, 0, 7), de(GANSO, 3.8, 5.7)],                // pata de ganso
-      pela(sartMed, [1010, 996, 975, 950, 926, 901, 876, 846, 816, 786, 756, 726, 696, 666, 641]),
-      [de(EIAS, 5.3, 8.5)]))]
+      pela(sartLat, [632, 641, 666, 696, 726, 756, 786, 816, 846, 876, 901, 926, 950, 968]),
+      [canto([meioSart(987), 987])],                                               // o ventre acaba na altura do joelho
+      pela(sartMed, [968, 950, 926, 901, 876, 846, 816, 786, 756, 726, 696, 666, 641]),
+      [de(EIAS, 5.3, 8.5)]))],
+    /* tendão: contorna o côndilo medial e chega à pata de ganso */
+    tendons: [fita([[meioSart(978), 978], [meioSart(996), 996], de(GANSO, 1.4, 0), de(GANSO, 0.7, 6.5)], 3.2)]
   };
   var gracil = {
     id: 'gracil', side: 'par', z: 3, fibers: { angle: 94 }, label: [288.5, 790],
     shapes: [blob([de(ORIGEM_GRACIL, -3.7, -3), de(ORIGEM_GRACIL, 0.5, -0.5), de(ORIGEM_GRACIL, 3.7, 4), de(ORIGEM_GRACIL, 3.8, 9)].concat(   // púbis, junto à sínfise
-      [729, 745, 772, 800, Y_COXA, 852, 875, 896, 912, 930, 950, 975].map(function (y) { return med(y, 2.6); }),   // borda medial da coxa
-      [med(990, 2.7), med(1000, 3.5), de(GANSO, 10.9, -5), de(GANSO, 5.9, 4)],     // o tendão contorna o côndilo medial
-      [de(GANSO, 0.7, 9.5)],                                                       // pata de ganso, logo abaixo do sartório
-      [de(GANSO, 2.9, 3), de(GANSO, 7.4, -5.5), med(1000, 7.4)],
-      pela(gracilLat, [988, 975, 950, 930, 912, 896, 875, 852, Y_COXA, 800, 772, 745, 725, 712])))]
+      [729, 745, 772, 800, Y_COXA, 852, 875, 893].map(function (y) { return med(y, 2.6); }),   // borda medial da coxa
+      [canto([meioGracil(914), 914])],                                             // o ventre acaba no terço de baixo da coxa
+      pela(gracilLat, [893, 875, 852, Y_COXA, 800, 772, 745, 725, 712])))],
+    /* tendão longo: desce pela borda medial, contorna o côndilo e chega à pata de ganso, logo abaixo do sartório */
+    tendons: [fita([[meioGracil(906), 906], [meioGracil(930), 930], [meioGracil(950), 950], [meioGracil(975), 975], med(992, 5),
+      de(GANSO, 8.2, -4), de(GANSO, 3.6, 4.5), de(GANSO, 0.9, 8.5)], 2.8)]
   };
   var adutorLongo = {
     id: 'adutor-longo', side: 'par', z: 2, fibers: { fan: de(ORIGEM_ADUTOR, 2, -4) }, label: [274.5, 758],
@@ -285,31 +290,38 @@
   };
 
   /* ================= PERNA E PÉ ================= */
+  /* Sulcos entre os três músculos da frente da perna (compartilhados pelos vizinhos, para encostarem sem vão) e
+     borda de dentro da cabeça medial do gastrocnêmio. d < 0 = lateral ao eixo da perna; d > 0 = medial. */
+  var sulcoFibEdl = guia([ex(1022, -28.5), ex(1040, -27), ex(1060, -26.5), ex(Y_PANT, -26.5), ex(1110, -26), ex(Y_PERNA, -25.3), ex(1160, -24),
+    ex(1180, -22.8), ex(1200, -21.5), ex(1220, -20.3), ex(1232, -19.8)]);
+  var sulcoTaEdl = guia([ex(1024, -19.5), ex(1040, -19), ex(1060, -18.6), ex(Y_PANT, -18), ex(1110, -17), ex(Y_PERNA, -15.2), ex(1160, -12.6),
+    ex(1180, -10), ex(1200, -7.2)]);
+  var gastroDentro = guia([ex(1030, 29.6), ex(1040, 27.8), ex(1060, 25.5), ex(Y_PANT, 24.6), ex(1108, 25), ex(1132, 26.5), ex(1150, 28.5)]);
+
+  /* Cada músculo tem o VENTRE (shapes, vermelho, com fibras) e o TENDÃO (tendons, claro): o ventre afina em fuso
+     e acaba onde o tendão começa, como no corpo. */
   var tibialAnterior = {
-    id: 'tibial-anterior', side: 'par', z: 4, fibers: { angle: 86 }, label: [234.5, 1080],
-    shapes: [blob([de(TUB, -16.4, 1.5), de(TUB, -10.6, -3.5), de(TUB, -3.1, -0.5)].concat(   // côndilo lateral da tíbia, abaixo do tubérculo de Gerdy
-      pela(cristaTibia, [1022, 1030, 1050, Y_PANT, Y_PERNA, 1170], -0.8),          // borda de dentro: junto à crista da tíbia
-      [ex(1200, 8), ex(1230, 10.5)],                                               // começo do tendão, no terço de baixo
-      [de(MM, -8.8, -27), de(MM, -6.4, -5), de(MM, -4.6, 13), de(MM, -3.6, 27)],   // o tendão cruza a frente do tornozelo para o lado medial
-      [de(CUNEIFORME, 0.9, 2)],                                                    // cuneiforme medial e base do 1.º metatarsal
-      [de(MM, -7.3, 29), de(MM, -8.6, 13), de(MM, -10.6, -5), de(MM, -13.1, -27), ex(1230, 6.2)],
-      pela(tibialLat, [1205, 1195, 1180, 1160, Y_PERNA, 1110, Y_PANT, 1065, 1040, 1025])))]   // borda de fora, junto aos extensores
+    id: 'tibial-anterior', side: 'par', z: 4, fibers: { angle: 84 }, label: [231, 1085],
+    shapes: [blob([de(TUB, -14.6, 13), de(TUB, -9.4, 1), de(TUB, -4.4, 10)].concat(      // nasce em ponta no côndilo lateral da tíbia, ao lado da tuberosidade
+      pela(cristaTibia, [1036, 1050, Y_PANT, Y_PERNA, 1165], -0.8),          // borda de dentro: a crista da tíbia
+      [ex(1185, 6.3), ex(1200, 5.4), canto(ex(1214, 4.2))],                        // o ventre acaba no terço de baixo
+      [ex(1200, 0.2), ex(1190, -3.4)],
+      pela(sulcoTaEdl, [1180, 1160, Y_PERNA, 1110, Y_PANT, 1060, 1042], 0.3)))],         // borda de fora, junto ao extensor
+    /* tendão: cruza a frente do tornozelo para o lado medial e vai ao cuneiforme medial */
+    tendons: [fita([ex(1203, 3.6), ex(1232, 8), de(MM, -9.6, -25), de(MM, -7.6, -3), de(MM, -5.9, 14), de(CUNEIFORME, 0.2, -1)], 3.8)]
   };
   var extensores = {
-    id: 'extensores-longos-dos-dedos', side: 'par', z: 2, fibers: { angle: 88 }, label: [225.5, 1160],
-    shapes: [
-      /* extensor longo dos dedos: ventre e feixe de tendões até a frente do tornozelo */
-      blob([de(GERDY, -3.3, 16), de(GERDY, -0.1, 12.5), de(GERDY, 3, 16.5)].concat(   // côndilo lateral da tíbia e fíbula, entre o tibial anterior e os fibulares
-        pela(tibialLat, [1040, 1065, Y_PANT, 1110, Y_PERNA, 1160], -0.6),          // junto ao tibial anterior
-        [ex(1185, -3.5), ex(1215, -3.5), ex(1240, -3.8), ex(1260, -3.3), ex(1278, -2.4), ex(1292, -1.7)],
-        [ex(1295.5, -4)],                                                          // frente do tornozelo: o feixe se abre nos quatro tendões
-        [ex(1292, -6.5), ex(1278, -8.3), ex(1260, -11.3), ex(1240, -14.8)],
-        pela(fibMed, [1215, 1190, 1160, Y_PERNA, 1110, Y_PANT, 1065, 1040, 1028], 0.6))),   // junto aos fibulares
-      /* extensor longo do hálux: aparece entre o tibial anterior e o extensor dos dedos, no terço de baixo */
-      blob([canto(ex(1170, -2.5)), ex(1185, 0.5), ex(1195, 2.6), ex(1205, 3.4), ex(1215, 3.9), ex(1230, 4.3), ex(1245, 3.9), ex(1260, 3.3), ex(1272, 4.8),
-        de(TORNOZELO, 6.6, 0), de(TORNOZELO, 9.1, 17), de(BASE_HALUX, 0.8, -15), de(BASE_HALUX, 1.2, -2), de(BASE_HALUX, 0.2, 0.8),
-        de(BASE_HALUX, -0.8, -2), de(BASE_HALUX, -1.6, -15), de(TORNOZELO, 6.3, 17), de(TORNOZELO, 3.4, 0),
-        ex(1272, 0.8), ex(1260, -1.3), ex(1245, -2.7), ex(1230, -3), ex(1215, -2.9), ex(1200, -2.9), ex(1185, -2.9)]),
+    id: 'extensores-longos-dos-dedos', side: 'par', z: 2, fibers: { angle: 86 }, label: [218, 1125],
+    shapes: [blob([canto(ex(1017, -23.8))].concat(                                 // nasce entre o tibial anterior e a cabeça da fíbula
+      pela(sulcoTaEdl, [1044, 1060, Y_PANT, 1110, Y_PERNA, 1160, 1180, 1200], -0.3),
+      [ex(1216, -6.6), canto(ex(1238, -8.2))],                                     // fim do ventre
+      [ex(1222, -15.2), ex(1210, -19)],
+      pela(sulcoFibEdl, [1200, 1180, 1160, Y_PERNA, 1110, Y_PANT, 1060, 1042], 0.4)))],
+    tendons: [
+      /* tendão comum até a frente do tornozelo */
+      fita([ex(1226, -10.2), ex(1250, -7.6), ex(1272, -5.4), ex(1292, -4.1)], 4.2),
+      /* extensor longo do hálux: só o tendão aparece, entre o tibial anterior e o extensor dos dedos */
+      fita([ex(1214, -2.4), ex(1245, -0.6), de(TORNOZELO, 4.2, -6), de(TORNOZELO, 7.6, 15), de(BASE_HALUX, 0, -15), de(BASE_HALUX, 0.2, 0)], 2.2),
       /* tendões para o 2.º, 3.º, 4.º e 5.º dedos, no dorso do pé */
       fita([ex(1290, -2.3), de(BASE_DEDO2, 4.2, -21), BASE_DEDO2], 1.7),
       fita([ex(1291.5, -3.4), de(BASE_DEDO3, 9.2, -21), BASE_DEDO3], 1.7),
@@ -318,25 +330,26 @@
     ]
   };
   var fibulares = {
-    id: 'fibulares', side: 'par', z: 3, fibers: { angle: 88 }, label: [211.5, 1085],
-    shapes: [
-      /* fibular longo (da cabeça da fíbula) e fibular curto (terço de baixo): os tendões descem para trás do maléolo lateral */
-      blob([de(CF, -2.5, 6), de(CF, 0.7, 3.5), de(CF, 4.2, 6.5)].concat(
-        pela(fibMed, [1020, 1040, 1065, Y_PANT, 1110, Y_PERNA, 1160, 1190, 1215, 1240]),
-        [de(ML, 2.5, -37), de(ML, 1.1, -22), de(ML, -0.9, -11)],                   // some por trás do maléolo lateral
-        pela(fibLat, [1278, 1256, 1234, 1215, 1195, 1170, 1145, 1120, 1095, 1070, 1045, 1025]))),
-      /* tendão do fibular curto: reaparece abaixo do maléolo e termina na base do 5.º metatarsal */
+    id: 'fibulares', side: 'par', z: 3, fibers: { angle: 92 }, label: [208.5, 1085],
+    shapes: [blob([de(CF, -2.5, 6), de(CF, 0.7, 3.5), de(CF, 3.6, 7)].concat(      // cabeça da fíbula
+      pela(sulcoFibEdl, [1026, 1040, 1060, Y_PANT, 1110, Y_PERNA, 1160, 1180, 1200, 1220]),
+      [canto(ex(1236, -20.2))],                                                    // fim do ventre, no terço de baixo
+      pela(fibLat, [1222, 1205, 1190, 1170, 1145, 1120, 1095, 1070, 1045, 1025])))],
+    tendons: [
+      /* os tendões descem para trás do maléolo lateral... */
+      fita([ex(1228, -21.4), lat(1256, 5.2), de(ML, 1.4, -15), de(ML, -0.4, -5)], 2.6),
+      /* ...e o do fibular curto reaparece abaixo dele, até a base do 5.º metatarsal */
       fita([de(ML, -2.1, 5.5), de(ML, -3.3, 15), de(Q5, 2.4, -4.5), de(Q5, 0.8, -0.5)], 1.9)
     ]
   };
   var gastrocnemio = {
-    id: 'gastrocnemio', side: 'par', z: 1, fibers: { angle: 92 }, label: [273.5, 1090],
+    id: 'gastrocnemio', side: 'par', z: 1, fibers: { angle: 92 }, label: [271.5, 1090],
     shapes: [
       /* cabeça medial: a borda mais saliente da panturrilha */
       blob([canto(de(GANSO, 11.9, 10))].concat(
         [1040, 1060, Y_PANT, 1108, 1132, 1148].map(function (y) { return med(y, 3); }),
-        [med(1157, 4.6)],
-        pela(gastroInterno, [1148, 1132, 1108, Y_PANT, 1060, 1040, 1030]))),
+        [canto(med(1162, 4.2))],
+        pela(gastroDentro, [1150, 1132, 1108, Y_PANT, 1060, 1040, 1030]))),
       /* cabeça lateral: só a borda, por trás dos fibulares */
       blob([canto(de(CF, -3.8, 10))].concat(
         [1025, 1044, 1070, 1095, 1112].map(function (y) { return lat(y, 3); }),
@@ -345,14 +358,13 @@
     ]
   };
   var soleo = {
-    id: 'soleo', side: 'par', z: 0, fibers: { angle: 90 }, label: [264, 1180],
+    id: 'soleo', side: 'par', z: 0, fibers: { angle: 90 }, label: [262.5, 1185],
     shapes: [
-      /* borda medial: entre a tíbia e o gastrocnêmio e, mais abaixo, sozinho na borda */
-      blob([canto(ex(1066, 23.8))].concat(
-        pela(gastroInterno, [Y_PANT, 1108, 1132, 1148], 1.5),                      // por baixo da cabeça medial do gastrocnêmio
-        [1162, 1175, 1190, 1205, 1218].map(function (y) { return med(y, 3); }),
-        [med(1231, 3.3)],
-        pela(tibiaMed, [1218, 1190, 1160, Y_PERNA, 1108, Y_PANT], 0.9))),          // junto à borda medial da tíbia
+      /* borda medial: nasce em ponta por baixo do gastrocnêmio e segue sozinho até perto do tornozelo */
+      blob([canto(ex(1096, 22.4))].concat(
+        [1110, 1132, 1148, 1162, 1175, 1190, 1205, 1218].map(function (y) { return med(y, 3); }),
+        [canto(med(1233, 3.2))],
+        pela(tibiaMed, [1218, 1190, 1160, Y_PERNA, 1112], 0.9))),                  // junto à borda medial da tíbia
       /* borda lateral: faixa estreita por trás dos fibulares, abaixo do gastrocnêmio */
       blob([canto(lat(1092, 6.5)), lat(1105, 4.6)].concat(
         [1122, 1145, 1166, 1190, 1205].map(function (y) { return lat(y, 3); }),

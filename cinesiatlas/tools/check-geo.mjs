@@ -89,7 +89,7 @@ for (const view of ['anterior', 'posterior']) {
   for (const it of items) {
     const side = it.side || 'par';
     const polys = [];
-    for (const s of it.shapes || []) for (const sub of flatten(CA.geom.shapeToPath(s))) polys.push({ pts: sub, closed: true });
+    for (const s of (it.shapes || []).concat(it.tendons || [])) for (const sub of flatten(CA.geom.shapeToPath(s))) polys.push({ pts: sub, closed: true });
     for (const l of it.lines || []) for (const sub of flatten(CA.geom.lineToPath(l))) polys.push({ pts: sub, closed: false });
     if (!polys.length) { err(view, it, 'item sem forma nem traço'); continue; }
     const all = polys.flatMap((p) => p.pts);

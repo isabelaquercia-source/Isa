@@ -30,6 +30,17 @@
   function simetrico(metade) { return metade.concat(metade.slice(1, -1).reverse().map(esp)); }
   function inv(pts) { return pts.slice().reverse(); }
   /* direção de uma fibra que vai de p a q, em graus, de 0 a 180 (convenção do motor) */
+  /* fita fina (tendão) ao longo de uma linha central [[x, y], ...], com largura w */
+  function fita(c, w) {
+    var a = [], b = [], i, p, q, dx, dy, n, h = w / 2, u = c.length - 1;
+    for (i = 0; i <= u; i++) {
+      p = c[Math.max(0, i - 1)]; q = c[Math.min(u, i + 1)];
+      dx = q[0] - p[0]; dy = q[1] - p[1]; n = Math.sqrt(dx * dx + dy * dy) || 1;
+      a.push([r1(c[i][0] + dy / n * h), r1(c[i][1] - dx / n * h)]);
+      b.push([r1(c[i][0] - dy / n * h), r1(c[i][1] + dx / n * h)]);
+    }
+    return { blob: a.concat(b.reverse()), smooth: 0.8 };
+  }
   function ang(p, q) { var a = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; if (a < 0) a += 180; if (a >= 180) a -= 180; return r1(a); }
   function linha(pts, w) { return { pts: pts, w: w || 0.8 }; }
 
@@ -288,11 +299,9 @@
       pele(200.9, 500, 3), pele(203.2, 514, 3), pele(204, 530, 3), pele(203.3, 547, 3), pele(202.3, 558, 3.2), [crista[0] + 0.5, crista[1] + 1.5, 'c'],
       /* metade anterior da crista ilíaca, até a espinha ilíaca anterossuperior */
       [205.8, 582], [209.8, 603]
-    ], limiteCarneAponeurose), smooth: 1 }]
-  };
-  var OBLIQUO_APONEUROSE = {
-    id: 'obliquo-externo', side: 'par', z: 0, fibers: null, label: [245, 610],
-    shapes: [{ blob: linhaSemilunar.concat([
+    ], limiteCarneAponeurose), smooth: 1 }],
+    /* aponeurose (parte clara, sem fibras): da linha semilunar ao ligamento inguinal */
+    tendons: [{ blob: linhaSemilunar.concat([
       /* ligamento inguinal: do tubérculo púbico à espinha ilíaca anterossuperior */
       [267, 679.5], [250, 661.5], [233, 642.5]
     ], limiteCarneAponeurose), smooth: 1 }]
@@ -345,16 +354,23 @@
   var FLEXORES = {
     id: 'flexores-do-antebraco', side: 'par', z: 1, fibers: { angle: ang(L.cotovelo, L.punho) }, label: F(0.36, 13),
     shapes: [{ blob: bordaPronadorFlexores.concat([
-      /* margem lateral: desce ao lado do tendão do braquiorradial (o sulco entre eles é o do pulso radial) */
-      F(0.46, -8.3), F(0.56, -10.8), F(0.70, -11), F(0.84, -10.6), F(0.96, -9.6),
-      /* punho */
-      F(1.015, -7.5), F(1.02, 0), F(1.02, 8), F(1.01, 15.3),
+      /* margem lateral: desce ao lado do braquiorradial */
+      F(0.46, -8.3), F(0.56, -9.8), F(0.63, -9.2),
+      /* fim dos ventres, em três lobos: flexor radial do carpo, flexor superficial dos dedos, flexor ulnar do carpo */
+      F(0.69, -6.2), F(0.665, -2.6), F(0.72, 1.2), F(0.765, 4.8), F(0.725, 8.4), F(0.80, 11.4), F(0.835, 13),
       /* margem medial (ulnar), pela pele */
-      F.med(0.96, 2.8), F.med(0.86, 2.8), F.med(0.72, 3), F.med(0.58, 3), F.med(0.44, 3), F.med(0.30, 3), F.med(0.17, 3), F.med(0.07, 3)
+      F.med(0.78, 2.9), F.med(0.72, 3), F.med(0.58, 3), F.med(0.44, 3), F.med(0.30, 3), F.med(0.17, 3), F.med(0.07, 3)
     ]), smooth: 1 }],
+    /* tendões até o punho: flexor radial do carpo, palmar longo, flexor superficial dos dedos, flexor ulnar do carpo */
+    tendons: [
+      fita([F(0.665, -5.6), F(0.83, -5.9), F(1.02, -5.7)], 2.6),
+      fita([F(0.64, -0.9), F(0.83, -0.8), F(1.03, -0.5)], 1.8),
+      fita([F(0.735, 4.6), F(0.87, 4.7), F(1.02, 4.9)], 4),
+      fita([F(0.80, 11.6), F(0.92, 11.5), F(1.012, 11.3)], 2.8)
+    ],
     lines: [
-      linha([F(0.04, 21), F(0.25, 9), F(0.5, 1), F(0.75, -2.5), F(1.0, -3.5)], 0.7),     // entre o flexor radial do carpo e o palmar longo
-      linha([F(0.04, 23), F(0.25, 16), F(0.5, 10.5), F(0.75, 8), F(1.0, 8)], 0.7)         // entre o flexor superficial dos dedos e o flexor ulnar do carpo
+      linha([F(0.04, 21), F(0.25, 9), F(0.5, 1), F(0.655, -2.2)], 0.7),                  // entre o flexor radial do carpo e o palmar longo
+      linha([F(0.04, 23), F(0.25, 16), F(0.5, 10.5), F(0.715, 8.6)], 0.7)                // entre o flexor superficial dos dedos e o flexor ulnar do carpo
     ]
   };
   /* braquiorradial: crista supraepicondilar lateral do úmero -> base do processo estiloide do rádio. Forma a borda lateral do antebraço. */
@@ -363,13 +379,14 @@
     shapes: [{ blob: [
       B(0.71, -23.2, 'c'),
       /* borda lateral, pela pele */
-      B.lat(0.78, 3), B.lat(0.87, 3), B.lat(0.96, 3), F.lat(0.07, 3), F.lat(0.17, 3), F.lat(0.29, 3), F.lat(0.42, 3), F.lat(0.56, 3), F.lat(0.70, 3),
-      F.lat(0.84, 2.8), F.lat(0.94, 2.6),
-      /* tendão, na base do processo estiloide do rádio */
-      [L.estiloideDoRadio[0] - 0.8, L.estiloideDoRadio[1] + 1.2], [L.estiloideDoRadio[0] + 1.6, L.estiloideDoRadio[1] - 0.4],
+      B.lat(0.78, 3), B.lat(0.87, 3), B.lat(0.96, 3), F.lat(0.07, 3), F.lat(0.17, 3), F.lat(0.29, 3), F.lat(0.42, 3), F.lat(0.52, 3.2),
+      /* fim do ventre, no meio do antebraço */
+      F(0.63, -15.4, 'c'),
       /* borda medial */
-      F(0.86, -13), F(0.70, -13.6), F(0.56, -13.4), F(0.44, -10.2), F(0.32, -6.2), F(0.20, -3.6), F(0.15, -3.4), F(0.09, -5.2), B(0.98, -10), B(0.92, -14.5), B(0.85, -18), B(0.78, -20.8)
-    ], smooth: 1 }]
+      F(0.54, -12.6), F(0.44, -10.2), F(0.32, -6.2), F(0.20, -3.6), F(0.15, -3.4), F(0.09, -5.2), B(0.98, -10), B(0.92, -14.5), B(0.85, -18), B(0.78, -20.8)
+    ], smooth: 1 }],
+    /* tendão chato até a base do processo estiloide do rádio */
+    tendons: [fita([F(0.60, -15.2), F(0.74, -15.3), F(0.88, -14.6), [L.estiloideDoRadio[0] + 0.5, L.estiloideDoRadio[1] + 0.2]], 2.6)]
   };
 
   /* eminência tenar: retináculo dos flexores, escafoide e trapézio -> base da falange proximal do polegar. Limite medial: a prega tenar. */
@@ -393,7 +410,7 @@
 
   geo.add('anterior', [
     FRONTAL, GALEA, ECM, TRAPEZIO, DELTOIDE, PEITORAL, FASCIA_ESTERNAL, SERRATIL,
-    RETO, BAINHA, OBLIQUO, OBLIQUO_APONEUROSE,
+    RETO, BAINHA, OBLIQUO,
     BRAQUIAL, BICEPS, PRONADOR, FLEXORES, BRAQUIORRADIAL, TENARES, HIPOTENARES
   ]);
 })(window.CinesiAtlas);
