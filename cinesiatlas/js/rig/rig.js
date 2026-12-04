@@ -22,6 +22,7 @@
        { escapula: { elevacao, protracao },        // ombro sobe; ombro vai à frente
          ombro: { flexao, abducao, rotacao },      // flexao 180 = braço acima da cabeça; rotacao + = interna
          cotovelo, punho,                          // flexão (punho negativo = extensão)
+         mao: 'aberta' | 'fechada',                // por padrão fecha sozinha quando segura o bastão
          alvo: null | 'chao' | 'bastao',           // cinemática inversa: mão ancorada no chão ou segurando o bastão
          pega: 0.3,                                // com alvo 'bastao': distância do centro do bastão (m)
          abre: 0 }                                 // com alvo: quanto o cotovelo abre para fora (graus)
@@ -415,6 +416,8 @@
       var mao = no('mao' + l, ante, [0, -M.antebraco, 0]); peca(mao, G.mao, mats.corpo);
       peca(mao, G.esfera, mats.corpo, null, [0.022, 0.022, 0.028]);                                 // punho
       var pol = peca(mao, G.esfera, mats.corpo, [-s * 0.004, -0.056, 0.04], [0.011, 0.034, 0.012]); pol.rotation.x = -0.35;
+      var fechada = peca(mao, G.esfera, mats.corpo, [-s * 0.006, -0.066, 0.004], [0.028, 0.046, 0.043]); fechada.visible = false;
+      mao.userData.aberta = [mao.children[0], pol]; mao.userData.fechada = fechada;
       var coxa = no('coxa' + l, pelve, [s * M.quadril[0], M.quadril[1], M.quadril[2]]); peca(coxa, G.coxa, mats.corpo);
       var perna = no('perna' + l, coxa, [0, -M.coxa, 0]); peca(perna, G.perna, mats.corpo);
       peca(perna, G.esfera, mats.corpo, [0, 0, 0.004], [0.051, 0.054, 0.056]);                      // joelho
@@ -733,6 +736,11 @@
       if (_c.lengthSq() > 1e-8) bt.quaternion.setFromUnitVectors(_y.set(0, 1, 0), _c.normalize());
     }
     bt.visible = !!bs && B.aderecos.bastao !== false;
+    for (i = 0; i < 2; i++) {            // mão fechada quando segura o bastão (ou se a pose pedir mao: 'fechada')
+      l = LADOS[i][0]; br = p['braco' + l];
+      var fecha = br.mao === 'fechada' || (br.mao !== 'aberta' && bt.visible && (bs.modo === 'maos' || br.alvo === 'bastao')), ud = n['mao' + l].userData;
+      if (ud.fechada.visible !== fecha) { ud.fechada.visible = fecha; ud.aberta[0].visible = ud.aberta[1].visible = !fecha; B.almofadas.mao.malhas[i].visible = !fecha; }
+    }
     bt.updateMatrixWorld(true);
   }
 
@@ -839,6 +847,7 @@
     var meuT = -1, poseAnt = null, poseAtual = null, transicao = 0, ancoras = null, ancorasVersao = -1;
     var tom = opts.tom || 'neutro', orbita = opts.orbita !== false, vistaNome = VISTAS[opts.vista] ? opts.vista : 'lateral';
     var camE = { az: VISTAS[vistaNome][0], el: VISTAS[vistaNome][1], zoom: 1, centro: V().fromArray(ENQUADRE.centro), altura: ENQUADRE.altura, largura: ENQUADRE.largura };
+    var enq = { centro: V().fromArray(ENQUADRE.centro), altura: ENQUADRE.altura, largura: ENQUADRE.largura };
     var camAnim = null, sobrepor = { linhas: true, marcadores: true, angulos: false }, guias = [], pintando = false;
     var interno = { THREE: THREE, cena: B.cena, nos: B.nos, cores: cores, boneco: B, aposPose: [], aoDestruir: [],
       ponto: function (nome, out) { return marco(B, nome, out || V()); },
@@ -880,9 +889,9 @@
       return { centro: e.centro || ENQUADRE.centro, altura: e.altura || ENQUADRE.altura, largura: e.largura || ENQUADRE.largura };
     }
     function irPara(alvo, animar) {
-      /* alvo: { az, el, zoom, centro: [x, y, z], altura, largura } (só o que mudar) */
+      /* alvo: { az, el, zoom } (só o que mudar); o enquadre (centro, altura, largura) vem sempre de `enq` */
       var para = { az: alvo.az != null ? alvo.az : camE.az, el: alvo.el != null ? alvo.el : camE.el, zoom: alvo.zoom != null ? alvo.zoom : camE.zoom,
-        centro: alvo.centro ? V().fromArray(alvo.centro) : camE.centro.clone(), altura: alvo.altura || camE.altura, largura: alvo.largura || camE.largura };
+        centro: enq.centro.clone(), altura: enq.altura, largura: enq.largura };
       para.az = camE.az + ((((para.az - camE.az) % 360) + 540) % 360 - 180);     // caminho mais curto
       if (!animar || CA.util && CA.util.reducedMotion && CA.util.reducedMotion()) {
         camE.az = para.az; camE.el = para.el; camE.zoom = para.zoom; camE.centro.copy(para.centro); camE.altura = para.altura; camE.largura = para.largura; camAnim = null;
@@ -1151,7 +1160,8 @@
       var raioChao = Math.max(1.05, e.largura * 0.62); B.chao.scale.set(raioChao, raioChao, 1);
       if (mudou) {
         if (d.vista && VISTAS[d.vista] && !opts.vistaFixa) vistaNome = d.vista;
-        irPara({ az: VISTAS[vistaNome][0], el: VISTAS[vistaNome][1], zoom: 1, centro: e.centro, altura: e.altura, largura: e.largura }, !!poseAnt);
+        enq.centro.fromArray(e.centro); enq.altura = e.altura; enq.largura = e.largura;
+        irPara({ az: VISTAS[vistaNome][0], el: VISTAS[vistaNome][1], zoom: 1 }, !!poseAnt);
         if (CA.util && CA.util.reducedMotion && CA.util.reducedMotion()) { relogio.t = d.repouso != null ? d.repouso : 0.5; }
         if (opts.pintura === 'auto') pintarMapa(d.pintura ? d.pintura(variante) : null);
       }
