@@ -7,7 +7,7 @@
        0 vértex · 1 queixo · 2 mamilos (um pouco abaixo da linha) · 3 cintura (526.5) e umbigo (556) · 4 sínfise púbica (698; a virilha fecha em 722)
        5 meio da coxa e ponta dos dedos da mão · 6 logo abaixo do joelho (interlinha em 982 = 28,5% da altura) · 7 meio da perna · 8 planta dos pés
      Larguras (unidades): crânio 117 · pescoço 84 · biacromial 274 · ombros, de deltoide a deltoide em y = 320, 348
-       tórax em y = 400 245 · cintura 198 · quadril nos trocânteres 229 · coxa 111 (alta) e 99 (meio) · joelho 73
+       tórax em y = 420 239 · cintura 198 · quadril nos trocânteres 229 · coxa 111 (alta) e 99 (meio) · joelho 73
        panturrilha 83 · tornozelo 48 · braço 59 · cotovelo 53 · antebraço 58 · punho 39 (membro superior: larguras perpendiculares ao eixo)
      Membro superior: braço abduzido 15 graus (ombro -> cotovelo), antebraço a 10,5 graus e eixo da mão a 8,1 graus da vertical; antebraço supinado
        (palma para a frente na vista anterior, polegar para fora). O punho (y = 695) fica na altura do trocânter maior (y = 684); a ponta do dedo médio, no meio da coxa.
@@ -62,12 +62,12 @@
     coxaMeio: { y: 826.5, xLateral: 190.4, xMedial: 289.4, largura: 99, eixo: [240.3, 826.5] },
     pernaMeio: { y: 1135, xLateral: 201.5, xMedial: 276.8, largura: 75.3, eixo: [239.4, 1135] },
     cintura: { y: 526.5, x: 201 },
-    torax: { y: 400, x: 177.4 },
+    torax: { y: 420, x: 180.7 },
     /* extras */
     cabeca: { y: 105, x: 241.3 },
     pescoco: { y: 211, x: 258.2 },
     ombros: { y: 320, x: 126.1 },
-    quadril: { y: 686.5, x: 185.4 },
+    quadris: { y: 686.5, x: 185.4 },
     cotovelo: { y: 510.3, xLateral: 87.6, xMedial: 142.6, largura: 53.3, eixo: [114.5, 510.3] },
     antebracoLargo: { y: 544, xLateral: 78.2, xMedial: 137.2, largura: 58.1, eixo: [108.2, 544] },
     punho: { y: 695.2, xLateral: 60.6, xMedial: 99.4, largura: 38.7, eixo: [80.2, 695.2] },
@@ -130,17 +130,18 @@
   ];
   var peAnterior = [
     /* maléolo lateral, borda lateral do pé, dedos (do 5.º ao hálux), borda medial e maléolo medial */
-    [213.6, 1288], [212.7, 1300], [211.3, 1311], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
-    [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'], [211, 1355],
-    [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223, 1355.5], [228, 1358], [232.5, 1355.5], [234.2, 1346, 'c'], [235.6, 1353.5],
-    [241, 1358], [249, 1359], [255.5, 1356], [259.1, 1349.5], [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5], [266.6, 1287]
+    [212.9, 1285], [211.7, 1296], [212.3, 1306], [211, 1315], [207.5, 1323], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5],
+    [191.1, 1353.5], [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'],
+    [211, 1355], [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223, 1355.5], [228, 1358], [232.5, 1355.5], [234.2, 1346, 'c'],
+    [235.6, 1353.5], [241, 1358], [249, 1359], [255.5, 1356], [259.1, 1349.5], [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5],
+    [266.6, 1287]
   ];
   var pePosterior = [
     /* igual ao pé anterior até o 3.º dedo; depois o calcanhar (na frente do 2.º dedo e do hálux) e a borda medial */
-    [213.6, 1288], [212.7, 1300], [211.3, 1311], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
-    [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'], [211, 1355],
-    [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223.1, 1354.5], [228.5, 1357.8], [238, 1359], [249, 1359], [255.5, 1356], [259.1, 1349.5],
-    [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5], [266.6, 1287]
+    [212.9, 1285], [211.7, 1296], [212.3, 1306], [211, 1315], [207.5, 1323], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5],
+    [191.1, 1353.5], [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'],
+    [211, 1355], [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223.1, 1354.5], [228.5, 1357.8], [238, 1359], [249, 1359], [255.5, 1356],
+    [259.1, 1349.5], [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5], [266.6, 1287]
   ];
   var medial = [
     /* perna, borda medial */

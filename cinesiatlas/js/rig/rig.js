@@ -1207,6 +1207,7 @@
     rig.off = function (evt, fn) { ouvintes[evt] = (ouvintes[evt] || []).filter(function (f) { return f !== fn; }); return rig; };
     rig.resize = function () { medir(true); return rig; };
     rig.ponto = function (nome) { return marco(B, nome, V()); };
+    rig.atualizar = function () { if (vivo && larg && alt) { meuT = relogio.t; sujo = false; desenhar(); } return rig; };   // resolve e desenha já (sem esperar o próximo quadro)
     rig.estado = function () { return { movimento: ehDemo ? null : defId, demo: ehDemo ? defId : null, variante: variante, intensidade: intensidade, vista: vistaNome, params: paramsEfetivos(), tom: tom }; };
     rig.destroy = function () {
       if (!vivo) return rig; vivo = false;
