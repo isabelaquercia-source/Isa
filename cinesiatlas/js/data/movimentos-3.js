@@ -53,7 +53,7 @@
             { passo: 'soltar', titulo: 'Solte o peitoral e a base do crânio', texto: 'Bolinha entre o peito e a parede, logo abaixo da clavícula, perto do ombro: pressione e mova devagar. Depois, deitada de costas, bolinha sob a base do crânio, só com o peso da cabeça. 30 a 60 s por região. O alívio dura minutos: aproveite para mobilizar em seguida.', estruturas: ['peitoral-menor', 'peitoral-maior', 'suboccipitais'] },
             { passo: 'mobilizar', titulo: 'Estenda a torácica e alongue o peitoral', texto: 'Rolo atravessado sob a parte alta das costas, mãos apoiando a cabeça: estenda a coluna torácica sobre ele 10 a 15 vezes, com as costelas de baixo quietas. Depois, antebraço no batente da porta, cotovelo na altura do ombro, e gire o tronco para o outro lado, 30 a 60 s por lado.', estruturas: ['peitoral-maior', 'peitoral-menor'] },
             { passo: 'ativar', titulo: 'Aceno de queixo e W na parede', texto: 'Deitada de costas, faça um pequeno sim com a cabeça, aproximando o queixo da garganta sem tirar a cabeça do chão: 10 vezes, segurando 5 s. Depois, de costas para a parede, braços em W: junte as escápulas para trás e para baixo, 10 a 15 repetições lentas.', estruturas: ['longo-do-pescoco', 'trapezio-transverso', 'trapezio-ascendente', 'romboides'] },
-            { passo: 'integrar', titulo: 'Remada em pé com elástico', texto: 'Prenda o elástico na maçaneta de uma porta fechada, na altura do peito. Em pé, com a nuca longa, puxe os cotovelos para trás juntando as escápulas, sem subir os ombros nem projetar o queixo. Volte em 3 s. 10 a 15 repetições, parando perto da falha.', estruturas: ['trapezio-transverso', 'trapezio-ascendente', 'romboides', 'latissimo-do-dorso'] }
+            { passo: 'integrar', titulo: 'Remada em pé com elástico', texto: 'Prenda o elástico na maçaneta de uma porta trancada. Em pé, com a nuca longa, puxe os cotovelos para trás juntando as escápulas, sem subir os ombros nem projetar o queixo. Volte em 3 s. 10 a 15 repetições, parando perto da falha.', estruturas: ['trapezio-transverso', 'trapezio-ascendente', 'romboides', 'latissimo-do-dorso'] }
           ],
           dicas: [
             { titulo: 'Cresça pela nuca', texto: 'Imagine um fio puxando o topo da cabeça para o teto. O queixo recua sozinho, sem você forçar.' },
@@ -84,7 +84,7 @@
           sobrecarga: ['eretores-da-espinha', 'quadrado-do-lombo'],
           articulacaoChave: 'quadril',
           correcao: [
-            { passo: 'soltar', titulo: 'Solte a frente do quadril e da coxa', texto: 'De bruços, rolo sob a frente da coxa: role devagar do quadril até acima do joelho. Depois, bolinha na frente da lateral do quadril, logo abaixo da espinha ilíaca anterossuperior, onde fica o tensor da fáscia lata. 30 a 60 s por região e por lado.', estruturas: ['reto-femoral', 'tensor-da-fascia-lata'] },
+            { passo: 'soltar', titulo: 'Solte a frente do quadril e da coxa', texto: 'De bruços, rolo sob a frente da coxa: role devagar do quadril até acima do joelho. Depois, bolinha na frente da lateral do quadril, logo abaixo e atrás da espinha ilíaca anterossuperior, onde fica o tensor da fáscia lata. 30 a 60 s por região e por lado.', estruturas: ['reto-femoral', 'tensor-da-fascia-lata'] },
             { passo: 'mobilizar', titulo: 'Alongue os flexores do quadril, de joelhos', texto: 'Ajoelhe sobre uma toalha, com a outra perna à frente. Encaixe a pelve, levando o púbis na direção do umbigo, e aperte o glúteo do lado de trás. Só então leve o quadril um pouco à frente, sem arquear a lombar. 30 a 60 s por lado.', estruturas: ['psoas-maior', 'iliaco', 'reto-femoral'] },
             { passo: 'ativar', titulo: 'Báscula da pelve e ponte de glúteo', texto: 'Deitada de costas, joelhos dobrados. Solte o ar e gire a pelve até a lombar apoiar de leve no chão, 10 repetições. Depois, mantendo esse encaixe, suba o quadril em ponte: 10 a 15 repetições lentas, segurando 2 s no alto.', estruturas: ['reto-do-abdome', 'obliquo-externo', 'transverso-do-abdome', 'gluteo-maximo'] },
             { passo: 'integrar', titulo: 'Em pé, costelas sobre a pelve', texto: 'De costas para a parede, calcanhares a um palmo dela. Solte os joelhos, solte o ar e encaixe a pelve até sobrar só o espaço de uma mão atrás da lombar. Segure 20 a 40 s, com os glúteos levemente contraídos. Depois dê alguns passos mantendo a sensação.', estruturas: ['gluteo-maximo', 'obliquo-externo', 'transverso-do-abdome'] }
@@ -203,7 +203,7 @@
         {
           id: 'ombros-sobem',
           nome: 'Ombros sobem até as orelhas',
-          oQueSeVe: 'De costas, os ombros encolhem logo no começo da subida e o pescoço some entre eles. A escápula sobe em vez de rodar, e a borda medial ou o ângulo inferior pode descolar das costelas.',
+          oQueSeVe: 'De costas, os ombros encolhem logo no começo da subida e o pescoço some entre eles. A escápula sobe em vez de rodar, e a margem medial ou o ângulo inferior pode descolar das costelas.',
           pontos: [
             'Ombros encolhem em direção às orelhas',
             'Escápula sobe em vez de rodar',
@@ -230,7 +230,7 @@
           ],
           teste: {
             nome: 'Elevação filmada de costas',
-            como: 'Com as costas à mostra, filme de trás 5 elevações lentas dos braços, subindo em 3 s e descendo em 3 s. Observe quando os ombros começam a subir, se as duas escápulas rodam juntas e se a borda medial descola das costelas na descida.',
+            como: 'Com as costas à mostra, filme de trás 5 elevações lentas dos braços, subindo em 3 s e descendo em 3 s. Observe quando os ombros começam a subir, se as duas escápulas rodam juntas e se a margem medial descola das costelas na descida.',
             referencia: 'Bom: escápulas simétricas, que rodam sem encolher no começo e descem coladas às costelas. Encolher cedo ou descolar na descida sugere pouco controle de serrátil e trapézio. Assimetria grande pede avaliação profissional.'
           }
         }
@@ -275,7 +275,7 @@
             'Quadril de apoio escapa para fora',
             'Tronco inclina para o lado de apoio',
             'Joelho de apoio tende a cair para dentro',
-            'Lateral da lombar tenta segurar'
+            'Cintura encurta do lado de apoio'
           ],
           porQue: 'É o sinal de Trendelenburg. Em apoio numa perna, o peso do corpo roda a pelve para baixo do lado suspenso, e quem freia essa queda são os abdutores do quadril de apoio: glúteo médio e glúteo mínimo, inervados pelo nervo glúteo superior (L4–S1). Se a força ou o controle deles não bastam, a pelve cai. Inclinar o tronco para o lado de apoio é o atalho: aproxima o peso do quadril e reduz o trabalho do glúteo. O quadrado do lombo do lado suspenso e o tensor da fáscia lata tentam ajudar. Adutores curtos do lado de apoio podem somar.',
           presos: ['adutor-longo', 'adutor-curto', 'adutor-magno'],
@@ -309,16 +309,16 @@
             'Coxa roda para dentro',
             'Arco do pé desaba',
             'Pelve costuma cair junto',
-            'Joelho torce entre o quadril e o pé'
+            'Patela aponta para o dedão ou além'
           ],
-          porQue: 'O joelho fica entre duas regiões móveis, o quadril e o pé. Se o quadril aduz e roda para dentro, ou se o pé desaba em pronação e leva a tíbia junto, o joelho aparece para dentro mesmo sem ser a origem do desvio. Em cima, costuma faltar força ou controle de glúteo médio, glúteo máximo e rotadores profundos do quadril. Embaixo, os músculos intrínsecos do pé deixam o arco cair e o tibial posterior fica segurando sozinho. Adutores e tensor da fáscia lata tensos puxam no mesmo sentido, e a panturrilha curta pesa mais quando o joelho dobra. Os testes mostram se o caminho é por cima ou por baixo.',
+          porQue: 'O joelho fica entre duas articulações móveis, o quadril e o tornozelo. Se o quadril aduz e roda para dentro, ou se o pé desaba em pronação e leva a tíbia junto, o joelho aparece para dentro mesmo sem ser a origem do desvio. Em cima, costuma faltar força ou controle de glúteo médio, glúteo máximo e rotadores profundos do quadril. Embaixo, os músculos intrínsecos do pé deixam o arco cair e o tibial posterior fica segurando sozinho. Adutores e tensor da fáscia lata tensos puxam no mesmo sentido, e a panturrilha curta pesa mais quando o joelho dobra. Os testes mostram se o caminho é por cima ou por baixo.',
           presos: ['adutor-longo', 'adutor-curto', 'tensor-da-fascia-lata', 'gastrocnemio', 'soleo'],
           fracos: ['gluteo-medio', 'gluteo-maximo', 'rotadores-profundos-do-quadril', 'intrinsecos-do-pe'],
           sobrecarga: ['tibial-posterior', 'ligamento-da-patela', 'trato-iliotibial'],
           articulacaoChave: 'quadril',
           correcao: [
             { passo: 'soltar', titulo: 'Solte a panturrilha e o tensor da fáscia lata', texto: 'Rolo sob a panturrilha, do tendão do calcâneo até abaixo do joelho. Depois, bolinha na parede na frente da lateral do quadril, logo abaixo da crista ilíaca. 30 a 60 s por região. Não role a lateral da coxa: o trato iliotibial é rígido demais para soltar.', estruturas: ['gastrocnemio', 'soleo', 'tensor-da-fascia-lata'] },
-            { passo: 'mobilizar', titulo: 'Joelho na parede', texto: 'De frente para a parede, pé a um palmo dela. Leve o joelho até a parede na direção do segundo dedo, com o calcanhar no chão e o arco do pé firme. 10 a 15 repetições por lado. Se você já passa de 10 cm com folga, troque este passo por um alongamento dos adutores.', estruturas: ['soleo'] },
+            { passo: 'mobilizar', titulo: 'Joelho na parede', texto: 'De frente para a parede, dedão a uns 5 cm dela. Leve o joelho até a parede na direção do segundo dedo, com o calcanhar no chão e o arco do pé firme, e afaste o pé aos poucos. 10 a 15 repetições por lado. Se já passa de 10 cm com folga, troque este passo por um alongamento dos adutores.', estruturas: ['soleo'] },
             { passo: 'ativar', titulo: 'Pé curto e ostra com elástico', texto: 'Sentada, pé no chão: aproxime a base do dedão do calcanhar sem dobrar os dedos, formando o arco. Segure 5 s, 10 vezes. Depois, deitada de lado com elástico acima dos joelhos, abra o joelho de cima sem rodar a pelve, 10 a 15 repetições lentas.', estruturas: ['intrinsecos-do-pe', 'gluteo-medio', 'gluteo-maximo', 'rotadores-profundos-do-quadril'] },
             { passo: 'integrar', titulo: 'Miniagachamento numa perna', texto: 'Numa perna só, dois dedos na parede se precisar. Dobre o joelho uns 30 graus em 3 s, mantendo o joelho na linha do segundo dedo, o arco do pé firme e a pelve nivelada. 5 a 8 repetições por lado, diante do espelho.', estruturas: ['gluteo-medio', 'gluteo-maximo', 'vasto-medial', 'vasto-lateral'] }
           ],
@@ -384,7 +384,7 @@
           articulacaoChave: 'quadril',
           correcao: [
             { passo: 'soltar', titulo: 'Solte a frente da coxa', texto: 'De bruços, rolo sob a frente da coxa. Role devagar da dobra do quadril até acima do joelho, parando 2 ou 3 respirações nos pontos mais sensíveis. 30 a 60 s por lado.', estruturas: ['reto-femoral'] },
-            { passo: 'mobilizar', titulo: 'Alongue com o pé na cadeira', texto: 'Ajoelhe de costas para uma cadeira firme encostada na parede e apoie o peito do pé de trás no assento, com a outra perna à frente. Encaixe a pelve, aperte o glúteo do lado de trás e suba o tronco até sentir a frente da coxa e do quadril. 30 a 60 s por lado.', estruturas: ['reto-femoral', 'psoas-maior', 'iliaco'] },
+            { passo: 'mobilizar', titulo: 'Alongue com o pé na cadeira', texto: 'Ajoelhe sobre uma toalha, de costas para uma cadeira firme encostada na parede, e apoie o peito do pé de trás no assento, com a outra perna à frente. Encaixe a pelve, aperte o glúteo do lado de trás e suba o tronco até sentir a frente da coxa e do quadril. 30 a 60 s por lado.', estruturas: ['reto-femoral', 'psoas-maior', 'iliaco'] },
             { passo: 'ativar', titulo: 'Báscula da pelve com glúteo', texto: 'Na posição inicial da ponte, solte o ar e gire a pelve até a lombar apoiar no chão, apertando os glúteos sem subir o quadril. Segure 5 s e solte. 10 a 15 repetições. É o encaixe que você vai manter durante a ponte.', estruturas: ['gluteo-maximo', 'reto-do-abdome', 'obliquo-externo'] },
             { passo: 'integrar', titulo: 'Ponte curta com a pelve encaixada', texto: 'Mantenha o encaixe e suba só até a linha de joelho, quadril e ombro, sem buscar altura. Segure 2 s apertando os glúteos e desça em 3 s. 10 a 15 repetições. Uma mão nas costelas de baixo avisa se elas abrirem.', estruturas: ['gluteo-maximo', 'transverso-do-abdome', 'reto-do-abdome'] }
           ],
@@ -405,10 +405,10 @@
           nome: 'Posterior de coxa domina',
           oQueSeVe: 'A ponte sobe, mas o esforço aparece na parte de trás da coxa, às vezes com cãibra, e o glúteo fica mole ao toque. De lado, os pés costumam estar longe do quadril, com os joelhos mais abertos que 90 graus.',
           pontos: [
-            'Esforço na parte de trás da coxa',
-            'Cãibra no posterior da coxa',
+            'Esforço ou cãibra atrás da coxa',
             'Glúteo mole ao toque no alto',
             'Pés longe demais do quadril',
+            'Joelhos mais abertos que 90 graus',
             'Lombar ajuda a terminar a subida'
           ],
           porQue: 'Glúteo máximo e isquiotibiais estendem o quadril juntos. Quando o glúteo entra pouco ou atrasado, os isquiotibiais assumem a subida. Só que na ponte eles já estão encurtados pelo joelho dobrado, e um músculo curto fazendo muita força tende a dar cãibra. Pés longe do quadril reforçam o padrão: com o joelho mais aberto, o posterior da coxa fica num comprimento melhor para fazer força e ainda precisa segurar o joelho dobrado. Flexores do quadril curtos também atrapalham, porque limitam a extensão final, onde o glúteo trabalha mais. Cãibra não quer dizer posterior curto: muitas vezes é excesso de trabalho.',
