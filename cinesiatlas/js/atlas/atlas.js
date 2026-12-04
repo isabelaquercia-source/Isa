@@ -285,11 +285,12 @@
   function buildDefs(uid) {
     return S('defs', null,
       /* volume: luz no alto à esquerda, sombra suave na borda (em unidades da caixa de cada peça) */
-      S('radialGradient', { id: uid + '-vol', cx: '0.4', cy: '0.34', r: '0.74' },
-        S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.2' }),
-        S('stop', { offset: '0.46', class: 'atl-g-hi', 'stop-opacity': '0' }),
-        S('stop', { offset: '0.6', class: 'atl-g-lo', 'stop-opacity': '0' }),
-        S('stop', { offset: '1', class: 'atl-g-lo', 'stop-opacity': '0.2' })),
+      S('radialGradient', { id: uid + '-vol', cx: '0.4', cy: '0.36', r: '0.72' },
+        S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.5' }),
+        S('stop', { offset: '0.4', class: 'atl-g-hi', 'stop-opacity': '0.06' }),
+        S('stop', { offset: '0.58', class: 'atl-g-vol', 'stop-opacity': '0.04' }),
+        S('stop', { offset: '0.86', class: 'atl-g-vol', 'stop-opacity': '0.34' }),
+        S('stop', { offset: '1', class: 'atl-g-vol', 'stop-opacity': '0.52' })),
       /* ossos: sombra de borda mais marcada, para o marfim ganhar corpo sobre a pele */
       S('radialGradient', { id: uid + '-bone', cx: '0.42', cy: '0.36', r: '0.72' },
         S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.35' }),

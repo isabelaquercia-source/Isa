@@ -1,6 +1,12 @@
-/* CinesiAtlas · boneco 3D: biblioteca de movimentos (os 9 movimentos do registro, cada um com o padrão ideal e
-   todas as suas compensações). Carrega depois de js/rig/rig.js e registra tudo em CA.RigMovs. O formato de pose,
-   de guias e de registro está documentado no cabeçalho de rig.js.
+/* CinesiAtlas · boneco 3D: biblioteca de movimentos (cada movimento do registro com o padrão ideal e todas as
+   suas compensações). Carrega depois de js/rig/rig.js e registra tudo em CA.RigMovs. O formato de pose, de guias
+   e de registro está documentado no cabeçalho de rig.js.
+
+   ESTADO: pronto, o agachamento com bastão acima da cabeça (ideal e as 6 compensações). FALTAM os outros 8
+   movimentos do registro: dobrar-quadril, afundo, prancha, flexao-de-braco, postura-em-pe, elevacao-dos-bracos,
+   apoio-unipodal e ponte-de-gluteo. As ajudas deste arquivo (modelo, guias, pintura) já servem a eles.
+   ATENÇÃO ao escrever guias: os marcos 'eiasD' e 'eiasE' quebram o núcleo (o curinga 'eias*' procura o nó
+   'pelveD', que não existe); enquanto rig.js não for corrigido, não use esses dois marcos.
 
    Como cada movimento é escrito
    - pose(t, comp, p) é paramétrica: `params` traz o valor de cada parâmetro no padrão ideal e `compensacoes` traz o
@@ -184,7 +190,7 @@
     /* girar o pé sobre o antepé (e não sobre o calcanhar): o antepé fica onde estava */
     var afasta = AG.afasta + M.antepe * (sen(12 + 5 * p.valgo) - sen(abertura)), frente = M.antepe * (cos(12 + 5 * p.valgo) - cos(abertura));
     /* pior no fundo e no começo da subida */
-    var valgo = 17 * p.valgo * clamp(Math.pow(u, 1.3) * (1 + 0.28 * morro(t, 0.5, 0.8)), 0, 1.3);
+    var valgo = 21 * p.valgo * clamp(Math.pow(u, 1.3) * (1 + 0.28 * morro(t, 0.5, 0.8)), 0, 1.3);
     var perna = { afasta: afasta, frente: frente, abertura: abertura, calcanhar: calc, tornozelo: dorsi, joelho: joelho, joelhoDentro: valgo };
     var L = pernaPlantada(-1, perna);
     var canela = atan2(L.K[2] - L.A[2], L.K[1] - L.A[1]);          // inclinação da canela vista de lado

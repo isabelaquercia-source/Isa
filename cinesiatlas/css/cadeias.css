@@ -106,5 +106,7 @@
   .cd-est { min-height: 44px; }
   .cd-comp__sel { width: 100%; min-height: 44px; }
   .cd-tocar { padding-left: var(--s-3); padding-right: var(--s-3); }
+  .cd-barra { flex-wrap: wrap; }
+  .cd-barra .seg__btn { padding: 5px 10px; letter-spacing: var(--track-caps); }
 }
 @media (prefers-reduced-motion: reduce) { .cd-lista { transition: none !important; } }

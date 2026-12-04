@@ -23,11 +23,12 @@
   --atl-hi: var(--ink-inverse);   /* luz do volume */
   --atl-lo: var(--ink);           /* sombra do volume */
   --atl-vol-k: 1;                 /* força do volume (menor no tema escuro) */
+  --atl-shade: #7a3b2c;           /* sombra quente na borda de cada ventre */
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --atl-hi: var(--ink); --atl-lo: var(--ink-inverse); --atl-vol-k: 0.6; }
+  :root:not([data-theme="light"]) { --atl-hi: var(--ink); --atl-lo: var(--ink-inverse); --atl-vol-k: 0.6; --atl-shade: var(--ink-inverse); }
 }
-:root[data-theme="dark"] { --atl-hi: var(--ink); --atl-lo: var(--ink-inverse); --atl-vol-k: 0.6; }
+:root[data-theme="dark"] { --atl-hi: var(--ink); --atl-lo: var(--ink-inverse); --atl-vol-k: 0.6; --atl-shade: var(--ink-inverse); }
 
 /* ---------- raiz e SVG ---------- */
 .atl {
@@ -46,6 +47,7 @@
 .atl-g-hi { stop-color: var(--atl-hi); }
 .atl-g-lo { stop-color: var(--atl-lo); }
 .atl-g-bone { stop-color: var(--tissue-bone-line); }
+.atl-g-vol { stop-color: var(--atl-shade); }   /* sombra de borda dos ventres: tom quente, não cinza */
 .atl-ground { pointer-events: none; }
 
 /* troca de vista: crossfade curto */
@@ -58,7 +60,7 @@
 .atl-layer[data-on="false"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--atl-t) var(--ease), visibility 0s linear var(--atl-t); }
 
 /* ---------- peças: cor do tecido por camada ---------- */
-.atl-p { --p-fill: var(--tissue-muscle); --p-line: var(--tissue-muscle-line); --p-fib: 0.34; --p-vol: 1; }
+.atl-p { --p-fill: var(--tissue-muscle); --p-line: var(--tissue-muscle-line); --p-fib: 0.42; --p-vol: 1; }
 .atl-p:focus, .atl-p:focus-visible { outline: none; box-shadow: none; }
 .atl-l-pele .atl-p { --p-fill: var(--tissue-skin); --p-line: var(--tissue-skin-line); }
 .atl-l-detalhe .atl-p { --p-line: var(--tissue-skin-line); }
