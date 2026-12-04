@@ -1,1 +1,35 @@
-/* CinesiAtlas · rig (a escrever) */
+/* CinesiAtlas · boneco 3D: caixa do rig, canvas, guias em SVG e aviso sem WebGL.
+   O container (definido pela página) dá o tamanho; .rig ocupa 100% dele. Cores sempre dos tokens. */
+.rig { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.rig__canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; display: block; touch-action: auto; outline: none; }
+.rig--orbita .rig__canvas { touch-action: none; cursor: grab; }
+.rig--orbita.rig--arrastando .rig__canvas { cursor: grabbing; }
+.rig__svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+
+/* linhas de alinhamento: finas e tracejadas */
+.rig-guia { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 5 5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.9; }
+.rig-guia--solida { stroke-dasharray: none; }
+.rig-guia--ideal { stroke: var(--role-ideal); }
+.rig-guia--falha { stroke: var(--role-sobrecarga); }
+.rig-guia--neutro { stroke: var(--ink-3); opacity: 0.7; }
+.rig-guia--trilha { stroke-width: 1.2; stroke-dasharray: 1.5 4.5; opacity: 0.85; }
+
+/* marcadores */
+.rig-marca circle { fill: var(--role-ideal); stroke: var(--surface); stroke-width: 1.6; }
+.rig-marca path { fill: none; stroke: var(--surface); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rig-marca--falha path { stroke: var(--role-sobrecarga); stroke-width: 2.4; }
+.rig-marca--falha .rig-marca__halo { stroke: var(--surface); stroke-width: 5.2; opacity: 0.9; }
+.rig-marca--ponto circle { fill: var(--ink-2); }
+
+/* arcos de ângulo */
+.rig-angulo path { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
+.rig-angulo text { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+.rig-angulo .rig-angulo__halo { stroke: var(--surface); stroke-width: 3.5; stroke-linejoin: round; fill: var(--surface); opacity: 0.9; }
+.rig-angulo--ideal path { stroke: var(--role-ideal-line); }
+.rig-angulo--ideal text:not(.rig-angulo__halo) { fill: var(--role-ideal-line); }
+.rig-angulo--falha path { stroke: var(--role-sobrecarga-line); }
+.rig-angulo--falha text:not(.rig-angulo__halo) { fill: var(--role-sobrecarga-line); }
+
+/* sem WebGL */
+.rig--sem-webgl { display: grid; place-items: center; padding: var(--s-5); text-align: center; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.45; }
+.rig--sem-webgl p { max-width: 34ch; }

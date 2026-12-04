@@ -6,14 +6,15 @@
      Linhas da grade (a cada 163,75): 45, 208.8, 372.5, 536.3, 700, 863.8, 1027.5, 1191.3, 1355
        0 vértex · 1 queixo · 2 mamilos (386, um pouco abaixo da linha) · 3 cintura e umbigo (530 e 556) · 4 sínfise púbica (698; a virilha fecha em 722)
        5 meio da coxa e ponta dos dedos da mão (827) · 6 logo abaixo do joelho (interlinha em 982 = 28,5% da altura) · 7 meio da perna · 8 planta dos pés
-     Larguras (unidades): crânio 117 (134 com as orelhas) · pescoço 74 · biacromial 264 (2,25 crânios) · ombros, de deltoide a deltoide, 333 (2 cabeças de altura)
-       tórax logo abaixo da axila 237 · cintura 198 · quadril nos trocânteres 232 · coxa 112 (alta) e 101 (meio) · joelho 74 · panturrilha 82 · tornozelo 46
-       braço 57 · cotovelo 51 · antebraço 57 · punho 37 · mão 135 de comprimento · pé 71 de largura nos dedos
-     Membro superior: braço abduzido 15 graus (ombro -> cotovelo), antebraço a 10,5 graus e mão a 4,5 graus da vertical; antebraço supinado
-       (palma para a frente na vista anterior, polegar para fora). O punho fica na altura do trocânter maior.
+     Larguras (unidades): crânio 117 (134 com as orelhas) · pescoço 74 · biacromial 264 (2,26 crânios) · ombros, de deltoide a deltoide em y = 320, 335 (2,05 cabeças de altura)
+       tórax logo abaixo da axila 237 · cintura 198 · quadril nos trocânteres 232 · coxa 111 (alta) e 98 (meio) · joelho 73 · panturrilha 83 · tornozelo 46
+       braço 58 · cotovelo 53 · antebraço 58 · punho 39 (larguras perpendiculares ao eixo) · mão 135 de comprimento · pé 73 de largura
+     Membro superior: braço abduzido 15 graus (ombro -> cotovelo), antebraço a 10,5 graus e eixo da palma a 4,5 graus da vertical; antebraço supinado
+       (palma para a frente na vista anterior, polegar para fora). O punho (y = 695.2) fica na altura do trocânter maior (y = 684).
      Membro inferior: quadril, joelho e tornozelo quase na mesma vertical (pés afastados na largura do quadril), pés rodados uns 10 graus para fora.
 
-   A silhueta é UMA forma só ('meio'), montada a partir da metade esquerda da prancha (x < 300) e do seu espelho, do vértex [300, 45] à virilha [300, 722].
+   A silhueta é UMA forma só ('meio'), montada a partir da metade esquerda da prancha (x < 300) e do seu espelho, do topo da cabeça [300, 44.4] à virilha [300, 722]
+   (a pele passa 0,6 acima do ponto vertex, para que ele fique dentro do contorno).
    As duas vistas usam o mesmo contorno; só muda a base do pé (dedos na vista anterior; calcanhar, na frente do hálux e do 2.º dedo, na posterior).
    Vista anterior: o lado esquerdo da prancha é o lado direito do corpo. Vista posterior: é o lado esquerdo do corpo. */
 (function (CA) {
@@ -29,7 +30,7 @@
     sinfisePubica: [300, 698], protuberanciaOccipital: [300, 156], c7: [300, 236], t12: [300, 456], l5: [300, 584], apiceDoSacro: [300, 668],
     /* lado esquerdo da prancha */
     processoMastoide: [252, 168], acromio: [168, 273], ombro: [177, 292], axila: [192, 372], mamilo: [237, 386],
-    anguloInferiorDaEscapula: [244, 380], espinhaDaEscapula: [256, 293], cotovelo: [118.5, 510.3], epicondiloMedial: [140.3, 510.3],
+    anguloInferiorDaEscapula: [241.5, 377], espinhaDaEscapula: [256, 293], cotovelo: [118.5, 510.3], epicondiloMedial: [140.3, 510.3],
     epicondiloLateral: [100.9, 498.6], olecrano: [122.3, 507.8], punho: [84.2, 695.2], baseDoPolegar: [66.4, 705.8],
     pontaDoDedoMedio: [65.4, 826.7], rebordoCostal: [209, 508], cristaIliaca: [204, 564], eias: [216, 622], eips: [265, 618],
     trocanterMaior: [191, 684], quadril: [241, 671], tuberIsquiatico: [257, 720], pregaGlutea: [242, 750], joelho: [244, 982],
@@ -38,9 +39,9 @@
     /* extras da linha média */
     glabela: [300, 119], anguloDoEsterno: [300, 303], t7: [300, 364], l3: [300, 540], coccix: [300, 690],
     /* extras do lado esquerdo da prancha */
-    anguloDaMandibula: [254, 186], articulacaoEsternoclavicular: [287, 274], processoCoracoide: [195, 288],
+    anguloDaMandibula: [254.5, 186], articulacaoEsternoclavicular: [287, 274], processoCoracoide: [195, 288],
     tuberculoMaiorDoUmero: [160, 288], tuberosidadeDeltoidea: [136.2, 398], cabecaDoRadio: [104.4, 515.3], estiloideDoRadio: [71.5, 689.9],
-    estiloideDaUlna: [98.9, 693.1], cabecaDoTerceiroMetacarpo: [72.3, 757.4], pontaDoPolegar: [29.8, 770.2],
+    estiloideDaUlna: [98.9, 693.1], cabecaDoTerceiroMetacarpo: [72.3, 757.4], pontaDoPolegar: [27.3, 765.7],
     pontaDoDedoMinimo: [103.9, 804.8], eiai: [223, 647], tuberculoPubico: [284, 697], trocanterMenor: [262, 713],
     epicondiloLateralDoFemur: [214, 974], epicondiloMedialDoFemur: [276, 974], tuberculoDeGerdy: [224, 1002], pataDeGanso: [264, 1016],
     baseDoQuintoMetatarso: [217, 1325], cabecaDoPrimeiroMetatarso: [261, 1338]
@@ -51,7 +52,7 @@
        No braço e no antebraço, que são inclinados, 'eixo' é o ponto do eixo nesse nível e 'largura' é a largura perpendicular ao eixo.
      Tronco: nível y e a borda do corpo em x (a meia-largura é 300 - x). */
   geo.guides = {
-    bracoMeio: { y: 401.1, xLateral: 119, xMedial: 179.1, largura: 57.7, eixo: [147.8, 401.1] },
+    bracoMeio: { y: 401.1, xLateral: 118.6, xMedial: 179.1, largura: 58, eixo: [147.8, 401.1] },
     antebracoMeio: { y: 602.7, xLateral: 76.8, xMedial: 127.1, largura: 49.4, eixo: [101.4, 602.7] },
     coxaMeio: { y: 826, xLateral: 192, xMedial: 290.1 },
     pernaMeio: { y: 1135, xLateral: 203.5, xMedial: 277.4 },
@@ -59,18 +60,18 @@
     torax: { y: 400, x: 181.3 },
     /* extras */
     pescoco: { y: 215, x: 263.1 },
-    ombros: { y: 316, x: 134.9 },
+    ombros: { y: 316, x: 133.6 },
     quadril: { y: 686, x: 183.8 },
     cotovelo: { y: 510.3, xLateral: 91.6, xMedial: 146.5, largura: 53.2, eixo: [118.5, 510.3] },
     antebracoLargo: { y: 551, xLateral: 81.2, xMedial: 140, largura: 58, eixo: [111, 551] },
     punho: { y: 695.2, xLateral: 64.7, xMedial: 103.3, largura: 38.5, eixo: [84.2, 695.2] },
     coxaAlta: { y: 745, xLateral: 186, xMedial: 297.2 },
-    joelho: { y: 982, xLateral: 208.7, xMedial: 282.4 },
+    joelho: { y: 982, xLateral: 209.5, xMedial: 282.4 },
     panturrilha: { y: 1085, xLateral: 200, xMedial: 282.5 },
     tornozelo: { y: 1250, xLateral: 221.1, xMedial: 267.3 },
     /* eixos dos segmentos (de -> até, nomes de geo.landmarks) e ângulo com a vertical, em graus (positivo = afastando-se do tronco para baixo) */
     eixos: {
-      braco: { de: 'ombro', ate: 'cotovelo', angulo: 15 }, antebraco: { de: 'cotovelo', ate: 'punho', angulo: 10.5 }, mao: { de: 'punho', ate: 'pontaDoDedoMedio', angulo: 4.5 },
+      braco: { de: 'ombro', ate: 'cotovelo', angulo: 15 }, antebraco: { de: 'cotovelo', ate: 'punho', angulo: 10.5 }, mao: { de: 'punho', ate: 'pontaDoDedoMedio', angulo: 8.1 },
       coxa: { de: 'quadril', ate: 'joelho', angulo: -0.6 }, perna: { de: 'joelho', ate: 'tornozelo', angulo: -0.5 }
     },
     /* grade de 8 cabeças */
@@ -81,24 +82,24 @@
      -> tronco -> perna (por fora) -> pé -> perna (por dentro) -> virilha. 'c' marca canto vivo (entre os dedos, vão axilar, virilha). */
   var lateral = [
     /* cabeça: do vértex à têmpora */
-    [300, 45], [282, 47], [265, 53.5], [252, 65], [244.5, 81], [241.5, 99], [241.5, 113], [242.5, 121.5],
+    [300, 44.4], [282, 46.6], [265, 53.3], [252, 65], [244.5, 81], [241.5, 99], [241.5, 113], [242.5, 121.5],
     /* orelha */
     [238, 121], [234, 127], [233, 139], [234.8, 152], [238.5, 161.5], [243, 165],
     /* mandíbula e pescoço */
-    [246.5, 174], [251, 184.5], [256.5, 192.5], [261.5, 199], [263, 206.5], [263, 215], [262, 223.5],
+    [246, 174], [249.8, 184.5], [255, 192.5], [260.8, 199], [263, 206.5], [263, 215], [262, 223.5],
     /* trapézio e ombro (deltoide) */
-    [258, 232.5], [248.5, 241], [233.5, 248.5], [215, 254.5], [197, 259.5], [182, 263.5], [171, 267], [162, 271], [154, 277.5], [147.5, 286],
-    [142, 298], [134.9, 315.8], [130.1, 335.6],
+    [258, 232.5], [248.5, 241], [233.5, 248.5], [215, 254.5], [197, 259.5], [183, 263.3], [172.5, 266], [163.5, 270], [155.5, 276], [149, 284],
+    [143.5, 294.5], [134.5, 313.4], [129, 332.9],
     /* braço, borda lateral */
-    [126.2, 357.9], [122.8, 380.4], [119, 400.5], [113.6, 422.4], [106.9, 451], [101.4, 477.6], [95.6, 497.2],
+    [125.2, 357.7], [122.3, 380.3], [118.7, 400.4], [113.3, 422.3], [106.9, 451], [101.4, 477.6], [95.6, 497.2],
     /* antebraço, borda lateral (radial) */
     [89.1, 518.2], [83.7, 536.3], [80.1, 558.6], [78.1, 583.1], [76.2, 609.5], [73.9, 635.9], [71, 662.1], [67.8, 682.5],
     /* mão: eminência tenar e polegar */
-    [63.4, 698.5], [57.2, 707.1], [50, 716.5], [42.5, 727.4], [30, 753], [25.1, 764.5], [25.2, 770.3], [28.2, 773.4], [32.5, 773.9], [37.1, 770.5],
-    [43.4, 759.7], [46.3, 754.4], [51.5, 741.7],
+    [63.4, 698.5], [57.2, 707.1], [50, 716.5], [42.7, 725.6], [28.7, 749.1], [23, 759.7], [22.8, 765.3], [25.5, 768.5], [29.7, 769.5], [34.5, 766.7],
+    [41.4, 756.9], [47.2, 748], [50.2, 744.9],
     /* mão: indicador */
-    [52.9, 751.9], [51.2, 765.8], [48.9, 780.4], [45.5, 799.4], [43.7, 812.3], [44.9, 817.9], [47.9, 819.9], [51.4, 819.1], [54.6, 814.3],
-    [57.5, 801.6], [61.2, 782.7], [64, 772.3, 'c'],
+    [52.6, 747.6], [52.7, 754.9], [51.2, 765.8], [48.9, 780.4], [45.5, 799.4], [43.7, 812.3], [44.9, 817.9], [47.9, 819.9], [51.4, 819.1],
+    [54.6, 814.3], [57.5, 801.6], [61.2, 782.7], [64, 772.3, 'c'],
     /* mão: dedo médio */
     [63.3, 784.5], [61.2, 806.5], [60.2, 820.9], [61.9, 827.1], [65.2, 829], [68.8, 827.8], [71.7, 822.1], [73.8, 807.8], [76.2, 785.9],
     [78.2, 773.9, 'c'],
@@ -115,9 +116,9 @@
     [182.5, 413], [185.5, 433], [190, 457], [194.5, 478], [198, 497], [200.2, 514], [201, 530], [200.2, 547], [198, 565], [194.8, 586], [191, 610],
     [187.5, 636], [185, 660], [183.8, 684], [184, 708],
     /* coxa e joelho, borda lateral */
-    [185.5, 736], [187.5, 772], [190.5, 812], [195, 852], [200.5, 890], [206, 922], [209.5, 946], [209.8, 966], [208.5, 984],
+    [185.5, 736], [187.5, 772], [190.5, 812], [195, 852], [200.5, 890], [205.8, 922], [209, 945], [209.9, 965], [209.4, 983],
     /* perna, borda lateral */
-    [208, 1002], [206, 1020], [202.5, 1044], [200, 1074], [201, 1108], [206, 1156], [214, 1208], [220.5, 1246], [223, 1270]
+    [208.3, 1001], [206.3, 1020], [203, 1045], [200, 1074], [201, 1108], [206, 1156], [214, 1208], [220.5, 1246], [223, 1270]
   ];
   var peAnterior = [
     /* maléolo lateral, borda lateral do pé, dedos (do 5.º ao hálux), borda medial e maléolo medial */
@@ -153,7 +154,7 @@
       { pts: [[293.5, 159.5], [295, 164.5], [300, 166.5], [305, 164.5], [306.5, 159.5]], w: 1.1 },   // base do nariz
       { pts: [[287.5, 181.5], [294, 180.5], [300, 181.5], [306, 180.5], [312.5, 181.5]], w: 1.2 },   // boca
       { pts: [[294.5, 189.5], [300, 190.6], [305.5, 189.5]], w: 0.8 },   // sulco abaixo do lábio
-      { pts: [[254, 186.5], [259.5, 195.5], [269, 203.5], [283.5, 208.2], [300, 209.5], [316.5, 208.2], [331, 203.5], [340.5, 195.5], [346, 186.5]], w: 1.1 }   // mandíbula e queixo
+      { pts: [[262, 200], [270.5, 204.6], [284, 208.3], [300, 209.5], [316, 208.3], [329.5, 204.6], [338, 200]], w: 1.1 }   // mandíbula e queixo
     ] },
     { id: 'detalhe-olhos', side: 'par', lines: [
       { pts: [[262.5, 119], [269, 115.3], [279, 114.6], [289, 117.6]], w: 1.2 },   // sobrancelha
@@ -170,19 +171,22 @@
       { pts: [[297, 552], [296.3, 556.5], [300, 560.5], [303.7, 556.5], [303, 552]], w: 1.2 }   // umbigo
     ] },
     { id: 'detalhe-torax', side: 'par', lines: [
-      { pts: [[233.8, 386], [237, 383], [240.2, 386], [237, 389], [233.8, 386]], w: 0.9 },   // mamilo
+      { pts: [[240, 386], [239.1, 388.1], [237, 389], [234.9, 388.1], [234, 386], [234.9, 383.9], [237, 383], [239.1, 383.9], [240, 386]], w: 0.9 },   // mamilo
       { pts: [[181.3, 395], [183.6, 385], [187, 373], [189.4, 361]], w: 0.9 }   // prega axilar anterior
     ] },
     { id: 'detalhe-virilha', side: 'par', lines: [
       { pts: [[227, 647], [240.5, 663], [255, 676.5]], w: 0.9 }   // prega inguinal
     ] },
     { id: 'detalhe-joelhos', side: 'par', lines: [
-      { pts: [[243.5, 944], [254, 947.5], [258.5, 958], [255.5, 970], [248, 978], [243.5, 979.5], [239, 978], [231.5, 970], [228.5, 958], [233, 947.5], [243.5, 944]], w: 1 },   // patela
+      { pts: [[243.5, 980], [239.5, 977.5], [233.5, 970.5], [229.3, 961], [229.8, 952], [235, 945.8], [243.5, 943.8], [252, 945.8], [257.2, 952], [257.7, 961], [253.5, 970.5], [247.5, 977.5], [243.5, 980]], w: 1 },   // patela (ápice para baixo)
       { pts: [[239, 984], [241, 993], [243, 1002]], w: 0.8 },   // ligamento da patela, borda lateral
       { pts: [[249.5, 984], [249.5, 993], [249, 1002]], w: 0.8 }   // ligamento da patela, borda medial
     ] },
+    { id: 'detalhe-cotovelos', side: 'par', lines: [
+      { pts: [[106.6, 500.6], [114.3, 506.8], [122.7, 510.2], [132.5, 510.3]], w: 0.8 }   // prega do cotovelo
+    ] },
     { id: 'detalhe-maos', side: 'par', lines: [
-      { pts: [[55.1, 740], [66.3, 731.9], [73.3, 719.4], [76.6, 703.6]], w: 0.9 },   // prega tenar
+      { pts: [[53.4, 742.9], [65.2, 733.8], [73.2, 720.4], [76.6, 703.6]], w: 0.9 },   // prega tenar
       { pts: [[106.8, 753.1], [91.5, 755.9], [77.2, 759.8], [65.7, 764.9]], w: 0.9 },   // prega palmar distal
       { pts: [[68.2, 694.9], [84.1, 697.6], [100.1, 697.4]], w: 0.8 },   // prega do punho
       { pts: [[47.8, 788.1], [59.4, 790.3]], w: 0.8 },   // pregas dos dedos: indicador
@@ -193,7 +197,7 @@
       { pts: [[79.5, 808.4], [90.5, 808.6]], w: 0.8 },
       { pts: [[96.3, 782.2], [107.1, 781.2]], w: 0.8 },   // mínimo
       { pts: [[98, 795.5], [107.9, 794.5]], w: 0.8 },
-      { pts: [[30.8, 752.3], [43.5, 758.6]], w: 0.8 }   // polegar
+      { pts: [[29.5, 748.5], [41.6, 755.9]], w: 0.8 }   // polegar
     ] },
     { id: 'detalhe-pes', side: 'par', lines: [
       { pts: [[206.5, 1347], [208, 1340]], w: 0.8 },   // separação dos dedos
@@ -217,7 +221,7 @@
       { pts: [[300, 650], [300, 690], [300, 721.5]], w: 1.3 }   // sulco interglúteo
     ] },
     { id: 'detalhe-dorso', side: 'par', lines: [
-      { pts: [[254.5, 304], [252, 330], [248.5, 356], [245, 374], [242.5, 381], [237.5, 375], [230, 363]], w: 0.8 },   // escápula: borda medial e ângulo inferior
+      { pts: [[254.5, 304], [252.5, 330], [249.5, 354], [246.3, 369], [242.8, 377.5], [238.8, 377.8], [235, 372], [230, 361], [225.5, 350]], w: 0.8 },   // escápula: borda medial e ângulo inferior
       { pts: [[181.3, 395], [183.6, 385], [187, 373], [189.4, 361]], w: 0.9 },   // prega axilar posterior
       { pts: [[263, 616], [265, 620], [267.5, 616.5]], w: 0.9 }   // fossa lombar (sobre a eips)
     ] },
@@ -243,7 +247,7 @@
       { pts: [[61.7, 818.2], [62.3, 824.7], [68.9, 825.4], [70.8, 819.1]], w: 0.8 },
       { pts: [[80.5, 814.3], [81.6, 820.2], [87.9, 820.3], [89.3, 814.4]], w: 0.8 },
       { pts: [[99.4, 799.2], [101, 804.3], [106.7, 803.7], [107.3, 798.5]], w: 0.8 },
-      { pts: [[28.9, 760.3], [26.9, 767.7], [33.6, 771], [38.2, 764.9]], w: 0.8 }
+      { pts: [[27.1, 756], [24.6, 762.9], [31, 766.8], [36, 761.4]], w: 0.8 }
     ] },
     { id: 'detalhe-pes', side: 'par', lines: [
       { pts: [[241.5, 1236], [242, 1258], [241, 1278], [237.5, 1297], [233.5, 1314], [231, 1330], [229.5, 1347.5]], w: 0.9 },   // tendão do calcâneo e calcanhar, lado lateral

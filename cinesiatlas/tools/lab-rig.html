@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · laboratório do boneco</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/rig.css">
+<style>
+  body { overflow: hidden; }
+  .lab { height: 100%; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3); }
+  .lab__barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .lab__barra .select { width: auto; min-height: 34px; padding: 4px 34px 4px 10px; font-size: var(--text-sm); }
+  .lab__barra .range { width: 150px; }
+  .lab__palco { flex: 1 1 auto; min-height: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+  .lab__palco .plate { min-height: 0; }
+  .lab__rotulo { position: absolute; left: var(--s-4); top: var(--s-3); z-index: 2; }
+  .lab__rig { position: absolute; inset: 0; }
+  .lab__tempo { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-2); min-width: 9ch; }
+  @media (max-width: 699px) { .lab__palco { grid-template-columns: 1fr; grid-template-rows: repeat(var(--n, 1), minmax(0, 1fr)); } .lab__barra .hide-estreito { display: none; } }
+</style>
+</head>
+<body>
+<div class="lab">
+  <div class="lab__barra" id="barra"></div>
+  <div class="lab__palco" id="palco"></div>
+</div>
+<script src="../js/ns.js"></script>
+<script src="../js/data/registry.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="../js/data/estruturas-ombro.js"></script>
+<script src="../js/data/estruturas-quadril.js"></script>
+<script src="../js/data/estruturas-coxa.js"></script>
+<script src="../js/data/cadeias-principais.js"></script>
+<script src="../js/data/cadeias-funcionais-braco.js"></script>
+<script src="../js/data/movimentos-1.js"></script>
+<script src="../js/data/movimentos-2.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../js/rig/rig.js"></script>
+<script src="../js/rig/movimentos.js"></script>
+<script src="../js/rig/cadeias3d.js"></script>
+<script>
+/* Laboratório do boneco: monta um ou dois bonecos e expõe window.lab para testar e capturar.
+   lab.set({ mov, demo, variante, t, vista, dupla, intensidade, params, pintura, estruturas, sobre, tom, orbita, tocar, cadeia })
+     mov: id de CA.RigMovs | demo: id de CA.RigDemos | variante: 'ideal' ou compensação
+     t: fase 0..1 (pausa nessa fase) | vista: lateral, frontal, posterior, tres-quartos, superior
+     dupla: true mostra ideal e variante lado a lado, sincronizados
+     pintura: 'auto' (a do movimento), { almofada: papel } ou null | estruturas: { idDoRegistro: papel }
+     sobre: { linhas, marcadores, angulos } | tom: 'neutro' | 'translucido'
+   lab.rigs, lab.conferirGrupos(), lab.todasAlmofadas(papel) */
+(function () {
+  var CA = window.CinesiAtlas, h = CA.h;
+  try { CA.data.finalize(); } catch (e) { /* dados parciais */ }
+  var palco = document.getElementById('palco'), barra = document.getElementById('barra');
+  var lab = (window.lab = { rigs: [], estado: { mov: null, demo: 'parado', variante: 'ideal', vista: 'lateral', dupla: false } });
+  var desfazer = null, tempoEl = h('span', { class: 'lab__tempo' }, '0:00');
+
+  function montar(n) {
+    if (lab.rigs.length === n) return;
+    if (desfazer) { desfazer(); desfazer = null; }
+    lab.rigs.forEach(function (r) { r.destroy(); });
+    CA.clear(palco); palco.style.setProperty('--n', n); lab.rigs = [];
+    for (var i = 0; i < n; i++) {
+      var alvo = h('div', { class: 'lab__rig' });
+      var rot = h('span', { class: 'chip lab__rotulo ' + (n === 2 ? (i === 0 ? 'chip--brand' : 'chip--danger') : 'chip--outline') }, h('span', { class: 'chip__dot' }), n === 2 ? (i === 0 ? 'Padrão ideal' : 'Compensação') : 'Boneco');
+      palco.appendChild(h('div', { class: 'plate' }, rot, alvo));
+      lab.rigs.push(CA.Rig.create(alvo, { vista: lab.estado.vista, orbita: true, chao: true }));
+    }
+    if (n === 2) desfazer = CA.Rig.vincular(lab.rigs);
+    lab.rigs[0].on('tempo', function (e) { tempoEl.textContent = e.segundos.toFixed(1) + ' / ' + e.duracao.toFixed(0) + ' s'; });
+  }
+
+  lab.set = function (o) {
+    o = o || {}; var E = lab.estado;
+    ['mov', 'demo', 'variante', 'vista', 'dupla'].forEach(function (k) { if (k in o) E[k] = o[k]; });
+    if ('mov' in o && o.mov) E.demo = null;
+    if ('demo' in o && o.demo) E.mov = null;
+    montar(E.dupla ? 2 : 1);
+    lab.rigs.forEach(function (r, i) {
+      var v = E.dupla ? (i === 0 ? 'ideal' : E.variante) : E.variante;
+      if ('mov' in o || 'demo' in o || 'variante' in o || 'dupla' in o) { if (E.mov) r.setMovimento(E.mov, v); else r.setDemo(E.demo || 'parado'); }
+      if ('vista' in o) r.setVista(E.vista);
+      else if ('mov' in o || 'demo' in o) { var d = E.mov ? CA.RigMovs[E.mov] : null; if (d && d.vista) E.vista = d.vista; }
+      if ('intensidade' in o) r.setIntensidade(o.intensidade);
+      if ('params' in o) r.setParametros(o.params);
+      if ('sobre' in o) r.setSobreposicao(o.sobre);
+      if ('tom' in o) r.setTom(o.tom);
+      if ('orbita' in o) r.setOrbita(o.orbita);
+      if ('cadeia' in o) r.mostrarCadeia(o.cadeia, { fluxo: true });
+      if ('pintura' in o) {
+        var d2 = E.mov ? CA.RigMovs[E.mov] : null;
+        r.pintarGrupos(o.pintura === 'auto' ? (d2 && d2.pintura ? d2.pintura(v) : null) : o.pintura);
+      }
+      if ('estruturas' in o) r.pintarEstruturas(o.estruturas);
+    });
+    if ('t' in o) { lab.rigs[0].pause(); lab.rigs[0].seek(o.t); }
+    if ('tocar' in o) { if (o.tocar) lab.rigs[0].play(); else lab.rigs[0].pause(); }
+    sincronizarBarra();
+    return JSON.stringify(lab.rigs[0].estado ? lab.rigs[0].estado() : {});
+  };
+  /* toda estrutura do registro precisa cair em alguma almofada */
+  lab.conferirGrupos = function () {
+    var faltam = CA.registry.estruturas.filter(function (e) { return !CA.Rig.ESTRUTURA_GRUPOS[e.id]; }).map(function (e) { return e.id; });
+    var sobram = Object.keys(CA.Rig.ESTRUTURA_GRUPOS).filter(function (id) { return !CA.registry.estruturas.some(function (e) { return e.id === id; }); });
+    return 'almofadas: ' + Object.keys(CA.Rig.GRUPOS).length + ' | sem almofada: ' + (faltam.join(', ') || 'nenhuma') + ' | ids fora do registro: ' + (sobram.join(', ') || 'nenhum');
+  };
+  lab.todasAlmofadas = function (papel) {
+    var m = {}, papeis = CA.Rig.PAPEIS;
+    Object.keys(CA.Rig.GRUPOS).forEach(function (g, i) { m[g] = papel || papeis[i % papeis.length]; });
+    return lab.set({ pintura: m });
+  };
+
+  /* ---------- barra de controles ---------- */
+  function sel(rotulo, opcoes, aoMudar) {
+    var s = h('select', { class: 'select', 'aria-label': rotulo });
+    opcoes.forEach(function (o) { s.appendChild(h('option', { value: o[0] }, o[1])); });
+    s.addEventListener('change', function () { aoMudar(s.value); });
+    return s;
+  }
+  var movs = [['demo:parado', 'Parado']];
+  Object.keys(CA.RigMovs || {}).forEach(function (id) { movs.push(['mov:' + id, id]); });
+  Object.keys(CA.RigDemos || {}).forEach(function (id) { if (id !== 'parado') movs.push(['demo:' + id, 'demo · ' + id]); });
+  var selMov = sel('Movimento', movs, function (v) { var p = v.split(':'); lab.set(p[0] === 'mov' ? { mov: p[1], variante: 'ideal' } : { demo: p[1] }); encherVariantes(); });
+  var selVar = sel('Variante', [['ideal', 'ideal']], function (v) { lab.set({ variante: v }); });
+  var selVista = sel('Vista', Object.keys(CA.Rig.VISTAS).map(function (v) { return [v, v]; }), function (v) { lab.set({ vista: v }); lab.rigs.forEach(function (r) { r.setVista(v, { animar: true }); }); });
+  function encherVariantes() {
+    CA.clear(selVar); var d = lab.estado.mov ? CA.RigMovs[lab.estado.mov] : null;
+    ['ideal'].concat(d && d.compensacoes ? Object.keys(d.compensacoes) : []).forEach(function (v) { selVar.appendChild(h('option', { value: v }, v)); });
+    selVar.value = lab.estado.variante;
+  }
+  function sincronizarBarra() {
+    selMov.value = lab.estado.mov ? 'mov:' + lab.estado.mov : 'demo:' + (lab.estado.demo || 'parado');
+    encherVariantes(); selVista.value = lab.estado.vista; btnDupla.setAttribute('aria-pressed', String(!!lab.estado.dupla));
+  }
+  var btnTocar = h('button', { type: 'button', class: 'btn btn--sm', onClick: function () { lab.rigs[0].toggle(); } }, 'Tocar / pausar');
+  var btnDupla = h('button', { type: 'button', class: 'btn btn--sm', 'aria-pressed': 'false', onClick: function () { lab.set({ dupla: !lab.estado.dupla }); } }, 'Lado a lado');
+  var fase = h('input', { type: 'range', class: 'range hide-estreito', min: 0, max: 1, step: 0.005, value: 0, 'aria-label': 'Fase do ciclo' });
+  fase.addEventListener('input', function () { lab.set({ t: Number(fase.value) }); });
+  var inten = h('input', { type: 'range', class: 'range range--danger hide-estreito', min: 0, max: 1, step: 0.01, value: 1, 'aria-label': 'Intensidade da compensação' });
+  inten.addEventListener('input', function () { lab.set({ intensidade: Number(inten.value) }); });
+  var btnPintar = h('button', { type: 'button', class: 'btn btn--sm hide-estreito', onClick: function () { lab.set({ pintura: 'auto' }); } }, 'Pintura do movimento');
+  var btnLimpar = h('button', { type: 'button', class: 'btn btn--sm hide-estreito', onClick: function () { lab.set({ pintura: null }); } }, 'Limpar');
+  var btnAng = h('button', { type: 'button', class: 'btn btn--sm hide-estreito', onClick: function () { btnAng._on = !btnAng._on; lab.set({ sobre: { angulos: btnAng._on } }); } }, 'Ângulos');
+  [selMov, selVar, selVista, btnTocar, btnDupla, fase, inten, btnPintar, btnLimpar, btnAng, tempoEl].forEach(function (el) { barra.appendChild(el); });
+
+  lab.set({ demo: 'parado', vista: 'lateral' });
+})();
+</script>
+</body>
+</html>

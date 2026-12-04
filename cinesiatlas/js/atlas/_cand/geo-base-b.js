@@ -49,7 +49,7 @@
     bracoMeio: { y: 418.7, xLateral: 137.3, xMedial: 194.4, largura: 55.9 },
     cotovelo: { y: 512.5, xLateral: 115.8, xMedial: 168.1, largura: 50.5 },
     antebracoLargo: { y: 548.6, xLateral: 104.1, xMedial: 160.8, largura: 55 },
-    antebracoMeio: { y: 602.9, xLateral: 94.4, xMedial: 141.5, largura: 45.5 },
+    antebracoMeio: { y: 602.9, xLateral: 93.8, xMedial: 142, largura: 46.5 },
     punho: { y: 689.6, xLateral: 74.8, xMedial: 110.5, largura: 34.1 },
     coxaAlta: { y: 735, xLateral: 197.1, xMedial: 296, largura: 98.8 },
     coxaMeio: { y: 850, xLateral: 202, xMedial: 281.6, largura: 79.6 },
@@ -84,7 +84,7 @@
   // deltoide e face lateral do braço, cotovelo e antebraço (lado radial), até o punho
   var bracoLateral = [
     [136.8, 420.8], [132, 441.7], [127.7, 464.9], [123.8, 485.9], [118.2, 505.9], [111.8, 522.9],
-    [105.1, 544.4], [99.7, 570.3], [95.4, 596.4], [91, 622.5], [85.7, 648.4], [80.4, 670.3],
+    [105.1, 544.4], [99.5, 570.2], [94.9, 596.3], [90.7, 622.4], [85.7, 648.4], [80.4, 670.3],
     [75.1, 688.7]
   ];
   // mão em supinação: tenar, polegar, indicador, médio, anelar, mínimo, hipotenar
@@ -101,7 +101,7 @@
   ];
   // punho (lado ulnar), antebraço e braço pela face medial, subindo até a axila (canto)
   var bracoMedial = [
-    [108.5, 697.6], [113.8, 679.9], [120.7, 658.4], [129.4, 633.5], [139.1, 608.9], [148.8, 584.3],
+    [108.5, 697.6], [113.8, 679.9], [120.7, 658.4], [129.6, 633.6], [139.6, 609.1], [148.9, 584.4],
     [157.9, 559.6], [163.2, 537.6], [167.1, 518.5], [170.9, 496.8], [178.8, 472.3], [188, 443.6],
     [195.2, 414.6], [198.5, 386.8], [201.9, 361.2, 'c']
   ];

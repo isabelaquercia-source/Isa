@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CinesiAtlas · laboratório do atlas 2D</title>
 <!-- Laboratório do motor do atlas (js/atlas/atlas.js).
-     Padrão: geometria de ensaio (tools/fixture-geo.js). Com ?geo=real carrega os js/atlas/geo-*.js.
+     Padrão: geometria de ensaio (tools/fixture-geo.js). Com ?geo=real carrega os js/atlas/geo-*.js;
+     com ?geo=arquivo1,arquivo2 carrega arquivos avulsos de js/atlas/ (ex.: ?geo=_cand/geo-base-a);
+     com ?geo=vazio não carrega geometria nenhuma (mostra o estado vazio).
      window.lab expõe a instância e atalhos:  lab.atlas, lab.minis, lab.cadeia(), lab.comparacao(), lab.rotulos(),
      lab.fluxo(), lab.limpar(), lab.thumbs([ids]), lab.eventos (registro dos eventos recebidos).
      Captura:  node tools/shot.mjs --page tools/lab-atlas.html --eval "lab.cadeia()" --wait 400 --out x.png -->
@@ -92,12 +94,16 @@
 <script>
   /* escolhe a geometria: real (?geo=real) ou de ensaio (padrão); depois, o motor */
   (function () {
-    var real = /[?&]geo=real\b/.test(window.location.search);
-    window.__labGeo = real ? 'real' : 'ensaio';
-    var files = real
+    var m = /[?&]geo=([^&#]+)/.exec(window.location.search), val = m ? decodeURIComponent(m[1]) : '';
+    var real = val === 'real';
+    /* ?geo=_cand/geo-base-a,geo-esqueleto  carrega arquivos avulsos de js/atlas/ (só nomes simples, sem ".." nem endereço externo) */
+    var vazio = val === 'vazio';                             // ?geo=vazio: nenhuma geometria (para ver o estado vazio)
+    var avulsos = real || vazio || !val || val === 'ensaio' ? [] : val.split(',').filter(function (f) { return /^[\w-]+(\/[\w-]+)*$/.test(f); });
+    window.__labGeo = real ? 'real' : vazio ? 'vazio' : avulsos.length ? avulsos.join(', ') : 'ensaio';
+    var files = vazio ? [] : real
       ? ['geo-base', 'geo-anterior-superior', 'geo-anterior-inferior', 'geo-posterior-superior', 'geo-posterior-inferior',
         'geo-profunda-anterior', 'geo-profunda-posterior', 'geo-esqueleto', 'geo-neurovascular'].map(function (f) { return '../js/atlas/' + f + '.js'; })
-      : ['fixture-geo.js'];
+      : avulsos.length ? avulsos.map(function (f) { return '../js/atlas/' + f + '.js'; }) : ['fixture-geo.js'];
     files.push('../js/atlas/atlas.js');
     document.write(files.map(function (f) { return '<script src="' + f + '"><\/script>'; }).join(''));
   })();
@@ -107,7 +113,9 @@
   'use strict';
   var CA = window.CinesiAtlas, h = CA.h;
   var $ = function (id) { return document.getElementById(id); };
-  $('lab-geo').textContent = window.__labGeo === 'real' ? 'Geometria real (js/atlas/geo-*.js)' : 'Geometria de ensaio (tools/fixture-geo.js)';
+  $('lab-geo').textContent = window.__labGeo === 'real' ? 'Geometria real (js/atlas/geo-*.js)'
+    : window.__labGeo === 'ensaio' ? 'Geometria de ensaio (tools/fixture-geo.js)'
+    : window.__labGeo === 'vazio' ? 'Sem geometria (estado vazio)' : 'Geometria avulsa (js/atlas/: ' + window.__labGeo + ')';
 
   /* ---------- atlas principal ---------- */
   var atlas = CA.Atlas.create($('lab-main'), { view: 'anterior' });

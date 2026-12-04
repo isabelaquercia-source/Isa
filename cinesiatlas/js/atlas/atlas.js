@@ -23,13 +23,26 @@
      atlas.on(evento, fn) -> função que cancela / off(evento, fn)
        eventos: 'select' { id, tipo }, 'hover' { id }, 'label' { item }, 'view' { view },
                 'layers' { layers, depth, ghost }, 'zoom' { k }, 'flowend' {}
-     atlas.resize() / destroy()
+     atlas.resize() / destroy() / atlas.el (o elemento raiz, .atl)
      CA.Atlas.thumb(id, { size, view }) -> <svg>
      CA.Atlas.mini(container, { view, paint, layers, fade }) -> atlas não interativo e compacto
      CA.Atlas.kindOf(id) -> 'estrutura' | 'osso' | 'neurovascular' | null
      CA.Atlas.has(id, view?) / CA.Atlas.viewsOf(id)   (as mesmas consultas, sem precisar de instância)
 
-   Todas as chamadas toleram ids desconhecidos, repetição e qualquer ordem. */
+   Todas as chamadas toleram ids desconhecidos, repetição e qualquer ordem.
+
+   COMPORTAMENTOS QUE VALE SABER
+     - O container define o tamanho (sem altura, a raiz assume a proporção 3:7). O viewBox acompanha a proporção do
+       container e a prancha fica centrada: a sobra lateral é a margem onde os rótulos se apoiam.
+     - Clique ou toque numa peça sempre emite 'select' (mesmo repetindo a mesma); clique no fundo emite { id: null }.
+       atlas.select() só emite quando a seleção muda e nunca com { silent: true }.
+     - A seleção é guardada por id: se a estrutura não tem desenho na vista atual o realce some e volta com a vista.
+     - setDepth mexe em pele, músculos, tendões, profundos e esqueleto; nervos e artérias seguem como estavam.
+       setLayers com uma camada explícita tira o contorno fantasma dela; getDepth() devolve null fora dos 4 níveis.
+     - Rótulos: side é o lado da PRANCHA ('esq' = margem esquerda da tela). Sem margem (figura pequena) eles somem;
+       com pouca margem fica só o texto principal; no modo compact nunca aparecem.
+     - Roda do mouse: com Ctrl (ou Cmd) sempre amplia; sem Ctrl só amplia se a página não rola (ou wheel: 'always'),
+       senão a página rola e aparece a dica. Arrastar só desloca com a figura ampliada. */
 (function (CA) {
   'use strict';
   var G = CA.geom, GEO = CA.atlasGeo, U = CA.util, S = CA.s, h = CA.h;
@@ -281,8 +294,8 @@
       S('radialGradient', { id: uid + '-bone', cx: '0.42', cy: '0.36', r: '0.72' },
         S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.35' }),
         S('stop', { offset: '0.45', class: 'atl-g-hi', 'stop-opacity': '0' }),
-        S('stop', { offset: '0.55', class: 'atl-g-lo', 'stop-opacity': '0' }),
-        S('stop', { offset: '1', class: 'atl-g-lo', 'stop-opacity': '0.3' })),
+        S('stop', { offset: '0.55', class: 'atl-g-bone', 'stop-opacity': '0' }),
+        S('stop', { offset: '1', class: 'atl-g-bone', 'stop-opacity': '0.5' })),
       /* acetinado de tendões e fáscias: uma faixa de luz ao longo da peça */
       S('linearGradient', { id: uid + '-sat', x1: '0', y1: '0', x2: '1', y2: '0.25' },
         S('stop', { offset: '0', class: 'atl-g-lo', 'stop-opacity': '0.12' }),
@@ -534,6 +547,8 @@
       svg.setAttribute('viewBox', r3(st.vb.x) + ' ' + r3(st.vb.y) + ' ' + r3(vw) + ' ' + r3(vh));
       cancelAnim();
       var c = clampCam(st); st.k = c.k; st.tx = c.tx; st.ty = c.ty;
+      /* prancha pequena: os botões de zoom deitam (pouca altura) ou somem (pouca largura); pinça e duplo toque continuam */
+      if (ctrl) ctrl.setAttribute('data-modo', cw < 250 || ch < 190 ? 'oculto' : ch < 340 ? 'linha' : 'coluna');
       syncScale(true); applyCam(); layoutLabels();
       if (first && st.pendingFocus) { var pf = st.pendingFocus; st.pendingFocus = null; api.focus(pf.ids, pf.o); }
       return true;
@@ -545,6 +560,17 @@
       return el && el._atl ? el : null;
     }
     function shapeD(P) { return P.area ? P.d : P.lines.map(function (l) { return l.d; }).join(' '); }
+    /* peças só de traço (nervos, artérias, costelas): o realce acompanha a espessura w de cada traço
+       e o miolo é redesenhado por cima, para a peça escolhida aparecer mesmo sob outra camada */
+    function overLines(parent, P, classes, role) {
+      classes.forEach(function (cls) {
+        P.lines.forEach(function (l) {
+          var el = S('path', { class: cls, d: l.d, style: '--w:' + l.w, 'data-layer': P.layer });
+          if (role) el.setAttribute('data-role', role);
+          parent.appendChild(el);
+        });
+      });
+    }
     function drawSel() {
       selEls.forEach(function (el) { el.removeAttribute('data-sel'); el.setAttribute('aria-pressed', 'false'); });
       selEls = []; CA.clear(over.sel);
@@ -554,9 +580,11 @@
       over.sel.setAttribute('data-role', role && role !== 'neutra' ? role : '');
       rec.byId[id].forEach(function (pr) {
         if (!INTERACTIVE[pr.P.layer] || !layerOn(pr.P.layer)) return;
-        var d = shapeD(pr.P);
-        over.sel.appendChild(S('path', { class: 'atl-sel__halo', d: d }));
-        if (pr.P.area) over.sel.appendChild(S('path', { class: 'atl-sel__line', d: d }));
+        if (pr.P.area) {
+          var d = shapeD(pr.P);
+          over.sel.appendChild(S('path', { class: 'atl-sel__halo', d: d }));
+          over.sel.appendChild(S('path', { class: 'atl-sel__line', d: d }));
+        } else overLines(over.sel, pr.P, ['atl-sel__halo atl-over--w', 'atl-sel__case atl-over--w', 'atl-over__core atl-over--w'], role);
         if (cfg.interactive) { pr.el.setAttribute('data-sel', 'true'); pr.el.setAttribute('aria-pressed', 'true'); selEls.push(pr.el); }
       });
     }
@@ -639,9 +667,11 @@
       var sc = st.s, vb = st.vb, pad = 8, gap = 8, fig = rec.fig;
       var figL = (fig[0] - vb.x) * sc, figR = (fig[2] - vb.x) * sc;
       var room = Math.max(0, Math.min(figL, st.cw - figR) - pad - 12);
-      var narrow = room < 132 || st.cw < 480;
-      var maxW = narrow ? U.clamp(room, 54, 104) : Math.min(212, room);
-      root.setAttribute('data-labels', narrow ? 'estreito' : 'largo');
+      /* sem margem nenhuma (figura muito pequena) os rótulos somem; com pouca, fica só o texto principal */
+      var mode = room < 40 ? 'oculto' : (room < 132 || st.cw < 480) ? 'estreito' : 'largo', narrow = mode === 'estreito';
+      root.setAttribute('data-labels', mode);
+      if (mode === 'oculto') { labelRecs.forEach(function (L) { L.ex = null; }); return; }
+      var maxW = narrow ? U.clamp(room, 48, 112) : Math.min(212, room);
       labelsBox.style.setProperty('--atl-label-w', Math.round(maxW) + 'px');
       labelRecs.forEach(function (L) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; });
       ['esq', 'dir'].forEach(function (side) {
@@ -653,9 +683,9 @@
         var lim = bottom;
         for (i = col.length - 1; i >= 0; i--) { L = col[i]; if (L.y + L.h > lim) L.y = lim - L.h; lim = L.y - gap; }
         col.forEach(function (L) {
-          L.x = side === 'esq' ? edge - L.w : edge;
+          L.x = side === 'esq' ? Math.max(pad, edge - L.w) : Math.min(edge, st.cw - pad - L.w);
           L.el.style.left = Math.round(L.x) + 'px'; L.el.style.top = Math.round(L.y) + 'px';
-          L.ex = edge; L.ey = L.y + L.h / 2;
+          L.ex = side === 'esq' ? L.x + L.w : L.x; L.ey = L.y + L.h / 2;
         });
       });
       updateLeaders();
@@ -734,6 +764,7 @@
       }
       function frame(now) {
         if (dead || flowRun !== run) return;
+        if (root.isConnected === false) { st.flow = null; stopFlow(); return; }   // tiraram a figura da página sem destroy: não deixa o laço vivo
         if (!t0) t0 = now;
         var p = Math.min((now - t0) / dur, 1), fi = p * n, q = fi - 0.5, px = st.s * st.k || 1;
         light(Math.min(n - 1, Math.floor(fi)));
@@ -899,7 +930,12 @@
       (handlers[evt] = handlers[evt] || []).push(fn);
       return function () { api.off(evt, fn); };
     };
-    api.off = function (evt, fn) { if (handlers[evt]) handlers[evt] = handlers[evt].filter(function (f) { return f !== fn; }); return api; };
+    /* off(evento, fn) tira um ouvinte; off(evento) tira todos daquele evento */
+    api.off = function (evt, fn) {
+      if (!handlers[evt]) return api;
+      if (fn == null) delete handlers[evt]; else handlers[evt] = handlers[evt].filter(function (f) { return f !== fn; });
+      return api;
+    };
     api.resize = function () { measure(); return api; };
     api.destroy = function () {
       if (dead) return;
@@ -1023,8 +1059,10 @@
       try { vis = el.matches(':focus-visible'); } catch (err) { vis = true; }
       if (!vis) return;
       var P = el._atl.P, d = shapeD(P);
-      over.ring.appendChild(S('path', { class: 'atl-ring__out', d: d }));
-      over.ring.appendChild(S('path', { class: 'atl-ring__in', d: d }));
+      if (P.area) {
+        over.ring.appendChild(S('path', { class: 'atl-ring__out', d: d }));
+        over.ring.appendChild(S('path', { class: 'atl-ring__in', d: d }));
+      } else overLines(over.ring, P, ['atl-ring__out atl-over--w', 'atl-ring__in atl-over--w', 'atl-over__core atl-over--w'], st.paint[P.id]);
       /* se a peça em foco está fora da janela (figura ampliada), traz para dentro */
       var vb = st.vb, cx = P.anchor[0] * st.k + st.tx, cy = P.anchor[1] * st.k + st.ty;
       if (st.k > 1.001 && (cx < vb.x + 20 || cx > vb.x + vb.w - 20 || cy < vb.y + 20 || cy > vb.y + vb.h - 20)) {
@@ -1073,17 +1111,24 @@
     var size = Math.max(16, Number(o.size) || 96), vs = viewsOf(id);
     var view = VIEWS.indexOf(o.view) >= 0 && (!vs.length || vs.indexOf(o.view) >= 0) ? o.view : (vs[0] || 'anterior');
     var data = prepared(view), uid = 'atl' + (++SEQ), m = meta(id), mine = data.ids[id] || [];
-    var svg = S('svg', { class: 'atl-thumb', width: size, height: size, role: 'img', focusable: 'false', 'aria-label': 'Miniatura' + (m ? ': ' + m.nome : ''), 'data-id': String(id) });
+    var svg = S('svg', { class: 'atl-thumb', width: size, height: size, role: 'img', focusable: 'false', 'aria-label': 'Miniatura' + (m ? ': ' + m.nome : ''), 'data-id': String(id), 'data-view': view });
     var box, f = data.fig, side;
     if (!mine.length) {                                      // sem desenho: silhueta inteira, apagada
       side = Math.max(f[2] - f[0], f[3] - f[1]) + 40;
       box = [(f[0] + f[2]) / 2 - side / 2, (f[1] + f[3]) / 2 - side / 2, side];
       svg.setAttribute('data-empty', 'true');
     } else {
+      var boxOf = function (list) { var b = null; list.forEach(function (P) { b = unionBox(b, P.bbox); }); return b; };
       var pick = mine.filter(function (P) { return P.lado === 'meio'; });
-      if (!pick.length) pick = mine.filter(function (P) { return P.lado === 'esq'; });
-      if (!pick.length) pick = mine;
-      var bb = null; pick.forEach(function (P) { bb = unionBox(bb, P.bbox); });
+      if (!pick.length) {
+        var le = mine.filter(function (P) { return P.lado === 'esq'; }), ld = mine.filter(function (P) { return P.lado === 'dir'; });
+        if (le.length && ld.length) {
+          /* par colado à linha média (peitorais, glúteos): mostra os dois; par afastado (coxas, braços): um lado só */
+          var be = boxOf(le), bd = boxOf(ld), vao = Math.max(be[0], bd[0]) - Math.min(be[2], bd[2]);
+          pick = vao < (be[2] - be[0]) * 0.35 ? mine : le;
+        } else pick = le.length ? le : mine;
+      }
+      var bb = boxOf(pick);
       var bw = bb[2] - bb[0], bh = bb[3] - bb[1];
       /* peça alongada: recorta o trecho central em vez de encolher tudo para caber */
       side = U.clamp(Math.max(bw, bh) * 1.3 + 24, 110, Math.min(bw, bh) * 2.6 + 96);

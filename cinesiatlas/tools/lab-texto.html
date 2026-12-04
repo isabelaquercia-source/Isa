@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de texto · CinesiAtlas</title>
+<!-- Amostra da voz tipográfica do app com conteúdo real: serve para conferir caixa alta, peso, espaço e estrutura. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body { overflow: auto; }
+  .lab { max-width: 1180px; margin: 0 auto; padding: var(--s-8) var(--s-6) var(--s-12); display: flex; flex-direction: column; gap: var(--s-8); }
+  .lab-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+  .lab-passos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+  .lab-ficha-head { display: flex; flex-direction: column; gap: var(--s-2); }
+  .lab-ficha-head h2 { font-size: var(--text-2xl); }
+  @media (max-width: 899px) { .lab { padding: var(--s-5) var(--s-4) var(--s-10); gap: var(--s-6); } .lab-grid, .lab-passos { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="lab" id="lab"></div>
+<script src="../js/ns.js"></script>
+<script src="../js/data/registry.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/data/estruturas-coxa.js"></script>
+<script src="../js/data/movimentos-1.js"></script>
+<script>
+(function () {
+  var CA = window.CinesiAtlas, h = CA.h;
+  CA.data.finalize();
+  var e = CA.data.get('estruturas', 'reto-femoral');
+  var mov = CA.data.get('movimentos', 'agachamento-overhead');
+  var comp = mov.compensacoes[0];
+  function html(tag, cls, markup) { var el = document.createElement(tag); if (cls) el.className = cls; el.innerHTML = markup; return el; }
+  function lista(arr) { return h('ul', { class: 'bullets' }, arr.map(function (t) { return h('li', null, t); })); }
+  function par(dt, dd) { return h('div', null, h('dt', null, dt), h('dd', null, dd)); }
+
+  var root = document.getElementById('lab');
+  root.appendChild(h('header', { class: 'page-head' },
+    h('div', null,
+      h('div', { class: 'eyebrow' }, 'Anatomia · Coxa'),
+      h('h1', { class: 'page-title' }, 'Mapa anatômico'),
+      h('p', { class: 'page-sub' }, 'Toque em um músculo para abrir a ficha. Verde-azulado marca a cadeia ativa; laranja, a cadeia secundária.')),
+    h('div', { class: 'row wrap' },
+      h('div', { class: 'seg' },
+        h('button', { class: 'seg__btn', 'aria-pressed': 'true' }, 'Anterior'),
+        h('button', { class: 'seg__btn', 'aria-pressed': 'false' }, 'Posterior'),
+        h('button', { class: 'seg__btn', 'aria-pressed': 'false' }, '3D')),
+      h('button', { class: 'btn' }, 'Redefinir'),
+      h('button', { class: 'btn btn--primary' }, 'Ver em contexto'))));
+
+  var ficha = h('section', { class: 'panel' },
+    h('div', { class: 'panel__head' }, h('span', { class: 'section-label' }, 'Músculo selecionado'), h('span', { class: 'chip chip--brand' }, 'Cadeia LSA')),
+    h('div', { class: 'panel__body' },
+      h('div', { class: 'lab-ficha-head' },
+        h('h2', null, e.nome),
+        h('p', { class: 'latim' }, e.latim + ' · ' + e.grupo),
+        h('p', { class: 'prosa--forte' }, e.funcaoSimples)),
+      h('hr', { class: 'divider' }),
+      h('dl', { class: 'dl' },
+        par('Onde fica', e.onde),
+        par('Origem', lista(e.origem)),
+        par('Inserção', lista(e.insercao)),
+        par('O que faz', lista(e.acoes)),
+        par('Inervação', e.inervacao.nervo + ' (' + e.inervacao.raizes + ')'),
+        par('Costuma', e.tendenciaTexto))));
+
+  var passos = h('div', { class: 'lab-passos' }, comp.correcao.map(function (c, i) {
+    return h('div', { class: 'passo' },
+      h('span', { class: 'passo__n' }, String(i + 1)),
+      h('span', { class: 'passo__titulo' }, c.titulo),
+      h('p', { class: 'passo__texto' }, c.texto));
+  }));
+  function checks(cls, icon, arr) {
+    return h('ul', { class: 'checks ' + cls }, arr.map(function (t) { return h('li', null, CA.icon(icon, { size: 20 }), h('span', null, t)); }));
+  }
+  var direita = h('div', { class: 'col gap-6' },
+    h('section', { class: 'panel' },
+      h('div', { class: 'panel__head' }, h('span', { class: 'section-label section-label--danger' }, 'Compensação'), h('span', { class: 'chip chip--danger' }, 'Padrão compensatório')),
+      h('div', { class: 'panel__body' },
+        h('div', { class: 'bloco' }, h('h3', null, comp.nome), h('p', { class: 'muted' }, comp.oQueSeVe)),
+        h('div', { class: 'bloco' }, h('span', { class: 'section-label section-label--danger' }, 'O que se vê'), checks('checks--bad', 'circle-x', comp.pontos)),
+        h('div', { class: 'bloco' }, h('span', { class: 'section-label' }, 'No padrão ideal'), checks('checks--ok', 'circle-check', mov.ideal.pontos)))),
+    h('section', { class: 'panel' },
+      h('div', { class: 'panel__head' }, h('span', { class: 'section-label section-label--accent' }, 'Sequência de correção'), h('span', { class: 'mono muted' }, '4 passos')),
+      h('div', { class: 'panel__body' }, passos)));
+
+  root.appendChild(h('div', { class: 'lab-grid' }, ficha, direita));
+})();
+</script>
+</body>
+</html>
