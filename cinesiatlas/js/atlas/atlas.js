@@ -542,11 +542,15 @@
       var cw = root.clientWidth, ch = root.clientHeight;
       if (!cw || !ch) return false;
       var first = !st.s, sc = Math.min(cw / W, ch / H), vw = cw / sc, vh = ch / sc;
+      /* enquadramento em andamento (focus/reset): medir de novo com o mesmo tamanho não pode interrompê-lo; se o
+         tamanho mudou, o alvo é refeito para o novo viewBox (centro e zoom iguais) em vez de se perder no caminho */
+      if (!first && camTarget && cw === st.cw && ch === st.ch) return true;
+      var alvo = !first && camTarget ? { k: camTarget.k, cx: (st.vb.x + st.vb.w / 2 - camTarget.tx) / camTarget.k, cy: (st.vb.y + st.vb.h / 2 - camTarget.ty) / camTarget.k } : null;
       /* o viewBox acompanha a proporção do container: a prancha fica centrada e sobra margem para os rótulos */
       st.cw = cw; st.ch = ch; st.s = sc; st.vb = { x: MID - vw / 2, y: H / 2 - vh / 2, w: vw, h: vh };
       svg.setAttribute('viewBox', r3(st.vb.x) + ' ' + r3(st.vb.y) + ' ' + r3(vw) + ' ' + r3(vh));
       cancelAnim();
-      var c = clampCam(st); st.k = c.k; st.tx = c.tx; st.ty = c.ty;
+      var c = clampCam(alvo ? { k: alvo.k, tx: st.vb.x + vw / 2 - alvo.cx * alvo.k, ty: st.vb.y + vh / 2 - alvo.cy * alvo.k } : st); st.k = c.k; st.tx = c.tx; st.ty = c.ty;
       /* prancha pequena: os botões de zoom deitam (pouca altura) ou somem (pouca largura); pinça e duplo toque continuam */
       if (ctrl) ctrl.setAttribute('data-modo', cw < 250 || ch < 190 ? 'oculto' : ch < 340 ? 'linha' : 'coluna');
       syncScale(true); applyCam(); layoutLabels();
