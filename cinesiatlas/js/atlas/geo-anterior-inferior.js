@@ -21,7 +21,10 @@
    SOBREPOSIÇÃO (z, de baixo para cima)
      coxa:  pectineo 1 < adutor-longo 2 = vasto-lateral 2 < gracil 3 = vasto-medial 3 < reto-femoral 5 < tensor-da-fascia-lata 6 < sartorio 7
      perna: soleo 0 < gastrocnemio 1 < extensores-longos-dos-dedos 2 < fibulares 3 < tibial-anterior 4
-     trato-iliotibial e ligamento-da-patela ficam na camada do conectivo, por cima dos músculos. */
+     trato-iliotibial e ligamento-da-patela ficam na camada do conectivo, por cima dos músculos.
+   FIBRAS
+     fibers.angle é o ângulo da reta na prancha, com y para baixo, como no motor (hatchAngle): entre 0 e 90 a fibra desce para a direita
+     (para a linha média, nesta metade); entre 90 e 180 desce para a esquerda (para fora). Vale da origem para a inserção. */
 (function (CA) {
   'use strict';
   var geo = CA.atlasGeo, L = geo.landmarks, G = geo.guides;
@@ -115,7 +118,7 @@
       PAT = L.patela, TUB = L.tuberosidadeDaTibia, GERDY = L.tuberculoDeGerdy, GANSO = L.pataDeGanso, CF = L.cabecaDaFibula,
       MM = L.maleoloMedial, ML = L.maleoloLateral, Q5 = L.baseDoQuintoMetatarso, DEDO2 = L.pontaDoPe;
   /* níveis das guias de largura */
-  var Y_COXA = G.coxaMeio.y, Y_PANT = G.panturrilha.y, Y_PERNA = G.pernaMeio.y, Y_TORN = G.tornozelo.y, Y_PE = G.pe.y;
+  var Y_COXA = G.coxaMeio.y, Y_PANT = G.panturrilha.y, Y_PERNA = G.pernaMeio.y, Y_PE = G.pe.y;
 
   /* ---------- pontos e curvas que este arquivo acrescenta (derivados dos pontos de referência) ---------- */
   /* crista ilíaca vista de frente: da eias (t = 0) até o ponto mais alto e lateral da crista (t = 1), d unidades para o lado da coxa
@@ -186,7 +189,7 @@
 
   /* ================= QUADRIL ================= */
   var tensor = {
-    id: 'tensor-da-fascia-lata', side: 'par', z: 6, fibers: { angle: 86 }, label: [205.5, 684],
+    id: 'tensor-da-fascia-lata', side: 'par', z: 6, fibers: { angle: 94 }, label: [205.5, 684],
     shapes: [blob([canto(crista(0, 0.8))].concat(                                  // eias
       pela(tflMed, [640, 662, 688, 712, 734, 752, 764]),                           // borda de dentro
       [APICE_TFL],                                                                 // ponta: entra no trato iliotibial
@@ -206,7 +209,7 @@
 
   /* ================= COXA ================= */
   var vastoLateral = {
-    id: 'vasto-lateral', side: 'par', z: 2, fibers: { angle: 104 }, label: [210.5, 850],
+    id: 'vasto-lateral', side: 'par', z: 2, fibers: { angle: 76 }, label: [210.5, 850],
     shapes: [blob([de(TM, 5, 10), de(TM, 13, 6.5), de(TM, 22, 6.5)].concat(        // base do trocanter maior (coberta pelo tensor)
       pela(retoLat, [705, 720, 750, 785, 820, 850, 875, 890, 899], -0.5),          // junto ao reto femoral
       pela(tendaoLat, [910, 925, 934], -0.6),                                      // junto ao tendão do quadríceps
@@ -215,7 +218,7 @@
       [lat(720, 3.8), lat(704, 5)]))]
   };
   var retoFemoral = {
-    id: 'reto-femoral', side: 'par', z: 5, fibers: { angle: 93 }, label: [232.5, 805],
+    id: 'reto-femoral', side: 'par', z: 5, fibers: { angle: 87 }, label: [232.5, 805],
     shapes: [blob([de(EIAI, -1.3, 1.5)].concat(                                    // tendão na eiai (por baixo do sartório e do tensor)
       pela(retoLat, [665, 690, 720, 750, 785, 820, 850, 875, 890, 899]),
       [ex(905.5, -7.45), ex(908, -2.25), ex(905.5, 2.85)],                         // fim do ventre, onde nasce o tendão do quadríceps
@@ -224,7 +227,7 @@
     lines: [traco([ex(715, -12.8), ex(760, -10.3), ex(805, -8), ex(850, -5.6)], 0.9)]   // tendão central (músculo bipenado)
   };
   var vastoMedial = {
-    id: 'vasto-medial', side: 'par', z: 3, fibers: { angle: 58 }, label: [257.5, 905],
+    id: 'vasto-medial', side: 'par', z: 3, fibers: { angle: 122 }, label: [257.5, 905],
     shapes: [blob([canto(ex(748, 3.2))].concat(                                    // ponta de cima, entre o reto femoral e o sartório
       pela(retoMed, [770, 785, 820, 850, 875, 888], -1),                           // junto ao reto femoral
       pela(tendaoMed, [899, 910, 925, 938], 0.6),                                  // junto ao tendão do quadríceps
@@ -233,7 +236,7 @@
       pela(sartLat, [942, 926, 901, 876, 846, 816, 786, 762], 1.5)))]              // junto ao sartório (entra um pouco por baixo dele)
   };
   var sartorio = {
-    id: 'sartorio', side: 'par', z: 7, fibers: { angle: 104 }, label: [258.5, 756],
+    id: 'sartorio', side: 'par', z: 7, fibers: { angle: 76 }, label: [258.5, 756],
     shapes: [blob([canto(de(EIAS, 0.4, 1))].concat(                                // eias
       pela(sartLat, [632, 641, 666, 696, 726, 756, 786, 816, 846, 876, 901, 926, 950, 975, 996, 1010]),
       [de(GANSO, -1.8, 3.3), de(GANSO, 0, 7), de(GANSO, 3.8, 5.7)],                // pata de ganso
@@ -241,7 +244,7 @@
       [de(EIAS, 5.3, 8.5)]))]
   };
   var gracil = {
-    id: 'gracil', side: 'par', z: 3, fibers: { angle: 86 }, label: [288.5, 790],
+    id: 'gracil', side: 'par', z: 3, fibers: { angle: 94 }, label: [288.5, 790],
     shapes: [blob([de(ORIGEM_GRACIL, -3.7, -3), de(ORIGEM_GRACIL, 0.5, -0.5), de(ORIGEM_GRACIL, 3.7, 4), de(ORIGEM_GRACIL, 3.8, 9)].concat(   // púbis, junto à sínfise
       [729, 745, 772, 800, Y_COXA, 852, 875, 896, 912, 930, 950, 975].map(function (y) { return med(y, 2.6); }),   // borda medial da coxa
       [med(990, 2.7), med(1000, 3.5), de(GANSO, 10.9, -5), de(GANSO, 5.9, 4)],     // o tendão contorna o côndilo medial
@@ -258,7 +261,7 @@
       [ex(777, -4.5), ex(766, 0.9), ex(751, 9.4), ex(735.5, 18.8), ex(721, 27.7), ex(709, 36.2)]))]   // borda de cima, junto ao pectíneo
   };
   var pectineo = {
-    id: 'pectineo', side: 'par', z: 1, fibers: { angle: 56 }, label: [266, 701],
+    id: 'pectineo', side: 'par', z: 1, fibers: { angle: 124 }, label: [266, 701],
     shapes: [blob([canto(inguinal(0.65, 3)), inguinal(0.8, 2.4), canto(inguinal(0.97, 2.2)),   // linha pectínea do púbis, logo abaixo do ligamento inguinal
       ex(707, 35.6), ex(719.5, 27.2), ex(734, 18.3), ex(749.5, 8.9), ex(762, 0.4),             // borda de baixo, junto ao adutor longo
       de(LINHA_PECTINEA, 5, 32.5), de(LINHA_PECTINEA, 1.5, 24), de(LINHA_PECTINEA, 0, 8), de(LINHA_PECTINEA, -0.5, -8),   // linha pectínea do fêmur
@@ -283,7 +286,7 @@
 
   /* ================= PERNA E PÉ ================= */
   var tibialAnterior = {
-    id: 'tibial-anterior', side: 'par', z: 4, fibers: { angle: 94 }, label: [234.5, 1080],
+    id: 'tibial-anterior', side: 'par', z: 4, fibers: { angle: 86 }, label: [234.5, 1080],
     shapes: [blob([de(TUB, -16.4, 1.5), de(TUB, -10.6, -3.5), de(TUB, -3.1, -0.5)].concat(   // côndilo lateral da tíbia, abaixo do tubérculo de Gerdy
       pela(cristaTibia, [1022, 1030, 1050, Y_PANT, Y_PERNA, 1170], -0.8),          // borda de dentro: junto à crista da tíbia
       [ex(1200, 8), ex(1230, 10.5)],                                               // começo do tendão, no terço de baixo
@@ -293,7 +296,7 @@
       pela(tibialLat, [1205, 1195, 1180, 1160, Y_PERNA, 1110, Y_PANT, 1065, 1040, 1025])))]   // borda de fora, junto aos extensores
   };
   var extensores = {
-    id: 'extensores-longos-dos-dedos', side: 'par', z: 2, fibers: { angle: 92 }, label: [225.5, 1160],
+    id: 'extensores-longos-dos-dedos', side: 'par', z: 2, fibers: { angle: 88 }, label: [225.5, 1160],
     shapes: [
       /* extensor longo dos dedos: ventre e feixe de tendões até a frente do tornozelo */
       blob([de(GERDY, -3.3, 16), de(GERDY, -0.1, 12.5), de(GERDY, 3, 16.5)].concat(   // côndilo lateral da tíbia e fíbula, entre o tibial anterior e os fibulares
@@ -315,7 +318,7 @@
     ]
   };
   var fibulares = {
-    id: 'fibulares', side: 'par', z: 3, fibers: { angle: 92 }, label: [211.5, 1085],
+    id: 'fibulares', side: 'par', z: 3, fibers: { angle: 88 }, label: [211.5, 1085],
     shapes: [
       /* fibular longo (da cabeça da fíbula) e fibular curto (terço de baixo): os tendões descem para trás do maléolo lateral */
       blob([de(CF, -2.5, 6), de(CF, 0.7, 3.5), de(CF, 4.2, 6.5)].concat(
@@ -327,7 +330,7 @@
     ]
   };
   var gastrocnemio = {
-    id: 'gastrocnemio', side: 'par', z: 1, fibers: { angle: 88 }, label: [273.5, 1090],
+    id: 'gastrocnemio', side: 'par', z: 1, fibers: { angle: 92 }, label: [273.5, 1090],
     shapes: [
       /* cabeça medial: a borda mais saliente da panturrilha */
       blob([canto(de(GANSO, 11.9, 10))].concat(

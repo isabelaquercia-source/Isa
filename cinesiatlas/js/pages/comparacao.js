@@ -120,6 +120,17 @@
     cacheDeitado[movId] = r; return r;
   }
 
+  /* Os seletores mostram só o que o boneco já sabe animar; se nada chegou ainda, mostram tudo (em preparação). */
+  function movsVisiveis() {
+    var todos = CA.data.movimentos, com = todos.filter(function (m) { return !!defRig(m.id); });
+    return com.length ? com : todos;
+  }
+  function compsVisiveis(mv) {
+    var d = defRig(mv && mv.id), cs = lista(mv && mv.compensacoes);
+    var com = d && d.compensacoes ? cs.filter(function (c) { return !!d.compensacoes[c.id]; }) : [];
+    return com.length ? com : cs;
+  }
+
   /* ---------------- pequenos construtores ---------------- */
   function rotulo(texto, tom, tag) {
     return h(tag || 'h3', { class: 'section-label' + (tom ? ' section-label--' + tom : '') }, texto);
@@ -202,7 +213,7 @@
     el.pickMov = seletor({ rotulo: 'Movimento', classe: 'cp-pick--mov', aoEscolher: function (id) { selecionar(id, null); } });
     el.pickComp = seletor({ rotulo: 'Compensação', classe: 'cp-pick--comp', aoEscolher: function (id) { selecionar(E.mov, id); } });
     function passo(d) {
-      var cs = lista(movAtual() && movAtual().compensacoes); if (cs.length < 2) return;
+      var cs = compsVisiveis(movAtual()); if (cs.length < 2) return;
       var i = cs.map(function (c) { return c.id; }).indexOf(E.comp);
       selecionar(E.mov, cs[(i + d + cs.length) % cs.length].id);
     }
@@ -594,9 +605,13 @@
   /* ---------------- seleção ---------------- */
   function selecionar(movId, compId, o) {
     o = o || {};
-    var todos = CA.data.movimentos, mv = movDe(movId) || movDe(E.mov) || movDe(pref.mov) || todos[0];
+    var todos = movsVisiveis();
+    function visivel(m) { return m && todos.indexOf(m) >= 0 ? m : null; }
+    var mv = visivel(movDe(movId)) || visivel(movDe(E.mov)) || visivel(movDe(pref.mov)) || todos[0];
     if (!mv) return;
-    var c = compDe(mv, compId) || compDe(mv, mv.id === E.mov ? E.comp : null) || compDe(mv, pref.comps[mv.id]) || lista(mv.compensacoes)[0];
+    var comps = compsVisiveis(mv);
+    function compVisivel(id) { return comps.filter(function (x) { return x.id === id; })[0] || null; }
+    var c = compVisivel(compId) || compVisivel(mv.id === E.mov ? E.comp : null) || compVisivel(pref.comps[mv.id]) || comps[0];
     if (!c) c = { id: '', nome: 'Sem compensações cadastradas', pontos: [], dicas: [], correcao: [] };
     var mudouMov = mv.id !== E.mov, mudou = mudouMov || c.id !== E.comp;
     if (!mudou && !o.forcar) return;
@@ -612,12 +627,12 @@
         return { value: m.id, titulo: m.nomeCurto || m.nome, sub: (m.padrao ? m.padrao + ' · ' : '') + n + (n === 1 ? ' compensação' : ' compensações'), nota: defRig(m.id) ? null : 'Animação em preparação' };
       }), mv.id);
       var d = defRig(mv.id);
-      el.pickComp.setItens(lista(mv.compensacoes).map(function (x, i) {
+      el.pickComp.setItens(comps.map(function (x, i) {
         var art = x.articulacaoChave ? CA.data.get('articulacoes', x.articulacaoChave) : null;
-        return { value: x.id, titulo: x.nome, sub: (i + 1) + ' de ' + mv.compensacoes.length + (art ? ' · ' + art.nome : ''), nota: d && !(d.compensacoes && d.compensacoes[x.id]) ? 'Animação em preparação' : null };
+        return { value: x.id, titulo: x.nome, sub: (i + 1) + ' de ' + comps.length + (art ? ' · ' + art.nome : ''), nota: d && !(d.compensacoes && d.compensacoes[x.id]) ? 'Animação em preparação' : null };
       }), c.id);
     } else el.pickComp.setValor(c.id);
-    var varias = lista(mv.compensacoes).length > 1;
+    var varias = comps.length > 1;
     el.anterior.disabled = !varias; el.proxima.disabled = !varias;
 
     /* palco e ficha */

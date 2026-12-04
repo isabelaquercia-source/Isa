@@ -36,7 +36,7 @@ const ctx = vm.createContext({ window: win, globalThis: win, console });
 const load = (rel) => vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ctx, { filename: rel });
 load('js/ns.js'); load('js/data/registry.js'); load('js/atlas/geom.js');
 const dir = path.join(ROOT, 'js/atlas');
-const files = csv(a.files, fs.readdirSync(dir).filter((f) => /^geo-.*\.js$/.test(f)).sort());
+const files = csv(a.files, fs.readdirSync(dir).filter((f) => /^geo-.*\.js$/.test(f)).sort((x, y) => (x === 'geo-base.js' ? -1 : y === 'geo-base.js' ? 1 : x.localeCompare(y))));
 const notes = [];
 for (const f of files) {
   try { load('js/atlas/' + f); } catch (e) { notes.push(`ERRO ao carregar ${f}: ${e.message}`); }
