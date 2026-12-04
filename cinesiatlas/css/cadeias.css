@@ -1,1 +1,110 @@
-/* CinesiAtlas · cadeias (a escrever) */
+/* CinesiAtlas · página Cadeias miofasciais (js/pages/cadeias.js). Prefixo .cd-. Cores só pelos tokens.
+   >= 1400 px   lista | prancha | ficha, cada zona rola por dentro
+   900 a 1399   faixa de siglas + prancha | ficha; a lista é gaveta que vem da esquerda
+   < 900 px     uma coluna que rola: faixa de siglas, prancha (cerca de 55% da tela) e ficha; a lista é gaveta inferior */
+
+.cd-page { overflow: hidden; }
+.cd {
+  --cd-gap: var(--s-3);
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: grid; gap: var(--cd-gap); padding: var(--cd-gap);
+  grid-template-columns: clamp(248px, 18vw, 300px) minmax(0, 1fr) clamp(340px, 27vw, 440px);
+  grid-template-rows: minmax(0, 1fr);
+}
+.cd-lista, .cd-ficha { overflow: hidden; min-width: 0; }
+.cd-centro { display: flex; flex-direction: column; gap: var(--cd-gap); min-width: 0; min-height: 0; }
+
+/* ---------- lista ---------- */
+.cd-lista__cab { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-2); flex: none; padding: var(--s-4); border-bottom: 1px solid var(--line); }
+.cd-lista__titulo { font-size: var(--text-lg); line-height: 1.15; }
+.cd-lista__sub { margin-top: var(--s-2); font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+.cd-lista__fechar { display: none; }
+.cd-lista__corpo { flex: 1 1 auto; min-height: 0; padding: var(--s-2) var(--s-2) var(--s-5); }
+.cd-grupo { padding: var(--s-4) var(--s-3) var(--s-2); }
+.cd-item { display: flex; align-items: center; gap: 2px; }
+.cd-item__btn { flex: 1 1 auto; min-width: 0; min-height: 56px; align-items: flex-start; }
+.cd-item__txt { display: block; min-width: 0; }
+.cd-item .list-row__title { display: block; font-size: var(--text-sm); letter-spacing: var(--track-caps); text-transform: uppercase; }
+.cd-item .list-row__sub { display: block; font-size: 0.8125rem; }
+.cd-item__btn[aria-current="true"] .sigla { background: var(--role-ativa); color: var(--on-brand); }
+.cd-item[data-sec="true"] .sigla { background: var(--role-secundaria); color: var(--ink); }
+
+/* ---------- faixa de siglas (telas sem a lista fixa) ---------- */
+.cd-faixa { display: none; flex: none; align-items: center; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.cd-faixa::-webkit-scrollbar { display: none; }
+.cd-faixa__lista { flex: none; min-height: 44px; }
+.cd-faixa__btn {
+  flex: none; min-width: 56px; min-height: 44px; padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink-2);
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.06em;
+}
+.cd-faixa__btn[data-sec="true"] { border-color: var(--role-secundaria); color: var(--ink); }
+.cd-faixa__btn[aria-current="true"] { background: var(--role-ativa); border-color: var(--role-ativa); color: var(--on-brand); }
+
+/* ---------- prancha ---------- */
+.cd-prancha { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.cd-barra { flex: none; display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3); }
+.cd-mapa { position: relative; flex: 1 1 auto; min-height: 0; }
+.cd-pe { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); background: var(--surface); }
+.cd-comp__sel { width: auto; max-width: 100%; min-height: 40px; font-size: var(--text-sm); }
+/* destaque de um trecho: o resto da cadeia clareia e o trecho ganha contorno forte */
+.cd-mapa[data-foco="true"] .atl-p[data-role="ativa"]:not([data-cd-luz]) { --p-fill: color-mix(in srgb, var(--role-ativa) 45%, var(--surface)); }
+.cd-mapa .atl-p[data-cd-luz] .atl-fill { stroke-width: 2.4px; fill-opacity: 1; }
+
+/* ---------- ficha ---------- */
+.cd-ficha__corpo { flex: 1 1 auto; min-height: 0; }
+.cd-ficha__dentro { padding: var(--s-5); }
+.cd-cab { display: flex; flex-direction: column; gap: var(--s-2); }
+.cd-cab__topo { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.cd-cab__sigla { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 800; line-height: 1; color: var(--brand-ink); }
+.cd-cab__nome { font-size: var(--text-xl); line-height: 1.15; }
+.cd-resumo { margin: var(--s-5) 0 var(--s-6); padding-left: var(--s-4); border-left: 3px solid var(--brand); }
+.cd-sub { font-size: var(--text-sm); font-weight: var(--w-heavy); letter-spacing: var(--track-caps); text-transform: uppercase; }
+.cd-nota { display: flex; gap: var(--s-2); font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+.cd-nota .icon { flex: none; margin-top: 2px; }
+.cd-modelo { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.cd-fontes { font-size: var(--text-sm); color: var(--ink-2); }
+.cd-passos { display: flex; flex-direction: column; gap: var(--s-4); }
+.cd-passo__txt { line-height: 1.55; }
+
+.cd-trajeto { display: flex; flex-direction: column; gap: var(--s-2); }
+.cd-osso { position: relative; padding: 2px 0 2px 40px; font-size: var(--text-sm); line-height: 1.45; color: var(--ink-2); }
+.cd-osso::before { content: ""; position: absolute; left: 9px; top: 0.5em; width: 8px; height: 8px; border: 2px solid var(--brand); border-radius: 50%; background: var(--surface); }
+.cd-trecho { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-2); margin: 0 calc(-1 * var(--s-2)); border-radius: var(--radius); }
+.cd-trecho:hover, .cd-trecho[data-atual="true"] { background: var(--brand-soft); }
+.cd-trecho__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 700; }
+.cd-trecho__nome { font-weight: var(--w-medium); line-height: 1.45; }
+.cd-trecho__ests { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.cd-est { min-height: 36px; white-space: normal; text-align: left; cursor: pointer; background: var(--surface); color: var(--ink); }
+.cd-est:hover { border-color: var(--brand); color: var(--brand-ink); }
+.cd-est[data-desenho="false"] { border-style: dashed; color: var(--ink-2); }
+.cd-rig { height: 300px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+
+/* ---------- 900 a 1399: lista em gaveta lateral ---------- */
+@media (max-width: 1399px) {
+  .cd { grid-template-columns: minmax(0, 1fr) clamp(320px, 36vw, 420px); }
+  .cd-faixa { display: flex; }
+  .cd-lista__fechar { display: inline-grid; }
+}
+@media (min-width: 900px) and (max-width: 1399px) {
+  .cd-lista {
+    position: absolute; z-index: 20; left: var(--cd-gap); top: var(--cd-gap); bottom: var(--cd-gap); width: min(340px, calc(100% - 2 * var(--cd-gap)));
+    border-color: var(--line-strong); box-shadow: var(--shadow-3);
+    transform: translateX(calc(-100% - 2 * var(--cd-gap))); visibility: hidden; transition: transform 0.26s var(--ease), visibility 0s linear 0.26s;
+  }
+  .cd-lista[data-open="true"] { transform: none; visibility: visible; transition: transform 0.26s var(--ease), visibility 0s; }
+}
+/* ---------- celular e iPad em pé: uma coluna que rola ---------- */
+@media (max-width: 899px) {
+  .cd-page { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .cd { --cd-gap: var(--s-2); display: flex; flex-direction: column; flex: none; }
+  .cd-centro { flex: none; }
+  .cd-prancha { flex: none; }
+  .cd-mapa { flex: none; height: 55vh; min-height: 360px; }
+  .cd-ficha, .cd-ficha__corpo { overflow: visible; }
+  .cd-ficha__dentro { padding: var(--s-5) var(--s-4) var(--s-8); }
+  .cd-est { min-height: 44px; }
+  .cd-comp__sel { width: 100%; min-height: 44px; }
+  .cd-tocar { padding-left: var(--s-3); padding-right: var(--s-3); }
+}
+@media (prefers-reduced-motion: reduce) { .cd-lista { transition: none !important; } }
