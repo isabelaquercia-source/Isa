@@ -273,10 +273,16 @@
     return S('defs', null,
       /* volume: luz no alto à esquerda, sombra suave na borda (em unidades da caixa de cada peça) */
       S('radialGradient', { id: uid + '-vol', cx: '0.4', cy: '0.34', r: '0.74' },
-        S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.3' }),
-        S('stop', { offset: '0.5', class: 'atl-g-hi', 'stop-opacity': '0' }),
-        S('stop', { offset: '0.62', class: 'atl-g-lo', 'stop-opacity': '0' }),
+        S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.2' }),
+        S('stop', { offset: '0.46', class: 'atl-g-hi', 'stop-opacity': '0' }),
+        S('stop', { offset: '0.6', class: 'atl-g-lo', 'stop-opacity': '0' }),
         S('stop', { offset: '1', class: 'atl-g-lo', 'stop-opacity': '0.2' })),
+      /* ossos: sombra de borda mais marcada, para o marfim ganhar corpo sobre a pele */
+      S('radialGradient', { id: uid + '-bone', cx: '0.42', cy: '0.36', r: '0.72' },
+        S('stop', { offset: '0', class: 'atl-g-hi', 'stop-opacity': '0.35' }),
+        S('stop', { offset: '0.45', class: 'atl-g-hi', 'stop-opacity': '0' }),
+        S('stop', { offset: '0.55', class: 'atl-g-lo', 'stop-opacity': '0' }),
+        S('stop', { offset: '1', class: 'atl-g-lo', 'stop-opacity': '0.3' })),
       /* acetinado de tendões e fáscias: uma faixa de luz ao longo da peça */
       S('linearGradient', { id: uid + '-sat', x1: '0', y1: '0', x2: '1', y2: '0.25' },
         S('stop', { offset: '0', class: 'atl-g-lo', 'stop-opacity': '0.12' }),
@@ -298,7 +304,7 @@
       if (inter && P.small) g.appendChild(S('path', { class: 'atl-hit', d: P.d }));
       g.appendChild(S('path', { class: 'atl-fill', d: P.d }));
       if (!ctx.lite && P.layer !== 'pele' && P.layer !== 'detalhe') {
-        g.appendChild(S('path', { class: 'atl-vol', d: P.d, fill: 'url(#' + ctx.uid + (P.layer === 'conectivo' ? '-sat' : '-vol') + ')' }));
+        g.appendChild(S('path', { class: 'atl-vol', d: P.d, fill: 'url(#' + ctx.uid + (P.layer === 'conectivo' ? '-sat' : P.layer === 'esqueleto' ? '-bone' : '-vol') + ')' }));
         var fib = fiberPath(P, ctx.fibGap);
         if (fib) g.appendChild(S('path', { class: 'atl-fib', d: fib }));
       }
@@ -321,7 +327,7 @@
   /* Uma vista inteira, montada de uma vez fora do documento. */
   function buildView(view, ctx) {
     var data = prepared(view), g = S('g', { class: 'atl-view', 'data-view': view });
-    var rec = { view: view, g: g, layers: {}, pieces: [], byId: Object.create(null), empty: !data.list.length, fig: data.fig, shown: false };
+    var rec = { view: view, g: g, layers: {}, ghosted: {}, pieces: [], byId: Object.create(null), empty: !data.list.length, fig: data.fig, shown: false };
     LAYERS.forEach(function (name) {
       var lg = S('g', { class: 'atl-layer atl-l-' + name, 'data-layer': name });
       rec.layers[name] = lg; g.appendChild(lg);
@@ -410,9 +416,13 @@
     function layerOn(name) { return name === 'detalhe' ? (st.layers.pele && !st.layers.esqueleto) : !!st.layers[name]; }
     function applyLayersTo(rec) {
       LAYERS.forEach(function (name) {
-        var g = rec.layers[name];
+        var g = rec.layers[name], ghost = !!st.ghost[name];
         g.setAttribute('data-on', layerOn(name) ? 'true' : 'false');
-        if (st.ghost[name]) g.setAttribute('data-ghost', 'true'); else g.removeAttribute('data-ghost');
+        if (ghost) g.setAttribute('data-ghost', 'true'); else g.removeAttribute('data-ghost');
+        if (cfg.interactive && INTERACTIVE[name] && !!rec.ghosted[name] !== ghost) {   // camada fantasma sai da ordem do Tab
+          rec.ghosted[name] = ghost;
+          rec.pieces.forEach(function (pr) { if (pr.P.layer === name) pr.el.setAttribute('tabindex', ghost ? '-1' : '0'); });
+        }
       });
     }
     function applyPaintTo(rec) {
@@ -660,7 +670,7 @@
         var ex = vb.x + L.ex / sc, ey = vb.y + L.ey / sc, sx = ex + (L.side === 'esq' ? stub : -stub);
         var off = ax < vb.x + 4 || ax > vb.x + vb.w - 4 || ay < vb.y + 4 || ay > vb.y + vb.h - 4 || (L.side === 'esq' ? ax < sx : ax > sx);
         L.path.setAttribute('d', 'M' + r1(ex) + ' ' + r1(ey) + 'L' + r1(sx) + ' ' + r1(ey) + 'L' + r1(ax) + ' ' + r1(ay));
-        L.dot.setAttribute('cx', r1(ex)); L.dot.setAttribute('cy', r1(ey)); L.dot.setAttribute('r', r3(3.2 / sc));
+        L.dot.setAttribute('cx', r1(ex + (L.side === 'esq' ? 3.4 : -3.4) / sc)); L.dot.setAttribute('cy', r1(ey)); L.dot.setAttribute('r', r3(3.2 / sc));
         L.ring.setAttribute('cx', r1(ax)); L.ring.setAttribute('cy', r1(ay)); L.ring.setAttribute('r', r3(3.4 / sc));
         if (off !== L.off) { L.off = off; L.g.setAttribute('data-off', off ? 'true' : 'false'); L.el.setAttribute('data-off', off ? 'true' : 'false'); }
       });
@@ -759,10 +769,14 @@
       }
       return null;
     }
+    function syncLayerAttrs() {
+      root.setAttribute('data-depth', st.depth == null ? '' : String(st.depth));
+      root.setAttribute('data-osso', st.layers.esqueleto ? 'true' : 'false');   // com o esqueleto à mostra a pele clareia
+    }
     function commitLayers() {
       st.depth = matchDepth();
       eachView(applyLayersTo);
-      root.setAttribute('data-depth', st.depth == null ? '' : String(st.depth));
+      syncLayerAttrs();
       CA.clear(over.ring); drawSel(); renderLabels(); startFlow();
       emit('layers', { layers: copy(st.layers), depth: st.depth, ghost: copy(st.ghost) });
     }
@@ -1040,7 +1054,7 @@
 
     /* ---------- partida ---------- */
     st.depth = matchDepth();
-    root.setAttribute('data-depth', st.depth == null ? '' : String(st.depth));
+    syncLayerAttrs();
     var firstView = ensureView(st.view);
     firstView.g.style.display = ''; firstView.shown = true;
     afterViewChange();
@@ -1070,7 +1084,9 @@
       if (!pick.length) pick = mine.filter(function (P) { return P.lado === 'esq'; });
       if (!pick.length) pick = mine;
       var bb = null; pick.forEach(function (P) { bb = unionBox(bb, P.bbox); });
-      side = Math.max(110, Math.max(bb[2] - bb[0], bb[3] - bb[1]) * 1.42 + 26);
+      var bw = bb[2] - bb[0], bh = bb[3] - bb[1];
+      /* peça alongada: recorta o trecho central em vez de encolher tudo para caber */
+      side = U.clamp(Math.max(bw, bh) * 1.3 + 24, 110, Math.min(bw, bh) * 2.6 + 96);
       box = [(bb[0] + bb[2]) / 2 - side / 2, (bb[1] + bb[3]) / 2 - side / 2, side];
     }
     var crop = [box[0], box[1], box[0] + side, box[1] + side], scale = size / side;

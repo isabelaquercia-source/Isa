@@ -3,10 +3,11 @@
 
    Figura: adulto atlético, de pé em posição anatômica, 7,8 cabeças de altura (vértice y = 45, planta y ≈ 1355).
    Membro superior afastado ~15° do tronco, antebraço supinado; pés levemente rodados para fora.
-   A silhueta é UM contorno fechado, montado por segmentos (cabeça, pescoço/ombro, braço, mão, tronco, perna, pé):
-   só a metade esquerda da prancha é escrita (do vértice até a virilha, em sentido anti-horário) e o espelho fecha a figura.
-   A mesma silhueta serve às duas vistas (o corpo é simétrico); mudam só os traços de detalhe.
-   Arquivo gerado a partir de eixos e perfis de largura por segmento; os números podem ser ajustados à mão. */
+   A silhueta é UM contorno fechado, montado por massas (cabeça, pescoço/ombro, braço, antebraço, mão, tórax, abdome, pelve,
+   coxa, perna, pé) encaixadas em linha contínua: só a metade esquerda da prancha é escrita (do vértice até a virilha) e o
+   espelho fecha a figura. As duas vistas usam a mesma silhueta; a posterior só troca o recorte dos dedos dos pés por uma
+   planta lisa (diferença máxima de ~2,5 unidades) e muda os traços de detalhe (nuca, dorso, glúteos, unhas, calcanhares).
+   Gerado a partir de eixos e perfis de largura por segmento; os números podem ser ajustados à mão. */
 (function (CA) {
   'use strict';
   var geo = CA.atlasGeo;
@@ -16,50 +17,52 @@
   geo.landmarks = {
     // linha média
     vertex: [300, 45], queixo: [300, 213], incisuraJugular: [300, 284], processoXifoide: [300, 448], umbigo: [300, 568], sinfisePubica: [300, 684],
-    protuberanciaOccipital: [300, 161], c7: [300, 235], t12: [300, 495], l5: [300, 592], apiceDoSacro: [300, 672],
+    protuberanciaOccipital: [300, 152], c7: [300, 235], t12: [300, 495], l5: [300, 592], apiceDoSacro: [300, 672],
     // cabeça, ombro e tronco (lado esquerdo da prancha)
     processoMastoide: [252, 175], acromio: [180, 280], ombro: [192, 304], axila: [205.5, 356], mamilo: [235, 402],
     anguloInferiorDaEscapula: [245, 410], espinhaDaEscapula: [258, 306], rebordoCostal: [222, 526], cristaIliaca: [232, 575], eias: [226, 618],
     eips: [270, 616],
     // membro superior
-    cotovelo: [143.7, 512.7], epicondiloMedial: [165, 507.7], epicondiloLateral: [125.3, 497.4], olecrano: [148.6, 505.5], punho: [93, 689.4],
-    baseDoPolegar: [74.9, 698.2], pontaDoDedoMedio: [55.5, 811.9],
+    cotovelo: [143.2, 514.7], epicondiloMedial: [164.5, 509.6], epicondiloLateral: [124.8, 499.3], olecrano: [148.1, 507.4], punho: [92, 693.2],
+    baseDoPolegar: [73.9, 702.1], pontaDoDedoMedio: [54.2, 816.8],
     // quadril e membro inferior
-    trocanterMaior: [207, 663], quadril: [246, 657], tuberIsquiatico: [262, 709], pregaGlutea: [247, 737], joelho: [240.5, 985], patela: [240.5, 966],
+    trocanterMaior: [205, 678], quadril: [246, 662], tuberIsquiatico: [262, 709], pregaGlutea: [247, 737], joelho: [240.5, 985], patela: [240.5, 966],
     fossaPoplitea: [240.5, 980], cabecaDaFibula: [216, 1006], tuberosidadeDaTibia: [240, 1018], tornozelo: [237.5, 1284],
     maleoloMedial: [255.5, 1281], maleoloLateral: [219, 1289], calcanhar: [238, 1338], pontaDoPe: [243, 1350],
     // extras (não obrigatórios)
-    pontaDoPolegar: [29.3, 759.2], pontaDoDedoMinimo: [93.1, 796.8], pontaDoIndicador: [40.9, 801], cabecaDoMetacarpo3: [70.5, 752.8],
-    cabecaDoMetacarpo5: [98.3, 751], cabecaDoMetacarpo2: [58.4, 745.7], pisiforme: [103.2, 700.1]
+    pontaDoPolegar: [28.3, 763.1], pontaDoDedoMinimo: [92.1, 800.6], pontaDoIndicador: [39.9, 804.8], cabecaDoMetacarpo3: [69.5, 756.7],
+    cabecaDoMetacarpo5: [97.3, 754.8], cabecaDoMetacarpo2: [57.4, 749.5], pisiforme: [102.2, 704]
   };
 
-  /* Larguras úteis da silhueta (lado esquerdo da prancha). Em cada nível y: xLateral = contorno de fora, xMedial = contorno de dentro.
-     Nos membros superiores (inclinados) a medida é perpendicular ao eixo do segmento: lateral/medial são pontos [x, y] do contorno
-     e largura é a distância entre eles. eixos: linha central de cada segmento [proximal, distal]. */
+  /* Larguras úteis da silhueta (lado esquerdo da prancha; espelhe com 600 - x).
+     { y, x }: borda lateral do tronco/cabeça no nível y.  { y, xLateral, xMedial }: corte horizontal de um membro no nível y
+     (xLateral = contorno de fora, xMedial = contorno de dentro).  largura: largura do segmento medida perpendicularmente ao seu eixo
+     (no membro superior, que é inclinado, fica um pouco menor que xMedial - xLateral).
+     eixos: linha central de cada segmento, [ponto proximal, ponto distal]. */
   geo.guides = {
     cabeca: { y: 110, x: 241.8 },
     pescoco: { y: 226, x: 266.5 },
-    ombros: { y: 345, x: 139.5 },
+    ombros: { y: 345, x: 139.6 },
     torax: { y: 400, x: 204.8 },
-    cintura: { y: 545, x: 216.7 },
-    quadris: { y: 720, x: 197.4 },
-    bracoMeio: { y: 417.6, xLateral: 137.8, xMedial: 194.6, largura: 55.7 },
-    cotovelo: { y: 510.6, xLateral: 116.2, xMedial: 168.3, largura: 50.4 },
-    antebracoLargo: { y: 546.4, xLateral: 104.6, xMedial: 161.4, largura: 55.1 },
-    antebracoMeio: { y: 600, xLateral: 95.1, xMedial: 142.2, largura: 45.4 },
-    punho: { y: 685.8, xLateral: 75.7, xMedial: 111.5, largura: 34.1 },
-    coxaAlta: { y: 735, xLateral: 197.5, xMedial: 295.6, largura: 98.1 },
-    coxaMeio: { y: 850, xLateral: 202.7, xMedial: 280.7, largura: 78 },
-    joelho: { y: 985, xLateral: 210.5, xMedial: 271.6, largura: 61.1 },
-    panturrilha: { y: 1075, xLateral: 203, xMedial: 277.9, largura: 74.9 },
-    pernaMeio: { y: 1135, xLateral: 207.6, xMedial: 272.8, largura: 65.2 },
+    cintura: { y: 544, x: 218.7 },
+    quadris: { y: 713, x: 196.8 },
+    bracoMeio: { y: 418.7, xLateral: 137.3, xMedial: 194.4, largura: 55.9 },
+    cotovelo: { y: 512.5, xLateral: 115.8, xMedial: 168.1, largura: 50.5 },
+    antebracoLargo: { y: 548.6, xLateral: 104.1, xMedial: 160.8, largura: 55 },
+    antebracoMeio: { y: 602.9, xLateral: 94.4, xMedial: 141.5, largura: 45.5 },
+    punho: { y: 689.6, xLateral: 74.8, xMedial: 110.5, largura: 34.1 },
+    coxaAlta: { y: 735, xLateral: 197.1, xMedial: 296, largura: 98.8 },
+    coxaMeio: { y: 850, xLateral: 202, xMedial: 281.6, largura: 79.6 },
+    joelho: { y: 985, xLateral: 210.5, xMedial: 271.6, largura: 61 },
+    panturrilha: { y: 1077, xLateral: 201.5, xMedial: 279.4, largura: 77.9 },
+    pernaMeio: { y: 1135, xLateral: 206.9, xMedial: 273.4, largura: 66.6 },
     tornozelo: { y: 1250, xLateral: 219.5, xMedial: 256, largura: 36.5 },
     pe: { y: 1338, xLateral: 197.7, xMedial: 256.9, largura: 59.2 },
     eixos: {
-      braco: [[192, 304], [144.3, 510.6]],
-      antebraco: [[144.3, 510.6], [93, 689.4]],
-      mao: [[93, 689.4], [61.1, 817.4]],
-      coxa: [[246, 657], [240.5, 985]],
+      braco: [[192, 304], [143.9, 512.5]],
+      antebraco: [[143.9, 512.5], [92, 693.2]],
+      mao: [[92, 693.2], [59.9, 822.3]],
+      coxa: [[246, 662], [240.5, 985]],
       perna: [[240.5, 985], [237.5, 1284]]
     }
   };
@@ -75,44 +78,44 @@
   var pescocoOmbro = [
     [265.5, 205.5], [266.5, 215], [266.5, 226], [264.5, 236.5], [259, 245.5], [248, 253.5],
     [233, 260.5], [216, 266], [199, 270.5], [183, 274.5], [169.5, 278], [158, 284],
-    [149, 294], [143.5, 308], [140.5, 324], [139.5, 341], [139.8, 358], [140.4, 374],
-    [140.4, 390]
+    [149, 294], [143, 308], [140, 324], [139.5, 340], [140.2, 356], [141.4, 372],
+    [141.8, 388], [140.2, 403]
   ];
   // deltoide e face lateral do braço, cotovelo e antebraço (lado radial), até o punho
   var bracoLateral = [
-    [139, 411.4], [133.3, 436.2], [128.5, 461.2], [124.2, 484.2], [118.7, 503.9], [112.3, 520.7],
-    [105.6, 542], [100.4, 567.6], [96.1, 593.5], [91.8, 619.3], [86.5, 644.9], [81.3, 666.7],
-    [76.1, 684.8]
+    [136.8, 420.8], [132, 441.7], [127.7, 464.9], [123.8, 485.9], [118.2, 505.9], [111.8, 522.9],
+    [105.1, 544.4], [99.7, 570.3], [95.4, 596.4], [91, 622.5], [85.7, 648.4], [80.4, 670.3],
+    [75.1, 688.7]
   ];
   // mão em supinação: tenar, polegar, indicador, médio, anelar, mínimo, hipotenar
   var mao = [
-    [71.2, 694.2], [63.7, 703.7], [55.9, 712.1], [47.5, 721.9], [36.5, 737.7], [29.1, 748.7],
-    [24.9, 756.5], [26.9, 762.4], [33.2, 762.7], [39.5, 756.5], [50.9, 741.7], [44.8, 765.3],
-    [40.1, 781.4], [37.3, 791.3], [35.9, 799.9], [39.7, 804.8], [45.7, 803], [49.5, 795.1],
-    [52.8, 785.4], [58.2, 769.5], [60.7, 762.2, 'c'], [57.9, 774], [53.7, 791.2], [51.2, 802],
-    [50.3, 811], [54.5, 815.8], [60.5, 813.6], [64, 805.3], [67.1, 794.7], [71.8, 777.6],
-    [75.3, 764.8, 'c'], [73.4, 775.1], [70.3, 791.5], [68.6, 801.4], [68.2, 810.1], [72.5, 814.5],
-    [78.2, 812.1], [81.2, 803.9], [83.5, 794.1], [87.1, 777.9], [90.7, 762.5, 'c'], [90.2, 769.4],
-    [88.9, 782.6], [88.4, 789.5], [88.6, 797.1], [92.6, 800.7], [97.5, 798.2], [99.5, 790.9],
-    [100.6, 784], [102.6, 770.9], [106, 750.3], [109.8, 735.8], [111.3, 721.7], [110.5, 708.1]
+    [70.2, 698.1], [62.7, 707.6], [54.9, 715.9], [46.5, 725.8], [35.5, 741.5], [28.1, 752.5],
+    [23.9, 760.3], [25.9, 766.3], [32.2, 766.6], [38.5, 760.4], [49.9, 745.6], [43.8, 769.2],
+    [39.1, 785.3], [36.3, 795.1], [34.9, 803.8], [38.7, 808.7], [44.7, 806.8], [48.5, 799],
+    [51.8, 789.3], [57.2, 773.4], [59.7, 766.1, 'c'], [56.8, 778.2], [52.6, 795.7], [50, 806.8],
+    [49, 815.8], [53.2, 820.6], [59.3, 818.4], [62.8, 810.1], [65.9, 799.1], [70.7, 781.8],
+    [74.3, 768.7, 'c'], [72.4, 779], [69.3, 795.3], [67.6, 805.2], [67.1, 814], [71.5, 818.4],
+    [77.2, 816], [80.2, 807.8], [82.5, 798], [86.1, 781.7], [89.7, 766.3, 'c'], [89.2, 773.3],
+    [87.9, 786.4], [87.4, 793.4], [87.6, 801], [91.6, 804.6], [96.5, 802.1], [98.5, 794.7],
+    [99.6, 787.9], [101.6, 774.8], [105, 754.2], [108.8, 739.7], [110.3, 725.6], [109.5, 712]
   ];
   // punho (lado ulnar), antebraço e braço pela face medial, subindo até a axila (canto)
   var bracoMedial = [
-    [109.5, 693.8], [114.7, 676.2], [121.6, 655], [130.2, 630.4], [139.8, 606], [149.4, 581.7],
-    [158.5, 557.2], [163.7, 535.5], [167.5, 516.6], [170.5, 494.9], [178.7, 470.6], [188.3, 442.4],
-    [195.4, 413.6], [198.7, 386.1], [202, 360.7, 'c']
+    [108.5, 697.6], [113.8, 679.9], [120.7, 658.4], [129.4, 633.5], [139.1, 608.9], [148.8, 584.3],
+    [157.9, 559.6], [163.2, 537.6], [167.1, 518.5], [170.9, 496.8], [178.8, 472.3], [188, 443.6],
+    [195.2, 414.6], [198.5, 386.8], [201.9, 361.2, 'c']
   ];
   // lateral do tronco: grande dorsal, cintura, crista ilíaca, quadril (trocanter)
   var tronco = [
-    [203.5, 378], [204.7, 398], [206, 420], [208, 445], [210.5, 470], [213.5, 495],
-    [215.5, 518], [216.5, 536], [216.5, 552], [215, 568], [212, 585], [208.5, 602],
-    [205.5, 621], [202.5, 641], [200, 661], [198.2, 683], [197.5, 707]
+    [203.5, 378], [204.7, 398], [206, 420], [208, 445], [211, 470], [214.5, 495],
+    [217, 518], [218.5, 536], [218.5, 552], [216.7, 568], [213.5, 585], [210, 602],
+    [206.5, 621], [203.1, 641], [200.1, 661], [198, 681], [196.9, 704]
   ];
   // face lateral da coxa, joelho, panturrilha e maléolo lateral
   var pernaLateral = [
-    [197.5, 733], [198, 764], [199.5, 800], [202, 840], [205, 882], [207.7, 920],
-    [209.8, 952], [210.5, 978], [210, 1000], [207.5, 1022], [204.5, 1045], [203, 1070],
-    [204, 1098], [207, 1130], [211, 1163], [215, 1197], [218, 1228], [219.5, 1252],
+    [197, 730], [198, 762], [199.4, 800], [201.4, 840], [204, 882], [207, 920],
+    [209.4, 952], [210.5, 978], [210, 1000], [207, 1022], [203.5, 1045], [201.5, 1070],
+    [202.7, 1098], [206.2, 1130], [211, 1163], [215, 1197], [218, 1228], [219.5, 1252],
     [218.5, 1271]
   ];
   // pé (vista anterior): borda lateral, dedos (do mínimo ao hálux) e borda medial até o maléolo medial
@@ -131,10 +134,10 @@
   ];
   // face medial da perna, joelho e coxa, subindo até a virilha (linha média)
   var pernaMedial = [
-    [257.5, 1266], [256, 1250], [257, 1230], [260.5, 1204], [266, 1174], [271.5, 1143],
-    [276, 1113], [278, 1086], [277, 1062], [274.5, 1040], [272, 1018], [271, 998],
-    [272, 980], [274, 962], [274.5, 942], [274.5, 920], [276.5, 890], [280, 856],
-    [284.5, 822], [289, 790], [292.5, 762], [295, 740], [297, 724.5], [300, 717.5]
+    [257.5, 1266], [256, 1250], [257, 1230], [260.5, 1204], [266, 1174], [272, 1143],
+    [277, 1113], [279.5, 1086], [278.2, 1062], [275, 1040], [272, 1018], [271, 998],
+    [272, 980], [274, 962], [274.5, 942], [274.5, 920], [276.7, 890], [280.7, 856],
+    [286, 822], [290.5, 790], [293.5, 762], [295.5, 740], [297.2, 724.5], [300, 717.5]
   ];
 
   function espelhar(pts) {
@@ -153,7 +156,7 @@
   geo.add('anterior', [
     pele(contornoAnterior),
     { id: 'detalhe-rosto', side: 'meio', lines: [
-      { pts: [[261.5, 200.2], [268, 206.3], [277, 211.2], [288.5, 214.3], [300, 215.2], [311.5, 214.3], [323, 211.2], [332, 206.3], [338.5, 200.2]], w: 1.1 },
+      { pts: [[263.6, 203], [269, 207], [277.5, 211.4], [288.5, 214.3], [300, 215.2], [311.5, 214.3], [322.5, 211.4], [331, 207], [336.4, 203]], w: 1.1 },
       { pts: [[265.5, 118.5], [275.5, 115], [287.5, 117.5]], w: 1 },
       { pts: [[334.5, 118.5], [324.5, 115], [312.5, 117.5]], w: 1 },
       { pts: [[268, 129.5], [277.7, 125.5], [287.4, 129.5]], w: 1 },
@@ -167,14 +170,14 @@
       { pts: [[360, 125.5], [361.8, 137], [360.3, 150.5], [357.8, 158.5]], w: 0.8 }
     ]},
     { id: 'detalhe-tronco', side: 'meio', lines: [
-      { pts: [[290, 287.5], [270, 284.5], [245, 283], [220, 279.5], [196, 279.5]], w: 1 },
-      { pts: [[310, 287.5], [330, 284.5], [355, 283], [380, 279.5], [404, 279.5]], w: 1 },
+      { pts: [[290, 287.5], [270, 284.5], [245, 283], [218, 279.5], [191, 280]], w: 1 },
+      { pts: [[310, 287.5], [330, 284.5], [355, 283], [382, 279.5], [409, 280]], w: 1 },
       { pts: [[293, 282.5], [300, 286.5], [307, 282.5]], w: 1 },
       { pts: [[296.8, 564.5], [300, 570.5], [303.2, 564.5]], w: 1.2 }
     ]},
     { id: 'detalhe-maos', side: 'par', lines: [
-      { pts: [[56, 736.8], [69.8, 731], [80.2, 720.2], [86.5, 705.3], [88, 693.2]], w: 0.9 },
-      { pts: [[103, 752.7], [91.5, 753.4], [80, 754.1], [70, 752.7], [62.4, 748.2]], w: 0.9 }
+      { pts: [[55, 740.7], [68.8, 734.8], [79.2, 724], [85.5, 709.1], [86.9, 697.1]], w: 0.9 },
+      { pts: [[102, 756.5], [90.5, 757.3], [79, 758], [69, 756.5], [61.4, 752.1]], w: 0.9 }
     ]},
     { id: 'detalhe-joelhos', side: 'par', lines: [
       { pts: [[227.5, 955], [226.5, 968], [232, 980], [240.5, 985], [249, 980], [254.5, 968], [253.5, 955]], w: 1 }
@@ -207,14 +210,14 @@
       { pts: [[308, 731], [326, 740.5], [350, 742], [374, 735]], w: 1 }
     ]},
     { id: 'detalhe-cotovelos', side: 'par', lines: [
-      { pts: [[155.9, 504.5], [151.2, 513.6], [144.4, 515.8], [139.7, 510.3], [140.5, 500.1]], w: 0.8 }
+      { pts: [[155.5, 506.5], [150.8, 515.5], [143.9, 517.7], [139.3, 512.2], [140.1, 502.1]], w: 0.8 }
     ]},
     { id: 'detalhe-maos', side: 'par', lines: [
-      { pts: [[32.3, 748.6], [27.8, 754.1], [28.5, 760.3], [34.6, 759.3], [38.7, 753.4]], w: 0.8 },
-      { pts: [[40.2, 790.2], [37.8, 796.8], [40.5, 802.2], [45.9, 799.3], [47.7, 792.5]], w: 0.8 },
-      { pts: [[54.2, 800.7], [52.1, 807.7], [55.2, 813.1], [60.5, 809.9], [62.1, 802.8]], w: 0.8 },
-      { pts: [[71.4, 800], [69.7, 806.8], [73, 811.9], [78, 808.5], [79.2, 801.5]], w: 0.8 },
-      { pts: [[90.7, 788.1], [89.7, 794.2], [92.9, 798.4], [97.1, 795.1], [97.6, 788.9]], w: 0.8 }
+      { pts: [[31.3, 752.5], [26.8, 758], [27.5, 764.1], [33.6, 763.2], [37.7, 757.3]], w: 0.8 },
+      { pts: [[39.2, 794], [36.8, 800.7], [39.5, 806.1], [44.9, 803.2], [46.7, 796.4]], w: 0.8 },
+      { pts: [[52.9, 805.5], [50.8, 812.5], [53.9, 817.9], [59.3, 814.7], [60.8, 807.6]], w: 0.8 },
+      { pts: [[70.4, 803.8], [68.7, 810.7], [72, 815.8], [77, 812.4], [78.2, 805.4]], w: 0.8 },
+      { pts: [[89.7, 792], [88.7, 798.1], [91.9, 802.3], [96.1, 799], [96.6, 792.8]], w: 0.8 }
     ]},
     { id: 'detalhe-joelhos', side: 'par', lines: [
       { pts: [[223, 984], [232, 988], [240.5, 989], [249, 988], [258, 984]], w: 1 }

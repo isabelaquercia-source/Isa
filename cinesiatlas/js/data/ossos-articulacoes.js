@@ -189,7 +189,7 @@
       marcos: [
         'Cabeça do rádio: gira dentro do ligamento anular, contra o capítulo do úmero e a ulna, na pronação e na supinação',
         'Tuberosidade do rádio: fixação do bíceps braquial',
-        'Meio da face lateral (tuberosidade pronatória): fixação do pronador redondo',
+        'Meio da face lateral (tuberosidade para o músculo pronador): fixação do pronador redondo',
         'Face anterior: fixação do flexor longo do polegar e da cabeça radial do flexor superficial dos dedos',
         'Face posterior: fixação de músculos profundos do polegar (abdutor longo e extensor curto). O tubérculo dorsal serve de polia ao extensor longo do polegar',
         'Base do processo estiloide: fixação do braquiorradial',
@@ -234,7 +234,7 @@
       id: 'osso-do-quadril',
       nome: 'Osso do quadril',
       latim: 'Os coxae',
-      descricao: 'Cada osso do quadril nasce da fusão de três: ílio, ísquio e púbis, que se encontram no acetábulo. Os dois, com o sacro, formam a pelve, que passa o peso do tronco para as pernas e dá fixação a músculos do abdome, das costas e da coxa.',
+      descricao: 'Cada osso do quadril nasce da fusão de três: ílio, ísquio e púbis, que se encontram no acetábulo. Os dois, com o sacro e o cóccix, formam a pelve, que passa o peso do tronco para as pernas e dá fixação a músculos do abdome, das costas e da coxa.',
       marcos: [
         'Crista ilíaca: fixação dos oblíquos externo e interno, do transverso do abdome, do quadrado do lombo, do latíssimo do dorso, dos eretores da espinha e, no tubérculo ilíaco, do trato iliotibial',
         'Espinha ilíaca anterossuperior: fixação do sartório e do tensor da fáscia lata. Espinha ilíaca anteroinferior: fixação do reto femoral',
@@ -315,9 +315,9 @@
       latim: 'Calcaneus',
       descricao: 'Maior osso do pé, forma o calcanhar. É o primeiro a tocar o chão na caminhada e recebe a tração da panturrilha pelo tendão do calcâneo. Com o tálus, logo acima, forma a articulação subtalar, que inclina o calcanhar para dentro e para fora.',
       marcos: [
-        'Tuberosidade do calcâneo, face posterior: fixação do tendão do calcâneo (gastrocnêmio e sóleo)',
-        'Processo medial da tuberosidade (face plantar): fixação da fáscia plantar, do abdutor do hálux e do flexor curto dos dedos',
-        'Processo lateral da tuberosidade: fixação do abdutor do dedo mínimo',
+        'Túber do calcâneo, face posterior: fixação do tendão do calcâneo (gastrocnêmio e sóleo)',
+        'Processo medial do túber do calcâneo (face plantar): fixação da fáscia plantar, do abdutor do hálux e do flexor curto dos dedos',
+        'Processo lateral do túber do calcâneo: fixação do abdutor do dedo mínimo',
         'Sustentáculo do tálus: prateleira medial que apoia o tálus. Por baixo dela corre o tendão do flexor longo do hálux',
         'Tróclea fibular (face lateral): separa os tendões do fibular curto (acima) e do fibular longo (abaixo)',
         'Faces articulares para o tálus: formam a articulação subtalar (inversão e eversão do calcanhar)',
@@ -478,7 +478,7 @@
       teste: {
         nome: 'Rotação do tronco sentada',
         como: 'Sentada na cadeira firme, pés no chão e uma toalha dobrada presa entre os joelhos, para travar a pelve. Cruze os braços segurando um cabo de vassoura na frente dos ombros e gire o tronco para cada lado, sem inclinar. Uma foto tirada de cima ajuda a ver o ângulo.',
-        referencia: 'Cerca de 45° para cada lado, com os dois lados parecidos, é uma boa referência. Bem menos que isso, ou diferença clara entre os lados, sugere rotação limitada.'
+        referencia: 'Cerca de 45° para cada lado, somando torácica e lombar, com os dois lados parecidos, é uma boa referência. Bem menos que isso, ou diferença clara entre os lados, sugere rotação limitada.'
       }
     },
     {
@@ -562,7 +562,7 @@
         'Supinação do antebraço (cerca de 80° a 85°, nas articulações radiulnares)'
       ],
       funcao: 'Funcionar como dobradiça firme: dobrar e estender num plano só, transmitindo força entre o ombro e a mão. O encaixe da ulna no úmero dá boa parte dessa firmeza. O giro do antebraço (pronação e supinação) acontece entre o rádio e a ulna, não na dobradiça.',
-      quandoFalha: 'Quando o ombro ou o punho não giram o bastante, o cotovelo recebe torção e desvio lateral, como nos cotovelos muito abertos na flexão de braço. Os tendões que nascem nos epicôndilos (extensores por fora, flexores por dentro) costumam aparecer em queixas ligadas a esforço repetido de preensão.',
+      quandoFalha: 'Quando o ombro ou o punho não se movem o bastante, o cotovelo recebe torção e desvio lateral, como nos cotovelos muito abertos na flexão de braço. Os tendões que nascem nos epicôndilos (extensores por fora, flexores por dentro) costumam aparecer em queixas ligadas a esforço repetido de preensão.',
       prende: ['pronador-redondo', 'flexores-do-antebraco', 'biceps-braquial', 'braquial'],
       enfraquece: ['triceps-braquial', 'extensores-do-antebraco'],
       teste: {
@@ -588,11 +588,11 @@
       ],
       funcao: 'Posicionar a mão com liberdade e apoiar o peso do corpo em extensão, como na prancha e na flexão de braço. A mão pede movimento fino nos dedos e preensão forte. Como no resto do modelo, mobilidade com controle: os músculos do antebraço firmam o punho enquanto os dedos trabalham.',
       quandoFalha: 'Com pouca extensão do punho, o apoio no chão fica difícil: o peso cai na base da palma, os dedos levantam, as mãos giram para fora ou os cotovelos abrem para compensar. Punho que dobra ao segurar peso sugere extensores sem força para firmá-lo.',
-      prende: ['flexores-do-antebraco', 'pronador-redondo'],
+      prende: ['flexores-do-antebraco'],
       enfraquece: ['extensores-do-antebraco'],
       teste: {
         nome: 'Mãos em prece e prece invertida',
-        como: 'Junte as palmas na frente do peito, dedos para cima, e baixe as mãos sem separar as bases das palmas, até onde der sem forçar. Depois junte os dorsos das mãos, dedos para baixo, e erga os cotovelos. Nos dois casos, veja quão perto da horizontal os antebraços chegam.',
+        como: 'Junte as palmas na frente do peito, dedos para cima, e baixe as mãos sem separar as bases das palmas, até onde der sem forçar. Depois junte os dorsos das mãos abaixo do umbigo, dedos para baixo, e suba as mãos sem separar os dorsos nem erguer os cotovelos. Nos dois casos, veja quão perto da horizontal os antebraços chegam.',
         referencia: 'Bom sinal: antebraços perto da horizontal nas duas posições (cerca de 70° a 90° de extensão e de flexão do punho), sem diferença clara entre os lados.'
       }
     }

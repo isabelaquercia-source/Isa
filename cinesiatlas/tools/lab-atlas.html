@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · laboratório do atlas 2D</title>
+<!-- Laboratório do motor do atlas (js/atlas/atlas.js).
+     Padrão: geometria de ensaio (tools/fixture-geo.js). Com ?geo=real carrega os js/atlas/geo-*.js.
+     window.lab expõe a instância e atalhos:  lab.atlas, lab.minis, lab.cadeia(), lab.comparacao(), lab.rotulos(),
+     lab.fluxo(), lab.limpar(), lab.thumbs([ids]), lab.eventos (registro dos eventos recebidos).
+     Captura:  node tools/shot.mjs --page tools/lab-atlas.html --eval "lab.cadeia()" --wait 400 --out x.png -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<style>
+  /* o laboratório rola como página comum (a casca do app trava a rolagem do body) */
+  html, body { height: auto; min-height: 100%; }
+  body { overflow: auto; overscroll-behavior: auto; }
+  .lab { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); max-width: 1500px; margin: 0 auto; }
+  .lab-head { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  .lab-head h1 { font-size: var(--text-xl); }
+  .lab-bar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .lab-bar .sep { width: 1px; height: 24px; background: var(--line-strong); }
+  .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-4); align-items: start; }
+  .lab-main { height: min(860px, calc(100vh - 150px)); min-height: 520px; }
+  .lab-side { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+  .lab-minis { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .lab-mini { height: 300px; }
+  .lab-mini-cap { margin-top: 4px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+  .lab-thumbs { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .lab-thumb { display: flex; flex-direction: column; gap: 4px; width: 96px; font-size: var(--text-xs); color: var(--ink-2); line-height: 1.2; }
+  .lab-toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-2) var(--s-4); }
+  .lab-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); font-size: var(--text-sm); font-weight: 500; }
+  .lab-log { margin: 0; padding: var(--s-3); max-height: 190px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.5; color: var(--ink-2); white-space: pre-wrap; }
+  @media (max-width: 899px) {
+    .lab { padding: var(--s-3); }
+    .lab-grid { grid-template-columns: minmax(0, 1fr); }
+    .lab-main { height: 620px; min-height: 0; }
+    .lab-mini { height: 240px; }
+  }
+</style>
+</head>
+<body>
+<div class="lab">
+  <header class="lab-head">
+    <h1>Laboratório do atlas 2D</h1>
+    <span class="chip chip--outline" id="lab-geo"></span>
+    <span class="muted" style="font-size: var(--text-sm)">Tab percorre as estruturas, Enter seleciona; Ctrl + roda amplia; duplo clique amplia no ponto.</span>
+  </header>
+  <div class="lab-bar" id="lab-bar"></div>
+  <div class="lab-grid">
+    <section class="plate lab-main" id="lab-main" aria-label="Atlas principal"></section>
+    <aside class="lab-side">
+      <div>
+        <h2 class="section-label" style="margin-bottom: 8px">Camadas</h2>
+        <div class="lab-toggles" id="lab-toggles"></div>
+      </div>
+      <div>
+        <h2 class="section-label" style="margin-bottom: 8px">Mini mapas (CA.Atlas.mini)</h2>
+        <div class="lab-minis">
+          <div><div class="plate lab-mini" id="lab-mini-a"></div><p class="lab-mini-cap">Padrão ideal</p></div>
+          <div><div class="plate lab-mini" id="lab-mini-b"></div><p class="lab-mini-cap">Compensação</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label" style="margin-bottom: 8px">Miniaturas (CA.Atlas.thumb)</h2>
+        <div class="lab-thumbs" id="lab-thumbs"></div>
+      </div>
+      <div class="legend" aria-label="Legenda">
+        <span class="legend__item"><span class="legend__swatch sw-ativa"></span>Cadeia ativa</span>
+        <span class="legend__item"><span class="legend__swatch sw-secundaria"></span>Cadeia secundária</span>
+        <span class="legend__item"><span class="legend__swatch sw-sobrecarga"></span>Sobrecarga</span>
+        <span class="legend__item"><span class="legend__swatch sw-fraco"></span>Fraco</span>
+        <span class="legend__item"><span class="legend__swatch sw-outras"></span>Outras estruturas</span>
+      </div>
+      <div>
+        <h2 class="section-label" style="margin-bottom: 8px">Eventos</h2>
+        <pre class="lab-log" id="lab-log" aria-live="off">(nenhum ainda)</pre>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="../js/ns.js"></script>
+<script src="../js/data/registry.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/atlas/geom.js"></script>
+<script>
+  /* escolhe a geometria: real (?geo=real) ou de ensaio (padrão); depois, o motor */
+  (function () {
+    var real = /[?&]geo=real\b/.test(window.location.search);
+    window.__labGeo = real ? 'real' : 'ensaio';
+    var files = real
+      ? ['geo-base', 'geo-anterior-superior', 'geo-anterior-inferior', 'geo-posterior-superior', 'geo-posterior-inferior',
+        'geo-profunda-anterior', 'geo-profunda-posterior', 'geo-esqueleto', 'geo-neurovascular'].map(function (f) { return '../js/atlas/' + f + '.js'; })
+      : ['fixture-geo.js'];
+    files.push('../js/atlas/atlas.js');
+    document.write(files.map(function (f) { return '<script src="' + f + '"><\/script>'; }).join(''));
+  })();
+</script>
+<script>
+(function () {
+  'use strict';
+  var CA = window.CinesiAtlas, h = CA.h;
+  var $ = function (id) { return document.getElementById(id); };
+  $('lab-geo').textContent = window.__labGeo === 'real' ? 'Geometria real (js/atlas/geo-*.js)' : 'Geometria de ensaio (tools/fixture-geo.js)';
+
+  /* ---------- atlas principal ---------- */
+  var atlas = CA.Atlas.create($('lab-main'), { view: 'anterior' });
+
+  /* ---------- conjuntos de exemplo ---------- */
+  var LSA = ['tibial-anterior', 'extensores-longos-dos-dedos', 'ligamento-da-patela', 'reto-femoral', 'reto-do-abdome', 'bainha-do-reto', 'esternocleidomastoideo'];
+  var LL = ['fibulares', 'trato-iliotibial', 'tensor-da-fascia-lata', 'obliquo-externo'];
+  var LSP = ['tendao-calcaneo', 'gastrocnemio', 'biceps-femoral', 'semitendineo', 'semimembranaceo', 'eretores-da-espinha', 'fascia-toracolombar'];
+  var LFP = ['latissimo-do-dorso', 'fascia-toracolombar', 'gluteo-maximo', 'vasto-lateral'];
+  function mapa(ids, papel, base) { var m = base || {}; ids.forEach(function (id) { m[id] = papel; }); return m; }
+
+  var lab = (window.lab = {
+    atlas: atlas, minis: [], eventos: [], LSA: LSA, LL: LL, LSP: LSP, LFP: LFP,
+    /* duas cadeias pintadas, como na tela "Interactive Anatomical Map" */
+    cadeia: function () {
+      if (atlas.getView() === 'posterior') atlas.paint(mapa(LFP, 'secundaria', mapa(LSP, 'ativa')), { fade: true });
+      else atlas.paint(mapa(LL, 'secundaria', mapa(LSA, 'ativa')), { fade: true });
+      return lab;
+    },
+    comparacao: function () {
+      atlas.paint({ 'reto-femoral': 'sobrecarga', 'tensor-da-fascia-lata': 'preso', 'adutor-longo': 'preso', 'vasto-medial': 'fraco', 'reto-do-abdome': 'fraco', 'obliquo-externo': 'ideal',
+        'gluteo-maximo': 'fraco', 'gluteo-medio': 'fraco', 'biceps-femoral': 'sobrecarga', 'gastrocnemio': 'preso', 'latissimo-do-dorso': 'ideal' }, { fade: true });
+      return lab;
+    },
+    rotulos: function () {
+      if (atlas.getView() === 'posterior') atlas.setLabels([
+        { ids: LSP, text: 'LSP', sub: 'Linha Superficial Posterior', role: 'ativa' },
+        { ids: LFP, text: 'LFP', sub: 'Linha Funcional Posterior', role: 'secundaria' },
+        { id: 'gluteo-maximo', text: 'Glúteo máximo', sub: 'Extensor do quadril' },
+        { id: 'trapezio-descendente', text: 'Trapézio', sub: 'Parte descendente' },
+        { id: 'gastrocnemio', text: 'Gastrocnêmio', sub: 'Tríceps sural' },
+        { id: 'triceps-braquial', text: 'Tríceps braquial', sub: 'Extensor do cotovelo' }
+      ]);
+      else atlas.setLabels([
+        { ids: LSA, text: 'LSA', sub: 'Linha Superficial Anterior', role: 'ativa' },
+        { ids: LL, text: 'LL', sub: 'Linha Lateral', role: 'secundaria' },
+        { id: 'reto-femoral', text: 'Reto femoral', sub: 'Quadríceps femoral' },
+        { id: 'peitoral-maior', text: 'Peitoral maior', sub: 'Adutor do ombro' },
+        { id: 'tibial-anterior', text: 'Tibial anterior', sub: 'Dorsiflexor' },
+        { id: 'deltoide', text: 'Deltoide', sub: 'Abdutor do ombro' }
+      ]);
+      return lab;
+    },
+    fluxo: function (loop) { atlas.flow(atlas.getView() === 'posterior' ? LSP : LSA, { loop: loop !== false, role: 'ativa' }); return lab; },
+    limpar: function () { atlas.paint(null); atlas.setLabels(null); atlas.flow(null); atlas.select(null); atlas.reset(); return lab; },
+    thumbs: function (ids) {
+      var box = CA.clear($('lab-thumbs'));
+      (ids || ['reto-femoral', 'peitoral-maior', 'gluteo-maximo', 'psoas-maior', 'femur', 'nervo-isquiatico', 'trato-iliotibial']).forEach(function (id) {
+        box.appendChild(h('div', { class: 'lab-thumb' }, CA.Atlas.thumb(id, { size: 96 }), h('span', null, id)));
+      });
+      return lab;
+    }
+  });
+
+  /* ---------- mini mapas e miniaturas ---------- */
+  lab.minis.push(CA.Atlas.mini($('lab-mini-a'), { view: 'anterior', paint: mapa(['reto-femoral', 'vasto-lateral', 'vasto-medial', 'reto-do-abdome', 'obliquo-externo'], 'ideal') }));
+  lab.minis.push(CA.Atlas.mini($('lab-mini-b'), { view: 'posterior', paint: { 'gluteo-maximo': 'fraco', 'biceps-femoral': 'sobrecarga', 'semitendineo': 'sobrecarga', 'gastrocnemio': 'preso', 'latissimo-do-dorso': 'preso' } }));
+  lab.thumbs();
+
+  /* ---------- registro de eventos ---------- */
+  var logEl = $('lab-log');
+  ['select', 'hover', 'label', 'view', 'layers', 'zoom', 'flowend'].forEach(function (evt) {
+    atlas.on(evt, function (data) {
+      lab.eventos.push({ evento: evt, dados: data });
+      if (evt === 'hover' || evt === 'zoom') return;        // muito frequentes para o painel
+      var txt = evt + ' ' + JSON.stringify(evt === 'label' ? { text: data.item.text } : evt === 'layers' ? { depth: data.depth } : data);
+      logEl.textContent = (logEl.textContent.indexOf('(nenhum') === 0 ? '' : logEl.textContent + '\n') + txt;
+      logEl.scrollTop = logEl.scrollHeight;
+    });
+  });
+
+  /* ---------- barra de comandos ---------- */
+  var bar = $('lab-bar');
+  function btn(rotulo, fn, cls) { var b = h('button', { type: 'button', class: 'btn btn--sm' + (cls ? ' ' + cls : '') }, rotulo); b.addEventListener('click', fn); return b; }
+  var segVista = CA.ui.seg({ label: 'Vista', value: 'anterior', upper: true, options: [{ value: 'anterior', label: 'Anterior' }, { value: 'posterior', label: 'Posterior' }], onChange: function (v) { atlas.setView(v); } });
+  var segProf = CA.ui.seg({ label: 'Profundidade', value: 1, options: [{ value: 0, label: 'Pele' }, { value: 1, label: 'Superficiais' }, { value: 2, label: 'Profundos' }, { value: 3, label: 'Esqueleto' }], onChange: function (v) { atlas.setDepth(Number(v)); } });
+  bar.appendChild(segVista); bar.appendChild(segProf);
+  bar.appendChild(h('span', { class: 'sep' }));
+  bar.appendChild(btn('Cadeias', function () { lab.cadeia(); }));
+  bar.appendChild(btn('Comparação', function () { lab.comparacao(); }));
+  bar.appendChild(btn('Rótulos', function () { lab.rotulos(); }));
+  bar.appendChild(btn('Fluxo', function () { lab.fluxo(); }));
+  bar.appendChild(btn('Enquadrar coxa', function () { atlas.focus(atlas.getView() === 'posterior' ? ['biceps-femoral', 'semitendineo', 'gluteo-maximo'] : ['reto-femoral', 'vasto-lateral', 'vasto-medial', 'sartorio'], { padding: 40 }); }));
+  bar.appendChild(btn('Revelar psoas', function () { atlas.reveal('psoas-maior'); atlas.select('psoas-maior'); }));
+  bar.appendChild(btn('Limpar', function () { lab.limpar(); }, 'btn--ghost'));
+  bar.appendChild(h('span', { class: 'sep' }));
+  bar.appendChild(btn('Tema', function () {
+    var r = document.documentElement, escuro = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme', escuro ? 'light' : 'dark');
+  }, 'btn--ghost'));
+
+  /* ---------- interruptores de camada ---------- */
+  var NOMES = { pele: 'Pele', musculos: 'Músculos', profundos: 'Profundos', esqueleto: 'Esqueleto', conectivo: 'Tendões e fáscias', nervos: 'Nervos', arterias: 'Artérias' };
+  var chaves = {};
+  Object.keys(NOMES).forEach(function (k) {
+    var sw = CA.ui.switch({ label: NOMES[k], checked: atlas.getLayers()[k], onChange: function (on) { var p = {}; p[k] = on; atlas.setLayers(p); } });
+    chaves[k] = sw.input;
+    $('lab-toggles').appendChild(h('label', { class: 'lab-toggle' }, h('span', null, NOMES[k]), sw));
+  });
+  atlas.on('layers', function (e) {
+    Object.keys(chaves).forEach(function (k) { chaves[k].checked = !!e.layers[k]; });
+    if (e.depth != null) segProf.setValue(e.depth);
+  });
+  atlas.on('view', function (e) { segVista.setValue(e.view); });
+})();
+</script>
+</body>
+</html>
