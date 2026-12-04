@@ -182,7 +182,7 @@
       },
       evidencia: {
         nivel: 'limitada',
-        texto: 'A revisão de Wilke e colegas (2016) não avaliou esta linha, que Myers acrescentou ao modelo mais tarde. A anatomia clássica descreve as fibras costais do latíssimo do dorso entrelaçadas com o oblíquo externo, e a espinha ilíaca anterossuperior como ponto comum ao ligamento inguinal e ao sartório. Faltam estudos de dissecação e de transmissão de força para a linha inteira.',
+        texto: 'A revisão de Wilke e colegas (2016) não avaliou esta linha: das linhas funcionais, examinou só a posterior e a anterior. A anatomia clássica descreve as fibras costais do latíssimo do dorso entrelaçadas com o oblíquo externo, e a espinha ilíaca anterossuperior como ponto comum ao ligamento inguinal e ao sartório. Faltam estudos de dissecação e de transmissão de força para a linha inteira.',
         fontes: [WILKE_2016, MYERS]
       },
       movimento3d: 'inclinacao-lateral'
@@ -210,7 +210,7 @@
       lado: 'bilateral',
       sinais: [
         'Ombros rodados para dentro, com as palmas das mãos viradas para trás quando os braços pendem soltos.',
-        'Dedos que ficam semifechados em repouso e punho que evita estender, por exemplo ao apoiar as mãos no chão.',
+        'Ao estender o punho, por exemplo ao apoiar as mãos no chão, os dedos tendem a fechar ou a palma não encosta por inteiro.',
         'Ao levar os braços acima da cabeça, as costelas abrem e a lombar arqueia para compensar.',
         'Antebraço tenso e cansado ao digitar, carregar sacolas ou segurar uma barra, com sensibilidade perto do epicôndilo medial.'
       ],
@@ -219,7 +219,7 @@
         passos: [
           'Em pé, de lado para a parede, apoie nela a palma da mão, com o braço na altura do ombro, o cotovelo esticado e os dedos apontando para trás.',
           'Gire o tronco devagar para longe da parede. Note por onde o alongamento passa: palma, antebraço, parte interna do braço, peito.',
-          'Agora feche a mão e apoie só o punho fechado na parede. Gire de novo: com os dedos e o punho soltos, a tensão costuma diminuir no antebraço e mudar no peito.',
+          'Agora feche a mão e apoie na parede só a mão fechada. Gire de novo: sem estender o punho e os dedos, a tensão costuma diminuir no antebraço e mudar no peito.',
           'Compare os dois lados.'
         ],
         nota: 'Parte dessa sensação vem do nervo mediano, que é tensionado na mesma posição. Se formigar, alivie. O teste mostra a região da linha, não prova a continuidade.'
@@ -241,7 +241,7 @@
       },
       evidencia: {
         nivel: 'limitada',
-        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. Uma revisão posterior de dissecações do membro superior (Wilke e Krause, 2019) descreveu uma cadeia ventral, do peitoral maior à fáscia braquial e a músculos do antebraço, que coincide só em parte com o traçado de Myers. Nenhum estudo confirmou a linha inteira até os dedos.',
+        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. Uma revisão posterior de dissecações (Wilke e Krause, 2019) descreveu, em 5 estudos, uma cadeia ventral: a fáscia do peitoral maior continua na fáscia braquial, onde o bíceps se prende, e a aponeurose do bíceps se une a músculos do antebraço. O percurso coincide só em parte com o de Myers, que põe o bíceps na linha profunda. Para os autores, os achados não sustentam esta linha como foi traçada. Nenhum estudo confirmou o trajeto até os dedos.',
         fontes: [WILKE_2016, WILKE_2019, MYERS]
       },
       movimento3d: 'bracos-acima'
@@ -271,7 +271,7 @@
       lado: 'bilateral',
       sinais: [
         'Ombro projetado para a frente, com a ponta de baixo da escápula saliente nas costas.',
-        'Cotovelos que ficam um pouco dobrados quando os braços pendem soltos.',
+        'Cotovelos que ficam bem dobrados quando os braços pendem soltos. Uma leve flexão é normal.',
         'Dificuldade de virar a palma totalmente para cima com o cotovelo junto ao corpo, ou diferença clara entre os lados.',
         'Base do polegar tensa e cansada depois de muito tempo no celular ou segurando objetos pequenos.'
       ],
@@ -301,7 +301,7 @@
       },
       evidencia: {
         nivel: 'limitada',
-        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. O peitoral menor e a cabeça curta do bíceps dividem o processo coracoide, e a revisão de Wilke e Krause (2019) incluiu o bíceps e a fáscia braquial numa cadeia ventral do braço. O trecho pelo periósteo do rádio até os músculos tenares não aparece entre as continuidades descritas nessa revisão.',
+        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. Na revisão de Wilke e Krause (2019), o bíceps braquial aparece numa cadeia ventral, mas ligado ao peitoral maior pela fáscia braquial, e não ao peitoral menor. O peitoral menor e a cabeça curta do bíceps dividem o processo coracoide, mas a revisão não descreve continuidade entre eles. O trecho pelo periósteo do rádio até os músculos tenares também não consta. Para os autores, os achados não sustentam esta linha como Myers a traçou.',
         fontes: [WILKE_2016, WILKE_2019, MYERS]
       },
       movimento3d: 'bracos-abertos'
@@ -359,8 +359,8 @@
         ]
       },
       evidencia: {
-        nivel: 'limitada',
-        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. A revisão de Wilke e Krause (2019) encontrou, em 4 estudos de dissecação, uma cadeia lateral que une trapézio, deltoide, septo intermuscular lateral e braquiorradial: é o trecho desta linha com melhor apoio. A continuação até os extensores dos dedos não consta dessa revisão, e a relevância mecânica ainda precisa de estudo.',
+        nivel: 'moderada',
+        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. A revisão de Wilke e Krause (2019) encontrou, em 4 estudos de dissecação, uma cadeia lateral que une trapézio, deltoide, septo intermuscular lateral e braquiorradial. Um estudo viu parte do extensor radial curto do carpo nascer do septo. Para os autores, o achado coincide quase exatamente com esta linha, a única das quatro do braço com esse apoio. A revisão não descreve ligação com os extensores dos dedos, e falta medir a transmissão de força.',
         fontes: [WILKE_2016, WILKE_2019, MYERS]
       },
       movimento3d: 'bracos-abertos'
@@ -424,7 +424,7 @@
       },
       evidencia: {
         nivel: 'limitada',
-        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. A revisão de Wilke e Krause (2019) descreveu, em 6 estudos de dissecação, uma cadeia dorsal que une infraespinal, redondo menor e latíssimo do dorso ao tríceps, ao ancôneo e ao extensor ulnar do carpo. Isso apoia só o trecho do ombro ao antebraço. O começo, nos romboides, e o fim, nos músculos hipotenares, não constam dessa revisão.',
+        texto: 'A revisão de Wilke e colegas (2016) não avaliou as linhas do braço. A revisão de Wilke e Krause (2019) descreveu, em 6 estudos de dissecação, uma cadeia dorsal que une infraespinal, redondo menor e latíssimo do dorso ao tríceps, ao ancôneo e ao extensor ulnar do carpo. O percurso lembra o meio desta linha, do ombro ao antebraço, mas os autores não o tomam como confirmação do traçado de Myers. O começo, nos romboides, e o fim, nos músculos hipotenares, não constam dessa revisão.',
         fontes: [WILKE_2016, WILKE_2019, MYERS]
       },
       movimento3d: 'bracos-acima'

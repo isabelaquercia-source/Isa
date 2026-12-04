@@ -137,7 +137,7 @@
       },
       sinergistas: ['extensores-longos-dos-dedos', 'gastrocnemio', 'soleo'],
       antagonistas: ['tibial-anterior', 'tibial-posterior', 'flexores-longos-dos-dedos'],
-      curiosidade: 'O tendão do fibular longo muda de direção duas vezes: atrás do maléolo lateral e no cuboide. Em parte das pessoas há um pequeno osso sesamoide dentro dele nesse segundo ponto, o os peroneum.'
+      curiosidade: 'O tendão do fibular longo muda de direção duas vezes: atrás do maléolo lateral e no cuboide. Nesse segundo ponto, parte das pessoas tem um pequeno osso sesamoide dentro do tendão, chamado os peroneum.'
     },
     {
       id: 'gastrocnemio',
@@ -253,7 +253,7 @@
         soltar: null, // fica no fundo da fossa poplítea, sob o nervo tibial e os vasos poplíteos: não se pressiona ali
         alongar: null, // não há alongamento que o isole
         ativar: 'Sentada na cadeira, joelho a 90 graus e calcanhar no chão: gire a ponta do pé para dentro levando a canela junto, com a coxa parada, e volte. 10 a 15 repetições lentas.',
-        fortalecer: 'A mesma rotação da canela para dentro, com elástico preso num móvel firme e passado pela ponta do pé. Some descidas de degrau lentas, de 3 s, com o joelho alinhado sobre o pé, perto da falha.'
+        fortalecer: 'A mesma rotação da canela para dentro, com elástico preso num móvel firme e passado pela ponta do pé. Acrescente descidas de degrau lentas, de 3 s, com o joelho alinhado sobre o pé, perto da falha.'
       },
       sinergistas: ['semitendineo', 'semimembranaceo', 'gracil', 'sartorio'],
       antagonistas: ['biceps-femoral'],
@@ -426,7 +426,7 @@
       ],
       emCasa: {
         soltar: 'Sentada, ou em pé com apoio, role uma bolinha ou garrafa sob a planta, do calcanhar à base dos dedos, com pressão tolerável. 30 a 60 s por pé. Alivia a sensação por alguns minutos; não remodela a fáscia.',
-        alongar: 'Sentada, cruze a perna e puxe os dedos, principalmente o hálux, em direção à canela, até sentir a planta esticar. 30 a 60 s. Some o alongamento de panturrilha na parede.',
+        alongar: 'Sentada, cruze a perna e puxe os dedos, principalmente o hálux, em direção à canela, até sentir a planta esticar. 30 a 60 s. Acrescente o alongamento de panturrilha na parede.',
         ativar: null,
         fortalecer: 'Elevação de calcanhar no degrau com os dedos sobre uma toalha enrolada, para que fiquem dobrados para cima. Suba, segure 2 s e desça em 3 s, perto da falha. A carga lenta, aumentada aos poucos, é o estímulo a que esse tecido se adapta.'
       },

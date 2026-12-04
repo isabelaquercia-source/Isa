@@ -164,7 +164,7 @@
         'Tronco desaba à frente ao subir do agachamento ou do degrau'
       ],
       emCasa: {
-        soltar: 'Sentada sobre a bolinha ou o rolo, com o tornozelo cruzado sobre o joelho oposto. Procure os pontos mais sensíveis da nádega e fique 30 a 60 s por lado.',
+        soltar: 'Sentada sobre a bolinha ou o rolo, com o tornozelo cruzado sobre o joelho oposto. Procure os pontos mais sensíveis na parte carnuda da nádega, fora do sacro e do osso de sentar, e fique 30 a 60 s por lado.',
         alongar: 'Deitada de costas, abrace um joelho e leve-o em direção ao ombro oposto. 30 a 60 s por lado.',
         ativar: 'Ponte de glúteo com os pés perto da nádega: encaixe a pelve, suba e segure 20 a 40 s apertando os glúteos, sem arquear a lombar.',
         fortalecer: 'Elevação de quadril com as costas apoiadas numa cadeira firme encostada na parede e mochila com peso sobre o quadril; levantamento terra romeno com galões; subida no degrau. Descida de 3 s, perto da falha.'
@@ -251,7 +251,7 @@
         ativar: 'Em pé, de lado para a parede: dobre o joelho de dentro a 90 graus e empurre a lateral dele contra a parede por 20 a 40 s. A lateral do quadril da perna de apoio também trabalha.',
         fortalecer: 'Elevação lateral da perna, deitada de lado, com elástico acima dos joelhos. Depois, apoio numa perna só tocando o outro pé à frente, ao lado e atrás. Descida de 3 s, perto da falha.'
       },
-      sinergistas: ['gluteo-medio', 'tensor-da-fascia-lata', 'piriforme'],
+      sinergistas: ['gluteo-medio', 'tensor-da-fascia-lata'],
       antagonistas: ['adutor-longo', 'adutor-curto', 'adutor-magno', 'gracil', 'pectineo'],
       curiosidade: 'O nervo e os vasos glúteos superiores correm no plano entre o glúteo médio e o glúteo mínimo.'
     },
@@ -273,7 +273,7 @@
         'Mantém a cabeça do fêmur encaixada no acetábulo',
         'Com o quadril flexionado perto de 90 graus ou mais, a rotação se inverte: passa a ajudar na rotação medial'
       ],
-      inervacao: { nervo: 'Nervo para o músculo piriforme (ramos diretos do plexo sacral)', raizes: 'S1–S2' },
+      inervacao: { nervo: 'Nervo do músculo piriforme (ramos diretos do plexo sacral)', raizes: 'S1–S2' },
       articulacoes: ['quadril', 'lombar'],
       funcaoSimples: 'Gira a coxa para fora e ajuda a manter a cabeça do fêmur firme no encaixe do quadril. Com o quadril dobrado, ajuda a abrir a perna para o lado.',
       relevancia: 'É o ponto de referência da região glútea profunda: o nervo isquiático costuma sair da pelve logo abaixo dele. Em uma minoria das pessoas, o nervo ou parte dele atravessa o músculo. Por essa vizinhança, o piriforme é citado em queixas de dor profunda na nádega que desce pela parte de trás da coxa, embora a coluna lombar seja uma origem mais comum desse tipo de sintoma.',
@@ -320,7 +320,7 @@
         'Quadrado femoral e obturador externo: ajudam na adução do quadril'
       ],
       inervacao: {
-        nervo: 'Nervo para o obturador interno (e gêmeo superior), nervo para o quadrado femoral (e gêmeo inferior) e nervo obturatório (obturador externo)',
+        nervo: 'Nervo do músculo obturador interno (e gêmeo superior), nervo do músculo quadrado femoral (e gêmeo inferior) e nervo obturatório (obturador externo)',
         raizes: 'L4–S2 (plexo sacral); obturador externo: L3–L4'
       },
       articulacoes: ['quadril'],
@@ -335,7 +335,7 @@
       ],
       emCasa: {
         soltar: 'Sentada sobre a bolinha, na parte de baixo da nádega, entre o osso de sentar e a lateral do quadril. Pressão leve a moderada, 30 a 60 s. Formigamento descendo pela perna é sinal para sair do ponto.',
-        alongar: 'Sentada na cadeira, cruze o tornozelo sobre o joelho oposto e incline o tronco à frente com a coluna reta. 30 a 60 s por lado.',
+        alongar: 'Deitada de costas, joelhos dobrados e pés apoiados mais afastados que o quadril. Deixe um joelho cair para dentro, em direção ao chão, sem tirar a pelve do apoio. A coxa gira para dentro (rotação medial). 30 a 60 s por lado, sem forçar o joelho.',
         ativar: 'Deitada de bruços, joelhos dobrados a 90 graus e afastados, calcanhares juntos: aperte um calcanhar contra o outro por 20 a 40 s.',
         fortalecer: 'Sentada na cadeira, elástico no tornozelo, preso a um móvel pesado do lado de fora dessa perna: leve o pé em direção à outra perna sem mover a coxa e volte em 3 s. Perto da falha.'
       },
@@ -374,7 +374,7 @@
       tendenciaTexto: 'Ligamento não encurta nem enfraquece como músculo. A tensão nele depende da posição da pelve e do tônus do bíceps femoral e do glúteo máximo, que se prendem nele.',
       sinais: [
         'Não tem sinal visível próprio: a tensão dele acompanha a dos posteriores da coxa e do glúteo máximo',
-        'Na flexão do tronco à frente, pelve que roda pouco e lombar que arredonda cedo indicam posteriores da coxa tensos, que puxam o túber isquiático e o ligamento'
+        'Na flexão do tronco à frente, pelve que roda pouco e lombar que arredonda cedo sugerem posteriores da coxa tensos, que puxam o túber isquiático e o ligamento'
       ],
       emCasa: {
         soltar: 'O ligamento em si não se solta. Bolinha na parte de baixo da nádega e rolo na parte de trás da coxa aliviam os músculos que se prendem nele, 30 a 60 s por região, com efeito de minutos.',

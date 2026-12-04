@@ -11,7 +11,7 @@
       id: 'lsp', sigla: 'LSP', nome: 'Linha Superficial Posterior', grupo: 'principais',
       nomeEn: 'Superficial Back Line', siglaEn: 'SBL',
       resumo: 'Percorre a parte de trás do corpo, da planta dos pés até a testa, por panturrilha, posteriores da coxa e eretores da espinha. Mantém o corpo ereto e freia a flexão para a frente.',
-      descricao: 'A Linha Superficial Posterior (LSP) liga toda a parte de trás do corpo. Começa na planta dos pés, contorna o calcanhar, sobe pela panturrilha e pelos posteriores da coxa, passa pelo ligamento sacrotuberal até o sacro, segue pelos eretores da espinha e cobre o crânio até a testa. Nos ossos do caminho, que o modelo chama de estações, parte da fáscia se fixa e parte segue para o trecho seguinte. Por isso a tensão de uma região pode aparecer em outra. A linha tem duas partes, dos dedos ao joelho e do joelho à testa, que trabalham como uma só quando o joelho está estendido. É a linha com melhor apoio em estudos de dissecação.',
+      descricao: 'A Linha Superficial Posterior (LSP) liga toda a parte de trás do corpo. Começa na planta dos pés, contorna o calcanhar, sobe pela panturrilha e pelos posteriores da coxa, passa pelo ligamento sacrotuberal até o sacro, segue pelos eretores da espinha e cobre o crânio até a testa. Nos ossos do caminho, que o modelo chama de estações, parte da fáscia se fixa e parte segue para o trecho seguinte. Por isso a tensão de uma região pode aparecer em outra. A linha tem duas partes, dos dedos ao joelho e do joelho à testa, que trabalham como uma só quando o joelho está estendido. Está entre as linhas com melhor apoio em estudos de dissecação.',
       funcaoPostural: 'Sustenta o corpo em pé e impede que ele se dobre para a frente. Como trabalha o dia inteiro, reúne músculos posturais ricos em fibras de resistência, como o sóleo e os eretores, e fáscias espessas, como o tendão do calcâneo e a fáscia toracolombar.',
       funcaoMovimento: 'Estende o tronco e o quadril. Do joelho para baixo a ação muda: flexiona o joelho, faz a flexão plantar do tornozelo e flexiona os dedos. Quando você se inclina à frente, ela freia a descida do tronco.',
       trajeto: [
@@ -33,7 +33,7 @@
       lado: 'bilateral',
       sinais: [
         'Na flexão à frente, as mãos ficam longe do chão e os joelhos tendem a dobrar.',
-        'No agachamento, o calcanhar sobe cedo: sinal de pouca dorsiflexão do tornozelo.',
+        'No agachamento, o calcanhar sobe cedo: costuma indicar pouca dorsiflexão do tornozelo.',
         'Em pé, os joelhos travam para trás (hiperextensão).',
         'Lombar muito arqueada ou pelve deslocada para a frente dos pés.',
         'Queixo projetado, com a nuca encurtada e a cervical alta em extensão.'
@@ -51,11 +51,11 @@
       emCasa: {
         soltar: [
           'Bolinha na planta do pé: em pé, role devagar do calcanhar à base dos dedos, 30 a 60 s por pé.',
-          'Rolo ou garrafa na panturrilha e nos posteriores da coxa: sentada no chão, role devagar, 30 a 60 s por região.',
+          'Rolo ou garrafa na panturrilha e nos posteriores da coxa: sentada no chão, role devagar, 30 a 60 s por região. Pule a parte de trás do joelho, onde nervos e vasos passam perto da pele.',
           'Toalha enrolada ou bolinha macia sob a base do crânio: deitada, faça um "sim" bem pequeno com a cabeça, 30 a 60 s.'
         ],
         alongar: [
-          'Panturrilha na parede ou no degrau: calcanhar apoiado, joelho esticado, 30 a 60 s por lado. Repita com o joelho levemente dobrado para alcançar o sóleo.',
+          'Panturrilha na parede ou no degrau: ponta do pé apoiada na parede ou na quina do degrau, calcanhar no chão, joelho esticado, 30 a 60 s por lado. Repita com o joelho levemente dobrado para alcançar o sóleo.',
           'Posteriores da coxa: deitada, passe uma toalha no pé e eleve a perna esticada até sentir tensão moderada atrás da coxa, 30 a 60 s por lado.',
           'Flexão à frente sentada na cadeira: deixe o tronco descer entre as pernas e a cabeça pesar, 30 a 60 s.'
         ],
@@ -67,7 +67,7 @@
       },
       evidencia: {
         nivel: 'forte',
-        texto: 'A revisão de Wilke e colegas (2016) achou evidência forte para as três transições avaliadas: fáscia plantar com gastrocnêmio, gastrocnêmio com isquiotibiais e isquiotibiais com a fáscia lombar e os eretores, pelo ligamento sacrotuberal. A ligação no calcanhar diminui com a idade, e o trecho do crânio não foi avaliado. Outra revisão achou evidência moderada de que a tensão passa de um trecho ao outro. Continuidade anatômica não prova efeito de tratamento.',
+        texto: 'A revisão de Wilke e colegas (2016) achou evidência forte para as três transições avaliadas: fáscia plantar com gastrocnêmio, gastrocnêmio com isquiotibiais e isquiotibiais com a fáscia lombar e os eretores, pelo ligamento sacrotuberal. A ligação no calcanhar diminui com a idade, e o trecho do crânio não foi avaliado. A revisão de Krause e colegas (2016) achou evidência moderada de que a tensão passa de um trecho ao outro nas três transições. Continuidade anatômica não prova efeito de tratamento.',
         fontes: [
           'Wilke J, Krause F, Vogt L, Banzer W. What is evidence-based about myofascial chains: a systematic review. Arch Phys Med Rehabil. 2016;97(3):454-461.',
           'Krause F, Wilke J, Vogt L, Banzer W. Intermuscular force transmission along myofascial chains: a systematic review. J Anat. 2016;228(6):910-918.',
@@ -82,12 +82,12 @@
       id: 'lsa', sigla: 'LSA', nome: 'Linha Superficial Anterior', grupo: 'principais',
       nomeEn: 'Superficial Front Line', siglaEn: 'SFL',
       resumo: 'Percorre a frente do corpo, do dorso dos dedos do pé até atrás da orelha, por canela, quadríceps, reto do abdome e esternocleidomastóideo. Equilibra a linha de trás e protege a frente do tronco.',
-      descricao: 'A Linha Superficial Anterior (LSA) percorre a frente do corpo em dois trechos. O primeiro sobe do dorso dos dedos pela frente da canela e pelo quadríceps até a pelve. O segundo vai do púbis ao crânio pelo reto do abdome, pela fáscia sobre o esterno e pelo esternocleidomastóideo. Entre os dois não há fibra contínua: o reto femoral termina na espinha ilíaca anteroinferior e o reto do abdome começa no púbis. Os trechos agem juntos quando o quadril está estendido, como em pé ou num arco para trás. Myers a descreve como par da Linha Superficial Posterior. É a linha com menos apoio em dissecações. Vale mais como mapa de função do que como estrutura contínua.',
+      descricao: 'A Linha Superficial Anterior (LSA) percorre a frente do corpo em dois trechos. O primeiro sobe do dorso dos dedos pela frente da canela e pelo quadríceps até a pelve. O segundo vai do púbis ao crânio pelo reto do abdome, pela fáscia sobre o esterno e pelo esternocleidomastóideo. Entre os dois não há fibra contínua: o reto femoral se prende à espinha ilíaca anteroinferior e o reto do abdome, ao púbis. Os trechos agem juntos quando o quadril está estendido, como em pé ou num arco para trás. Myers a descreve como par da Linha Superficial Posterior. Entre as linhas já avaliadas, é a que tem menos apoio em dissecações. Vale mais como mapa de função do que como estrutura contínua.',
       funcaoPostural: 'Equilibra a Linha Superficial Posterior e sustenta, por cima, as partes do esqueleto que ficam à frente da linha da gravidade: púbis, caixa torácica e face. Também mantém o joelho estendido em pé e protege as vísceras na frente do tronco.',
       funcaoMovimento: 'Flexiona o tronco e o quadril, estende o joelho e faz a dorsiflexão do tornozelo e a extensão dos dedos. No modelo de Myers, é a linha das reações rápidas, como quando o corpo se encolhe num susto.',
       trajeto: [
         { tipo: 'estacao', nome: 'Face dorsal das falanges dos dedos do pé' },
-        { tipo: 'trilho', nome: 'Extensores curtos e longos dos dedos, tibial anterior e compartimento anterior da perna', estruturas: ['extensores-longos-dos-dedos', 'tibial-anterior'] },
+        { tipo: 'trilho', nome: 'Extensores curtos e longos dos dedos, tibial anterior e compartimento anterior da perna', estruturas: ['intrinsecos-do-pe', 'extensores-longos-dos-dedos', 'tibial-anterior'] },
         { tipo: 'estacao', nome: 'Tuberosidade da tíbia' },
         { tipo: 'trilho', nome: 'Ligamento da patela (tendão patelar)', estruturas: ['ligamento-da-patela'] },
         { tipo: 'estacao', nome: 'Patela' },
@@ -187,14 +187,14 @@
         passos: [
           'Em pé, pés na largura do quadril, deslize a mão direita pela lateral da coxa direita, sem girar o tronco nem dobrar à frente. Marque até onde os dedos chegam.',
           'Repita para a esquerda. Compare a altura e o lugar da tensão: cintura, costelas ou lateral do quadril.',
-          'Cruze a perna direita por trás da esquerda, eleve o braço direito e incline o tronco para a esquerda. Note a tensão correr do tornozelo às costelas. Troque de lado.'
+          'Cruze a perna direita por trás da esquerda, eleve o braço direito e incline o tronco para a esquerda. Note a tensão correr do tornozelo às costelas. Troque de lado. Se faltar equilíbrio, apoie a mão livre numa parede.'
         ],
         nota: 'Diferença entre os lados é comum e, sozinha, não indica problema. A sensação contínua vem do alongamento somado de músculos vizinhos. Só parte das ligações desta linha foi confirmada em dissecação.'
       },
       emCasa: {
         soltar: [
           'Bolinha no tensor da fáscia lata e na lateral do glúteo: contra a parede, 30 a 60 s por ponto. Rolar o trato iliotibial não o solta: ele é rígido demais. O alvo são os músculos que o tensionam.',
-          'Rolo ou garrafa nos fibulares: deitada de lado, role a face lateral da perna, entre o joelho e o tornozelo, 30 a 60 s por perna.'
+          'Rolo ou garrafa nos fibulares: deitada de lado, role a face lateral da perna, 30 a 60 s por perna. Comece uns quatro dedos abaixo do joelho: junto à cabeça da fíbula passa o nervo fibular comum, que não deve ser comprimido.'
         ],
         alongar: [
           'Em pé, com a mão esquerda numa cadeira firme: cruze a perna direita por trás, eleve o braço direito e incline o tronco para a esquerda, 30 a 60 s. Troque de lado.',
@@ -208,7 +208,7 @@
       },
       evidencia: {
         nivel: 'moderada',
-        texto: 'A revisão de Wilke e colegas (2016) confirmou 2 das 5 transições: trato iliotibial com glúteo máximo e tensor da fáscia lata, e oblíquo externo com a fáscia lata, que continua no tensor (um só estudo). Não achou dissecações confirmando fibulares com trato iliotibial, oblíquos com intercostais nem intercostais com os músculos do pescoço. Um estudo posterior do mesmo grupo viu o trato iliotibial se fundir à fáscia da perna, colada à do fibular longo. O trecho do tronco segue sem confirmação.',
+        texto: 'A revisão de Wilke e colegas (2016) confirmou 2 das 5 transições: trato iliotibial com glúteo máximo e tensor da fáscia lata, e oblíquo externo com a fáscia lata, que continua no tensor (um só estudo). Não achou dissecações confirmando fibulares com trato iliotibial, oblíquos com intercostais nem intercostais com os músculos do pescoço. Um estudo posterior do mesmo grupo viu o trato iliotibial se fundir à fáscia da perna, colada à do fibular longo. Das costelas para cima, a linha segue sem confirmação.',
         fontes: [
           'Wilke J, Krause F, Vogt L, Banzer W. What is evidence-based about myofascial chains: a systematic review. Arch Phys Med Rehabil. 2016;97(3):454-461.',
           'Wilke J, Engeroff T, Nürnberger F, Vogt L, Banzer W. Anatomical study of the morphological continuity between iliotibial tract and the fibularis longus fascia. Surg Radiol Anat. 2016;38(3):349-352.',
@@ -271,13 +271,13 @@
           'Em pé, dê um passo largo com o pé direito e leve o braço esquerdo à frente, como numa caminhada exagerada. Sinta o abdome aproximar o ombro esquerdo do quadril direito.',
           'Troque o lado e compare.'
         ],
-        nota: 'Quase todo mundo gira melhor para um lado. A diferença mostra um hábito de movimento, não uma lesão. Só parte das ligações desta linha foi confirmada em dissecação.'
+        nota: 'É comum girar um pouco melhor para um lado. Sozinha, a diferença não indica problema. Só parte das ligações desta linha foi confirmada em dissecação.'
       },
       emCasa: {
         soltar: [
           'Bolinha entre a escápula e a coluna (romboides): contra a parede, role devagar, 30 a 60 s por lado. Não pressione sobre a coluna.',
           'Bolinha no tensor da fáscia lata: contra a parede, logo abaixo da espinha ilíaca anterossuperior, na lateral da frente do quadril, 30 a 60 s por lado.',
-          'Rolo na lateral das costelas (serrátil anterior): deitada de lado, braço acima da cabeça, role devagar abaixo da axila, 30 a 60 s por lado.'
+          'Rolo na lateral das costelas (serrátil anterior): deitada de lado, braço acima da cabeça, role devagar abaixo da axila, com pouca pressão e sem entrar no oco da axila, 30 a 60 s por lado.'
         ],
         alongar: [
           'Torção deitada: de costas, leve um joelho dobrado para o lado oposto e mantenha no chão o ombro do lado desse joelho, 30 a 60 s por lado.',
@@ -344,7 +344,7 @@
       sinais: [
         'Arco medial do pé desabado ou, ao contrário, muito alto e rígido.',
         'Joelhos que caem para dentro ao agachar ou ao descer um degrau.',
-        'Pelve tombada à frente e lombar arqueada em pé. O iliopsoas encurtado é uma causa frequente, mas não a única: o teste confirma.',
+        'Pelve tombada à frente e lombar arqueada em pé. O iliopsoas encurtado costuma acompanhar esse padrão, mas não é a única explicação: o teste confirma.',
         'Respiração curta e alta, com os ombros subindo e pouca abertura das costelas de baixo.',
         'Cabeça projetada à frente, com o queixo avançado e a mandíbula apertada.'
       ],
@@ -361,7 +361,7 @@
       emCasa: {
         soltar: [
           'Bolinha na planta do pé, perto do arco medial: em pé, role devagar, 30 a 60 s por pé.',
-          'Rolo ou garrafa na parte interna da coxa: de bruços, com a perna aberta para o lado e o joelho dobrado, role os adutores devagar, 30 a 60 s por perna.',
+          'Rolo ou garrafa na parte interna da coxa: de bruços, com a perna aberta para o lado e o joelho dobrado, role os adutores devagar, 30 a 60 s por perna. Pare um palmo antes da virilha, onde passam a artéria e o nervo femorais.',
           'Respiração lenta deitada, com as mãos nas costelas de baixo: 5 a 10 ciclos, soltando o ar por mais tempo do que inspira.'
         ],
         alongar: [

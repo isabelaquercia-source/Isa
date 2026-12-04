@@ -12,7 +12,7 @@
       nome: 'Occipitofrontal',
       latim: 'Musculus occipitofrontalis',
       grupo: 'Músculo epicrânico (músculos da expressão facial)',
-      onde: 'No couro cabeludo: um ventre na testa e outro na nuca, unidos pela aponeurose epicrânica.',
+      onde: 'No couro cabeludo: um ventre na testa e outro na parte de trás da cabeça, acima da nuca, unidos pela aponeurose epicrânica.',
       origem: [
         'Ventre occipital: dois terços laterais da linha nucal suprema do occipital (linha nucal superior em algumas descrições) e processo mastoide do temporal',
         'Ventre frontal: aponeurose epicrânica, perto da sutura coronal'
@@ -71,7 +71,7 @@
       ],
       inervacao: null,
       articulacoes: [],
-      funcaoSimples: 'Liga o músculo da testa ao músculo da nuca e deixa o couro cabeludo deslizar sobre o crânio.',
+      funcaoSimples: 'Liga o músculo da testa ao músculo de trás da cabeça e deixa o couro cabeludo deslizar sobre o crânio.',
       relevancia: 'É a terceira das cinco camadas do couro cabeludo. Pele, tela subcutânea e aponeurose andam juntas e deslizam sobre uma camada frouxa logo abaixo. No modelo dos Trilhos Anatômicos, é o trecho final da Linha Superficial Posterior, que vem da planta do pé até a testa. Essa continuidade é um modelo didático: a transmissão de força até o couro cabeludo tem pouca comprovação.',
       tendencia: 'variavel',
       tendenciaTexto: 'Não encurta nem enfraquece como um músculo. A sensação de couro cabeludo preso costuma vir da tensão do occipitofrontal e dos músculos da nuca.',
@@ -125,7 +125,7 @@
         'Cabeça projetada à frente dos ombros, vista de lado'
       ],
       emCasa: {
-        soltar: 'Segure o ventre do músculo em pinça leve, entre o polegar e os dedos, abaixo da orelha, e deslize devagar por 30 a 60 s, um lado de cada vez. Não pressione para dentro do pescoço: a artéria carótida passa logo ao lado.',
+        soltar: 'Segure o ventre do músculo em pinça leve, entre o polegar e os dedos, abaixo da orelha, e deslize devagar por 30 a 60 s, um lado de cada vez. Não pressione para dentro do pescoço: a artéria carótida passa logo ao lado. Pare se der tontura.',
         alongar: 'Sentada, segure a borda da cadeira com a mão do lado a alongar. Incline a cabeça para o outro lado, gire o rosto para o lado que alonga e erga um pouco o queixo. 30 a 60 s, sem dor nem tontura.',
         ativar: 'Em geral não precisa de ativação isolada. O trabalho útil é ativar os flexores profundos (aceno de queixo) sem deixar o esternocleidomastóideo saltar.',
         fortalecer: 'Isometria contra a mão: palma na testa, queixo levemente recolhido, empurre sem mover a cabeça por 20 a 40 s. Repita com a palma na lateral da cabeça, de cada lado.'
@@ -175,12 +175,12 @@
         // Sem pressão direta: plexo braquial e vasos subclávios passam entre os escalenos.
         soltar: null,
         alongar: 'Sentada, segure a borda da cadeira com a mão do lado a alongar, para fixar o ombro. Incline a cabeça para o outro lado, olhando para a frente, e solte o ar devagar. 30 a 60 s, sem formigamento no braço.',
-        ativar: 'Respiração baixa: deitada, uma mão no peito e outra na barriga. Inspire pelo nariz deixando as costelas de baixo abrirem para os lados, com o pescoço quieto. 10 a 15 respirações lentas.',
+        ativar: 'Não precisam de ativação isolada. Mais útil é treinar a respiração baixa, que alivia o trabalho deles: deitada, uma mão no peito e outra na barriga, inspire pelo nariz abrindo as costelas de baixo para os lados, com o pescoço quieto. 10 a 15 respirações lentas.',
         fortalecer: 'Isometria lateral: palma na lateral da cabeça, empurre a cabeça contra a mão sem sair do lugar, 20 a 40 s por lado.'
       },
       sinergistas: ['esternocleidomastoideo', 'longo-do-pescoco', 'intercostais', 'diafragma'],
-      // Na inclinação lateral, o antagonista é o conjunto de escalenos do lado oposto.
-      antagonistas: [],
+      // Na flexão do pescoço, opõem-se os extensores. Na inclinação lateral, o antagonista é o conjunto de escalenos do lado oposto.
+      antagonistas: ['esplenios', 'eretores-da-espinha'],
       curiosidade: 'Escaleno vem do grego skalenos, desigual: os três têm comprimentos diferentes, como os lados de um triângulo escaleno.'
     },
 
@@ -315,7 +315,7 @@
         'Cabeça projetada à frente na flexão de braço e na prancha'
       ],
       emCasa: {
-        soltar: 'Deitada de costas, duas bolinhas dentro de uma meia na base do crânio, uma de cada lado da coluna. Deixe a cabeça pesar e faça acenos mínimos de sim, 30 a 60 s. Pare se der tontura.',
+        soltar: 'Deitada de costas, duas bolinhas macias dentro de uma meia, na parte mole da nuca logo abaixo do crânio, uma de cada lado da coluna, sem apoiar no osso. Deixe a cabeça pesar e faça acenos mínimos de sim, 30 a 60 s. Pare se der tontura.',
         alongar: 'Aceno de queixo: sentada ou deitada, recolha o queixo como quem faz queixo duplo e alongue a nuca, sem dobrar o pescoço inteiro. Segure 30 a 60 s.',
         ativar: 'Olhos e cabeça: deitada, olhe para baixo só com os olhos e deixe a cabeça acompanhar num aceno mínimo; depois olhe para cima e volte. 10 repetições lentas.',
         fortalecer: null
@@ -359,7 +359,7 @@
         'Rotação ou inclinação do pescoço menor para um lado'
       ],
       emCasa: {
-        soltar: 'De costas para a parede, bolinha no canto de cima da escápula, perto da base do pescoço. Pressão moderada, movimentos pequenos, 30 a 60 s por lado.',
+        soltar: 'De costas para a parede, bolinha na parte carnuda entre a base do pescoço e o canto de cima da escápula, sem apoiar no osso. Pressão moderada, movimentos pequenos, 30 a 60 s por lado.',
         alongar: 'Sentada, segure a borda da cadeira com a mão do lado a alongar. Gire o rosto 45 graus para o outro lado e leve o nariz em direção à axila. 30 a 60 s.',
         ativar: 'Raramente precisa de ativação isolada. O que costuma faltar é o par oposto, trapézio ascendente e serrátil anterior: deslize os braços na parede para cima, 10 a 15 repetições lentas.',
         fortalecer: 'Encolher de ombros com galões ou mochila, subida em 1 s e descida em 3 s, perto da falha. Caminhar carregando peso ao lado do corpo também treina o músculo.'
@@ -444,7 +444,7 @@
         'Na remada ou pendurada na barra, o cotovelo fica sempre um pouco dobrado no fim da descida'
       ],
       emCasa: {
-        soltar: 'Bolinha contra a parede ou a mesa na parte de baixo e de fora do braço, entre o bíceps e o tríceps, 30 a 60 s. Não pressione a parte de dentro do braço nem a dobra do cotovelo.',
+        soltar: 'Bolinha contra a parede ou a mesa na parte de baixo e de fora do braço, entre o bíceps e o tríceps, com pressão leve, 30 a 60 s. O nervo radial passa perto: pare se formigar. Não pressione a parte de dentro do braço nem a dobra do cotovelo.',
         alongar: 'Estique o cotovelo por completo, com o braço ao lado do corpo e a palma para a frente, e apoie o punho com a outra mão. 30 a 60 s, sem forçar o cotovelo além da linha reta.',
         ativar: 'Rosca martelo (polegar para cima) ou rosca invertida (palma para baixo) com garrafa, 10 a 15 repetições lentas.',
         fortalecer: 'Rosca invertida ou martelo com galão ou mochila, perto da falha, descida de 3 s. A descida lenta exige bastante do braquial.'
@@ -546,7 +546,7 @@
         'Cabeça ulnar: processo coronoide da ulna'
       ],
       insercao: [
-        'Meio da face lateral do rádio (tuberosidade pronatória)'
+        'Meio da face lateral do rádio (tuberosidade para o músculo pronador)'
       ],
       acoes: [
         'Pronação do antebraço: vira a palma para baixo',
@@ -565,8 +565,8 @@
       emCasa: {
         soltar: 'Antebraço apoiado na mesa, palma para cima. Com o polegar da outra mão, pressione de leve a parte de cima e de dentro do antebraço, logo abaixo da dobra do cotovelo, 30 a 60 s. Pare se formigar.',
         alongar: 'Cotovelo esticado, palma para cima. Com a outra mão, segure o antebraço perto do punho e gire um pouco mais, como quem quer virar a palma para fora. 30 a 60 s.',
-        ativar: 'Cotovelo a 90 graus, colado ao corpo, segurando um martelo ou um cabo de vassoura curto por uma ponta. Gire devagar da palma para cima até a palma para baixo e volte, 10 a 15 repetições.',
-        fortalecer: 'O mesmo giro com mais alavanca: segure o cabo mais longe do centro, ou use um elástico que puxe para a supinação. Perto da falha, volta em 3 s.'
+        ativar: 'Cotovelo a 90 graus, colado ao corpo, segurando uma garrafa pelo gargalo ou um cabo de vassoura um pouco fora do meio, com a parte mais pesada para o lado do polegar. Gire devagar da palma para cima até a palma para baixo e volte, 10 a 15 repetições.',
+        fortalecer: 'O mesmo giro com mais carga: garrafa mais cheia, cabo de vassoura segurado mais longe do meio, ou um elástico que puxe para a supinação. Perto da falha, volta em 3 s.'
       },
       sinergistas: ['flexores-do-antebraco', 'braquiorradial'],
       antagonistas: ['biceps-braquial'],
@@ -634,6 +634,7 @@
       origem: [
         'Extensor radial longo do carpo: crista supraepicondilar lateral do úmero',
         'Extensor radial curto do carpo, extensor dos dedos, extensor do dedo mínimo e extensor ulnar do carpo: epicôndilo lateral do úmero, pelo tendão comum dos extensores',
+        'Extensor ulnar do carpo, cabeça ulnar: margem posterior da ulna',
         'Camada profunda (abdutor longo do polegar, extensores curto e longo do polegar, extensor do indicador): faces posteriores do rádio e da ulna e membrana interóssea'
       ],
       insercao: [
@@ -662,7 +663,7 @@
       sinais: [
         'O punho dobra para a frente ao segurar um peso com a palma para baixo',
         'O punho cai em flexão ao apertar algo com força',
-        'Os dedos não abrem por completo com o punho estendido'
+        'Com o cotovelo esticado e o punho dobrado para a frente, fechar a mão repuxa cedo o dorso do antebraço'
       ],
       emCasa: {
         soltar: 'Antebraço apoiado na mesa, palma para baixo. Com a outra mão ou uma bolinha, pressione a massa muscular logo abaixo do lado de fora do cotovelo e deslize em direção ao punho, 30 a 60 s.',
@@ -745,7 +746,7 @@
       inervacao: { nervo: 'Nervo ulnar, ramo profundo', raizes: 'C8–T1' },
       articulacoes: ['punho'],
       funcaoSimples: 'Movem o dedo mínimo e ajudam a mão a formar uma concha. Dão firmeza ao lado de fora da mão quando você segura um cabo, uma barra ou um copo.',
-      relevancia: 'Boa parte da força da pegada vem do lado ulnar da mão: anular e mínimo fecham o objeto contra a palma, e os hipotenares firmam essa borda. O grupo recebe o nervo ulnar, que entra na mão por um canal próprio (canal ulnar, ou de Guyon), ao lado do pisiforme. Pressão prolongada nessa região, como no guidão da bicicleta, costuma causar formigamento no mínimo e no anular.',
+      relevancia: 'Boa parte da força da pegada vem do lado ulnar da mão: anular e mínimo fecham o objeto contra a palma, e os hipotenares firmam essa borda. O grupo recebe o nervo ulnar, que entra na mão por um canal próprio (canal ulnar, ou de Guyon), ao lado do pisiforme. Pressão prolongada nessa região, como no guidão da bicicleta, pode causar formigamento no mínimo e no anular.',
       tendencia: 'variavel',
       tendenciaTexto: 'Sem padrão postural definido. Costumam estar apenas pouco treinados em quem não faz trabalho de pegada.',
       sinais: [
