@@ -26,6 +26,17 @@
   function blob(pts, smooth) { return { blob: pts.map(ponto), smooth: smooth == null ? 1 : smooth }; }
   function traco(pts, w) { return { pts: pts.map(ponto), w: w || 1, smooth: 1 }; }
   function canto(p) { return [p[0], p[1], 'c']; }
+  /* fita fina (tendão) ao longo de uma linha central [[x, y], ...], com largura w */
+  function fita(c, w) {
+    var a = [], b = [], i, p, q, dx, dy, n, h = w / 2, u = c.length - 1;
+    for (i = 0; i <= u; i++) {
+      p = c[Math.max(0, i - 1)]; q = c[Math.min(u, i + 1)];
+      dx = q[0] - p[0]; dy = q[1] - p[1]; n = Math.sqrt(dx * dx + dy * dy) || 1;
+      a.push([r(c[i][0] + dy / n * h), r(c[i][1] - dx / n * h)]);
+      b.push([r(c[i][0] - dy / n * h), r(c[i][1] + dx / n * h)]);
+    }
+    return { blob: a.concat(b.reverse()), smooth: 0.8 };
+  }
   /* Direção das fibras, em graus, da origem (de) para a inserção (para), como o motor a desenha: é o ângulo da reta na
      prancha, com y para baixo (0 = horizontal, 90 = vertical; entre 0 e 90 a fibra desce para a direita, isto é, para a
      linha média; entre 90 e 180 desce para a esquerda, para fora). Vale para a metade esquerda; o espelho inverte sozinho. */
@@ -210,10 +221,15 @@
     shapes: [blob([
       [TI[0] + 0.5, TI[1] + 1], [TI[0] + 5.5, TI[1] + 3.5],                       // tendão comum com o bíceps, no túber isquiático
       [264.5, 750], [265.8, 780], [265.8, 805], [264.6, 826.5], [262.5, 860], [259.6, 885], [257.2, 905],   // borda medial do ventre
-      [256.6, 920], [257.6, 935], [260.4, 955], [263.8, 975], [267.4, 993], [269.8, 1008],   // tendão longo, por cima do semimembranáceo
-      canto([PATA_POST[0] - 2.8, PATA_POST[1] + 4.5]),                            // pata de ganso, atrás e abaixo do grácil
-      [265.8, 1008], [263.2, 993], [259.6, 975], [256, 955], [253, 935], [250.4, 918], [247.8, 900]
-    ].concat(pela(sulco, [880, 860, 826.5, 800, 770, 745], 0.5)))]
+      canto([253.6, 922]),                                                        // o ventre acaba no terço de baixo da coxa
+      [247.8, 900]
+    ].concat(pela(sulco, [880, 860, 826.5, 800, 770, 745], 0.5)))],
+    /* tendão longo, por cima do semimembranáceo, até a pata de ganso (atrás e abaixo do grácil) */
+    tendons: [blob([
+      [255.6, 911], [256.6, 920], [257.6, 935], [260.4, 955], [263.8, 975], [267.4, 993], [269.8, 1008],
+      canto([PATA_POST[0] - 2.8, PATA_POST[1] + 4.5]),
+      [265.8, 1008], [263.2, 993], [259.6, 975], [256, 955], [253, 935], [251, 921], [251.8, 911]
+    ])]
   };
   var bicepsFemoral = {
     id: 'biceps-femoral', side: 'par', z: 5, fibers: { angle: fibra([TI[0] - 2, TI[1] + 1.5], CF) }, label: [231, 850],
@@ -221,9 +237,12 @@
       [TI[0] - 4.5, TI[1] + 1.5], [TI[0] + 0.5, TI[1] + 1]                        // cabeça longa: tendão comum no túber isquiático
     ].concat(pela(sulco, [745, 770, 800, 826.5, 860, 880], -0.5), [
       [APICE_FOSSA[0] - 1.1, APICE_FOSSA[1] - 1],                                 // ápice da fossa poplítea
-      [236, 936], [230.2, 951], [225, 966], [220.6, 981], [216.2, 995],           // tendão: parede lateral da fossa
-      [CF[0] + 3.4, CF[1] - 2.5], [CF[0] + 1.6, CF[1] + 2.6], [CF[0] - 1.2, CF[1] + 1.4], [CF[0] - 1.9, CF[1] - 5]   // cabeça da fíbula
-    ], pela(bicepsLat, [994, 980, 962, 945, 925, 895, 860, 826.5, 800, 775, 750])))],
+      [236, 936], [231.6, 947],                                                   // parede lateral da fossa
+      canto([r((226.6 + bicepsLat(962)) / 2), 964])                               // o ventre acaba acima do joelho
+    ], pela(bicepsLat, [945, 925, 895, 860, 826.5, 800, 775, 750])))],
+    /* tendão: desce pela parede lateral da fossa até a cabeça da fíbula */
+    tendons: [fita([[r((231.4 + bicepsLat(948)) / 2), 948], [r((226.2 + bicepsLat(963)) / 2), 963], [r((220.6 + bicepsLat(981)) / 2), 981],
+      [r((216.2 + bicepsLat(994)) / 2), 994], [CF[0] + 0.4, CF[1] + 1]], 4.2)],
     lines: [traco([[218.2, 872], [221.6, 900], [222.6, 928], [220.6, 952], [216.8, 970]], 1)]                 // limite entre a cabeça longa (tendão) e a cabeça curta
   };
 
