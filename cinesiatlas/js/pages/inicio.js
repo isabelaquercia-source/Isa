@@ -12,7 +12,7 @@
   function abrir(kind, id) {
     if (kind === 'cadeias') CA.go('cadeias', id);
     else if (kind === 'movimentos') CA.go('comparacao', id);
-    else CA.go('anatomia', id);
+    else CA.go('anatomia', kind === 'articulacoes' ? 'articulacao-' + id : id);
   }
   var ICONE_TIPO = { estruturas: 'biceps-flexed', cadeias: 'waypoints', ossos: 'bone', articulacoes: 'circle-dot', neurovascular: 'activity', movimentos: 'person-standing' };
 

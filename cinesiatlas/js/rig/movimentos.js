@@ -276,7 +276,7 @@
         g = costas('falha', { vista: LAT });
         return g.concat([
           prumo('meioPeD', 0, 2.2, 'neutro', { vista: LAT }),
-          linha('pubis', 'eiasD', 'falha', { estender: [0.03, 0.14], vista: LAT }),
+          linha('sacro', 'pubis', 'falha', { estender: [0.05, 0.05], vista: LAT }),
           falha('lombar', { vista: LAT }), falha('costelas', { vista: LAT })
         ]);
       }
@@ -284,7 +284,7 @@
         g = costas('falha', { vista: LAT });
         return g.concat([
           prumo('meioPeD', 0, 2.2, 'neutro', { vista: LAT }),
-          linha('pubis', 'eiasD', 'falha', { estender: [0.03, 0.14], vista: LAT }),
+          linha('sacro', 'pubis', 'falha', { estender: [0.05, 0.05], vista: LAT }),
           falha('lombar', { fase: [0.36, 0.66], vista: LAT }), falha('sacro', { fase: [0.36, 0.66], vista: LAT })
         ]);
       }

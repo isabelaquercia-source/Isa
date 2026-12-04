@@ -8,36 +8,35 @@ tudo em `window.CinesiAtlas`; funciona também dentro de artefato do claude.ai.
 
 ## Estado do projeto
 
-Trabalho pausado a pedido da dona do projeto, num ponto em que tudo carrega e roda sem erro.
+Aplicativo funcionando e publicado como artefato. Tudo carrega e roda sem erro de console, no computador, no iPad
+e no celular, em tema claro e escuro.
 
 ### Pronto
 
 - **Casca do app**: navegação (Início, Anatomia, Cadeias, Comparação, Prática), roteador por `#rota`, tema claro e
-  escuro, celular e tablet. `index.html`, `js/core.js`, `css/tokens.css`, `css/base.css`.
+  escuro. `index.html`, `js/core.js`, `css/tokens.css`, `css/base.css`.
 - **Voz tipográfica** pedida por ela: títulos, rótulos, menu e botões em CAIXA ALTA e peso forte; texto corrido em
-  caixa normal, 16 px, entrelinha 1.6; informação em blocos com rótulo e fio. Regras no topo de `css/base.css`
-  (seção "REGRAS DE TEXTO"); amostra em `tools/lab-texto.html`.
-- **Conteúdo completo e revisado** (`js/data/`): 79 estruturas, 12 cadeias, 9 movimentos com 27 compensações,
-  21 ossos, 11 articulações, 16 nervos e artérias. Confere com `node tools/validate-data.mjs`.
-- **Silhueta e pontos de referência** do mapa 2D, vistas anterior e posterior: `js/atlas/geo-base.js`.
-- **Motor do mapa 2D** (`js/atlas/atlas.js`, `css/atlas.css`): camadas, pintura por papel, seleção por toque e
-  teclado, rótulos com linha de chamada, zoom, fluxo de cadeia, miniaturas. Testado com geometria de ensaio em
-  `tools/lab-atlas.html`.
-- **Boneco 3D, núcleo** (`js/rig/rig.js`, `css/rig.css`): manequim articulado, poses, pés plantados, bastão, câmera,
-  guias de alinhamento, pintura. Movimentos de exemplo: agachamento com bastão (ideal e tronco inclina) e "parado".
-  Laboratório em `tools/lab-rig.html`.
+  caixa normal, 16 px, entrelinha 1.6; informação em blocos com rótulo e fio. Regras no topo de `css/base.css`.
+- **Conteúdo** (`js/data/`): 79 estruturas, 12 cadeias, 9 movimentos com 27 compensações, 21 ossos,
+  11 articulações, 16 nervos e artérias. Confere com `node tools/validate-data.mjs`.
+- **Mapa 2D** (`js/atlas/`): silhueta e pontos de referência, músculos superficiais da frente e de trás e os
+  21 ossos nas duas vistas. Os dois lados do corpo são espelho exato: `node tools/check-geo.mjs` confere simetria,
+  pontos de referência e limites.
+- **Telas**: Início, Anatomia (modos Cadeias, Músculos, Esqueleto e Camadas; busca, lista e fichas), Comparação
+  (dois bonecos lado a lado, correto x compensação, com controles ligados) e Prática (seis modos de perguntas).
+- **Boneco 3D** (`js/rig/rig.js`): manequim articulado, poses, guias de alinhamento e pintura.
 
-### Falta (nesta ordem)
+### Falta
 
-1. **Desenhar as estruturas sobre a silhueta**: arquivos `js/atlas/geo-*.js` (hoje vazios, exceto a base). Formato
-   no topo de `js/atlas/geom.js`; pré-visualização com `node tools/geo-preview.mjs`.
-2. **Movimentos do boneco**: `js/rig/movimentos.js` com os 9 movimentos e as 27 compensações do registro
-   (formato documentado no topo de `js/rig/rig.js`) e, se der, as cadeias em 3D em `js/rig/cadeias3d.js`.
-3. **As cinco telas**: `js/pages/*.js` e `css/<pagina>.css` (hoje só marcadores "Em construção").
-4. **Teste geral, e publicar** como artefato.
+1. **Camada profunda** do mapa: `js/atlas/geo-profunda-anterior.js` e `geo-profunda-posterior.js` (28 músculos
+   profundos ainda sem desenho; as fichas existem e aparecem na lista com o aviso de "sem desenho").
+2. **Nervos e artérias** no mapa: `js/atlas/geo-neurovascular.js` (16 fichas sem desenho).
+3. **Cadeias em 3D**: `js/rig/cadeias3d.js`.
+4. **Refino dos desenhos**: perna de frente (encaixe de tibial, extensores e fibulares; vasto lateral), costelas e
+   tíbia do esqueleto, mãos e pés ainda esquemáticos.
 
-Pendências menores: a revisão independente do motor do mapa e o refinamento final da silhueta foram interrompidos
-no meio; a auditoria cruzada do conteúdo (coerência entre arquivos) não foi concluída.
+Convenção que causou confusão: `fibers.angle` segue o motor (`hatchAngle` em `js/atlas/atlas.js`), isto é, o ângulo
+da reta na prancha com y para baixo (entre 0 e 90 a fibra desce para a direita).
 
 ## Ferramentas
 
