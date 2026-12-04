@@ -6,10 +6,10 @@
      Grade de 8 cabeças (a cada 163,75): 45, 208.8, 372.5, 536.3, 700, 863.8, 1027.5, 1191.3, 1355
        0 vértex · 1 queixo · 2 mamilos (um pouco abaixo da linha) · 3 cintura (526.5) e umbigo (556) · 4 sínfise púbica (698; a virilha fecha em 722)
        5 meio da coxa e ponta dos dedos da mão · 6 logo abaixo do joelho (interlinha em 982 = 28,5% da altura) · 7 meio da perna · 8 planta dos pés
-     Larguras (unidades): crânio 118 · pescoço 84 · biacromial 266 · ombros, de deltoide a deltoide em y = 320, 348
+     Larguras (unidades): crânio 117 · pescoço 84 · biacromial 274 · ombros, de deltoide a deltoide em y = 320, 348
        tórax em y = 400 245 · cintura 198 · quadril nos trocânteres 229 · coxa 111 (alta) e 99 (meio) · joelho 73
        panturrilha 83 · tornozelo 48 · braço 59 · cotovelo 53 · antebraço 58 · punho 39 (membro superior: larguras perpendiculares ao eixo)
-     Membro superior: braço abduzido 15 graus (ombro -> cotovelo), antebraço a 10,5 graus e eixo da mão a 8 graus da vertical; antebraço supinado
+     Membro superior: braço abduzido 15 graus (ombro -> cotovelo), antebraço a 10,5 graus e eixo da mão a 8,1 graus da vertical; antebraço supinado
        (palma para a frente na vista anterior, polegar para fora). O punho (y = 695) fica na altura do trocânter maior (y = 684); a ponta do dedo médio, no meio da coxa.
      Membro inferior: pés afastados na largura do quadril (quadril, joelho e tornozelo quase na mesma vertical), pés rodados uns 10 graus para fora,
        vão visível entre as coxas logo abaixo da virilha.
@@ -47,7 +47,7 @@
     tuberosidadeDeltoidea: [132.2, 398], cabecaDoRadio: [100.4, 515.3], estiloideDoRadio: [67.5, 689.9], estiloideDaUlna: [94.9, 693.1],
     pisiforme: [93.5, 703.5], cabecaDoSegundoMetacarpo: [55.9, 755.5], cabecaDoTerceiroMetacarpo: [68.5, 757.4],
     cabecaDoQuintoMetacarpo: [94.8, 752.3], pontaDoPolegar: [23.3, 765.7], pontaDoIndicador: [44, 817.4], pontaDoDedoAnelar: [80.7, 821.5],
-    pontaDoDedoMinimo: [99.9, 804.8], eiai: [223, 647], tuberculoPubico: [284, 697], trocanterMenor: [262, 713],
+    pontaDoDedoMinimo: [99.9, 804.8], eiai: [223, 647], tuberculoPubico: [284, 697], trocanterMenor: [228, 712],
     epicondiloLateralDoFemur: [209.8, 974], epicondiloMedialDoFemur: [271.8, 974], tuberculoDeGerdy: [219.3, 1002], pataDeGanso: [259.1, 1016],
     baseDoQuintoMetatarso: [209.5, 1325], cabecaDoPrimeiroMetatarso: [253.3, 1338]
   };
@@ -64,7 +64,7 @@
     cintura: { y: 526.5, x: 201 },
     torax: { y: 400, x: 177.4 },
     /* extras */
-    cabeca: { y: 103.5, x: 241.2 },
+    cabeca: { y: 105, x: 241.3 },
     pescoco: { y: 211, x: 258.2 },
     ombros: { y: 320, x: 126.1 },
     quadril: { y: 686.5, x: 185.4 },
@@ -89,7 +89,7 @@
      -> tronco -> perna (por fora) -> pé -> perna (por dentro) -> virilha. 'c' marca canto vivo (entre os dedos, vão axilar, virilha). */
   var lateral = [
     /* cabeça: do vértex à têmpora */
-    [300, 44.4], [282, 46.6], [265, 53.3], [252, 65], [244.5, 81], [241.5, 99], [241.5, 113], [242.5, 121.5],
+    [300, 44.4], [282, 46.5], [265.5, 52.8], [253, 63.8], [245.3, 79.5], [241.8, 97.5], [241.4, 112], [242.5, 121.5],
     /* orelha */
     [238, 121], [234, 127], [233, 139], [234.8, 152], [238.5, 161.5], [243, 165],
     /* mandíbula e pescoço */
@@ -130,14 +130,14 @@
   ];
   var peAnterior = [
     /* maléolo lateral, borda lateral do pé, dedos (do 5.º ao hálux), borda medial e maléolo medial */
-    [213, 1291], [212.9, 1303], [211.2, 1313], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
+    [213.6, 1288], [212.7, 1300], [211.3, 1311], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
     [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'], [211, 1355],
     [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223, 1355.5], [228, 1358], [232.5, 1355.5], [234.2, 1346, 'c'], [235.6, 1353.5],
     [241, 1358], [249, 1359], [255.5, 1356], [259.1, 1349.5], [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5], [266.6, 1287]
   ];
   var pePosterior = [
     /* igual ao pé anterior até o 3.º dedo; depois o calcanhar (na frente do 2.º dedo e do hálux) e a borda medial */
-    [213, 1291], [212.9, 1303], [211.2, 1313], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
+    [213.6, 1288], [212.7, 1300], [211.3, 1311], [207.6, 1322.5], [202.4, 1331], [196.8, 1338.5], [192.2, 1344.5], [190.1, 1349.5], [191.1, 1353.5],
     [194, 1355.5], [197.1, 1353.5], [198.7, 1347, 'c'], [200.1, 1354], [204, 1356.5], [208.1, 1354.5], [209.7, 1347.5, 'c'], [211, 1355],
     [215.5, 1357.5], [220, 1355], [221.7, 1347.5, 'c'], [223.1, 1354.5], [228.5, 1357.8], [238, 1359], [249, 1359], [255.5, 1356], [259.1, 1349.5],
     [260.3, 1340.5], [259.8, 1329], [261, 1316], [263.4, 1301.5], [266.6, 1287]
