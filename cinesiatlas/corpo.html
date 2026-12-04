@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · Corpo</title>
+<meta name="description" content="Só o corpo do CinesiAtlas: frente e costas, com zoom e nome de cada músculo ao toque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/atlas.css">
+<style>
+  /* Página só do corpo: barra de cima, prancha em tela cheia e faixa do nome embaixo. */
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+  .co-topo { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .co-titulo { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .co-titulo b { color: var(--brand-ink); font-weight: inherit; }
+  .co-vistas { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); }
+  .co-vista { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .co-vista[aria-pressed="true"] { background: var(--brand); color: var(--ink-inverse); }
+  .co-vista:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .co-palco { position: relative; flex: 1 1 auto; min-height: 0; }
+  .co-atlas { position: absolute; inset: 0; }
+  .co-nome { flex: none; display: flex; flex-direction: column; gap: 2px; min-height: 68px; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+  .co-nome__rotulo { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .co-nome__texto { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
+  .co-nome__sub { font-size: 0.9rem; color: var(--ink-2); line-height: 1.4; }
+</style>
+</head>
+<body>
+<header class="co-topo">
+  <h1 class="co-titulo">Cinesi<b>Atlas</b> · Corpo</h1>
+  <div class="co-vistas" role="group" aria-label="Vista">
+    <button type="button" class="co-vista" data-vista="anterior" aria-pressed="true">Frente</button>
+    <button type="button" class="co-vista" data-vista="posterior" aria-pressed="false">Costas</button>
+  </div>
+</header>
+<main class="co-palco"><div class="co-atlas" id="atlas"></div></main>
+<footer class="co-nome" aria-live="polite">
+  <span class="co-nome__rotulo" id="rotulo">Toque em um músculo</span>
+  <span class="co-nome__texto" id="nome"></span>
+  <span class="co-nome__sub" id="sub"></span>
+</footer>
+
+<noscript><p style="padding:24px">Esta página precisa de JavaScript para funcionar.</p></noscript>
+
+<script src="js/ns.js"></script>
+<script src="js/data/registry.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="js/data/estruturas-ombro.js"></script>
+<script src="js/data/estruturas-tronco.js"></script>
+<script src="js/data/estruturas-quadril.js"></script>
+<script src="js/data/estruturas-coxa.js"></script>
+<script src="js/data/estruturas-perna.js"></script>
+<script src="js/data/ossos-articulacoes.js"></script>
+<script src="js/data/neurovascular.js"></script>
+<script src="js/data/cadeias-principais.js"></script>
+<script src="js/data/cadeias-funcionais-braco.js"></script>
+<script src="js/atlas/geom.js"></script>
+<script src="js/atlas/geo-base.js"></script>
+<script src="js/atlas/geo-anterior-superior.js"></script>
+<script src="js/atlas/geo-anterior-inferior.js"></script>
+<script src="js/atlas/geo-posterior-superior.js"></script>
+<script src="js/atlas/geo-posterior-inferior.js"></script>
+<script src="js/atlas/geo-profunda-anterior.js"></script>
+<script src="js/atlas/geo-profunda-posterior.js"></script>
+<script src="js/atlas/geo-esqueleto.js"></script>
+<script src="js/atlas/geo-neurovascular.js"></script>
+<script src="js/atlas/atlas.js"></script>
+<script>
+  (function () {
+    var CA = window.CinesiAtlas;
+    function start() {
+      var atlas = CA.Atlas.create(document.getElementById('atlas'), { view: 'anterior', interactive: true, zoomable: true, controls: true, labels: false });
+      var rotulo = document.getElementById('rotulo'), nome = document.getElementById('nome'), sub = document.getElementById('sub');
+      var botoes = Array.prototype.slice.call(document.querySelectorAll('.co-vista'));
+      function ficha(id) {
+        var tipos = ['estruturas', 'ossos', 'neurovascular', 'articulacoes'], i, f;
+        for (i = 0; i < tipos.length; i++) { try { f = CA.data.get(tipos[i], id); } catch (e) { f = null; } if (f) return f; }
+        return null;
+      }
+      function mostrar(id) {
+        var f = id ? ficha(id) : null;
+        if (!id) { rotulo.textContent = 'Toque em um músculo'; nome.textContent = ''; sub.textContent = ''; return; }
+        rotulo.textContent = 'Selecionado';
+        nome.textContent = f && f.nome ? f.nome : String(id).replace(/-/g, ' ');
+        sub.textContent = f ? (f.funcaoSimples || f.grupo || '') : '';
+      }
+      atlas.on('select', function (e) { mostrar(e && e.id); });
+      botoes.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-vista');
+          atlas.select(null, { silent: true }); mostrar(null);
+          atlas.setView(v);
+          botoes.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        });
+      });
+      window.addEventListener('resize', function () { atlas.resize(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
+</html>
