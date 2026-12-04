@@ -1,0 +1,235 @@
+/* CinesiAtlas · tokens de design.
+   Ideia de layout: casca de aplicativo (barra lateral + área de trabalho); cada página é uma "prancha" de atlas
+   com a figura no centro e a ficha ao lado. Verde-azulado = cadeia ativa / padrão ideal; laranja = cadeia
+   secundária / o que soltar; vermelho = disfunção e sobrecarga; índigo = o que ativar.
+   Tudo é estilizado por estes tokens: nunca escreva cores fixas nos componentes. */
+
+:root {
+  color-scheme: light;
+
+  /* superfícies e tinta */
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --surface-2: #edf2f3;
+  --surface-3: #e2eaec;
+  --line: #d9e3e6;
+  --line-strong: #b9c9ce;
+  --ink: #0f2430;
+  --ink-2: #47606b;
+  --ink-3: #5f7680;
+  --ink-inverse: #ffffff;
+
+  /* marca: verde-azulado */
+  --brand: #0b7f7c;
+  --brand-ink: #0a7572;
+  --brand-strong: #086360;
+  --brand-soft: #dff2f1;
+  --brand-softer: #eef8f7;
+  --on-brand: #ffffff;
+
+  /* laranja: cadeia secundária, "soltar" */
+  --accent: #ef8a3c;
+  --accent-ink: #b4530f;
+  --accent-soft: #fdf0e4;
+
+  /* semânticas */
+  --danger: #c63a33;
+  --danger-ink: #c0352f;
+  --danger-soft: #fdebea;
+  --on-danger: #ffffff;
+  --indigo: #4c5fd0;
+  --indigo-ink: #4455c4;
+  --indigo-soft: #eceefc;
+  --ok: var(--brand);
+  --ok-ink: var(--brand-ink);
+  --ok-soft: var(--brand-soft);
+
+  /* tecidos do atlas (estado neutro) */
+  --tissue-skin: #f6ece4;
+  --tissue-skin-line: #c9b3a4;
+  --tissue-muscle: #e9cfc4;
+  --tissue-muscle-2: #dcb8aa;
+  --tissue-muscle-line: #b48a7b;
+  --tissue-deep: #d9b3a6;
+  --tissue-tendon: #f8f5ee;
+  --tissue-tendon-line: #c9c1ad;
+  --tissue-bone: #f3eddc;
+  --tissue-bone-line: #b5a888;
+  --tissue-nerve: #d9a521;
+  --tissue-artery: #cf4040;
+
+  /* papéis de destaque no atlas e no boneco (preenchimento, traço, tinta de texto) */
+  --role-ativa: #1aa5a0;
+  --role-ativa-line: #0b6f6c;
+  --role-secundaria: #f29a4f;
+  --role-secundaria-line: #b4530f;
+  --role-ideal: #1aa5a0;
+  --role-ideal-line: #0b6f6c;
+  --role-sobrecarga: #e2574f;
+  --role-sobrecarga-line: #a52a24;
+  --role-preso: #f29a4f;
+  --role-preso-line: #b4530f;
+  --role-fraco: #7684e6;
+  --role-fraco-line: #3d4bb0;
+  --role-apagada: #e6e9ea;
+  --role-apagada-line: #c5cdd0;
+
+  /* tipografia */
+  --font-display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.8125rem;   /* 13 */
+  --text-md: 0.9375rem;   /* 15: corpo */
+  --text-lg: 1.0625rem;   /* 17 */
+  --text-xl: 1.3125rem;   /* 21 */
+  --text-2xl: 1.75rem;    /* 28 */
+  --text-3xl: 2.375rem;   /* 38 */
+  --text-4xl: 3.25rem;    /* 52 */
+
+  /* espaço (base 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(15, 36, 48, 0.06), 0 1px 1px rgba(15, 36, 48, 0.04);
+  --shadow-2: 0 6px 20px -6px rgba(15, 36, 48, 0.16), 0 2px 6px rgba(15, 36, 48, 0.06);
+  --shadow-3: 0 18px 48px -12px rgba(15, 36, 48, 0.28);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--brand) 38%, transparent);
+
+  --sidebar-w: 248px;
+  --tabbar-h: 62px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b171c;
+    --surface: #11232b;
+    --surface-2: #162d37;
+    --surface-3: #1d3944;
+    --line: #223f4a;
+    --line-strong: #35596a;
+    --ink: #e6f0f2;
+    --ink-2: #a9bfc6;
+    --ink-3: #86a0a8;
+    --ink-inverse: #0b171c;
+    --brand: #3cc4bf;
+    --brand-ink: #5fd6d1;
+    --brand-strong: #7fe3de;
+    --brand-soft: #12403f;
+    --brand-softer: #0f3232;
+    --on-brand: #06302f;
+    --accent: #f5a05c;
+    --accent-ink: #f7b27a;
+    --accent-soft: #3c2a1a;
+    --danger: #ee6a64;
+    --danger-ink: #f58681;
+    --danger-soft: #3d1f1e;
+    --on-danger: #2a0b09;
+    --indigo: #8f9bf2;
+    --indigo-ink: #a3adff;
+    --indigo-soft: #232a52;
+    --tissue-skin: #2a3a40;
+    --tissue-skin-line: #55707a;
+    --tissue-muscle: #6a4f48;
+    --tissue-muscle-2: #5a413b;
+    --tissue-muscle-line: #a17c70;
+    --tissue-deep: #7a584f;
+    --tissue-tendon: #c9c5ba;
+    --tissue-tendon-line: #8f8a7c;
+    --tissue-bone: #d6cfbd;
+    --tissue-bone-line: #8c8168;
+    --tissue-nerve: #f0c64f;
+    --tissue-artery: #f0625f;
+    --role-ativa: #2fb8b3;
+    --role-ativa-line: #8fe9e4;
+    --role-secundaria: #ef9a54;
+    --role-secundaria-line: #ffd0a6;
+    --role-ideal: #2fb8b3;
+    --role-ideal-line: #8fe9e4;
+    --role-sobrecarga: #e8625b;
+    --role-sobrecarga-line: #ffb1ac;
+    --role-preso: #ef9a54;
+    --role-preso-line: #ffd0a6;
+    --role-fraco: #8794ef;
+    --role-fraco-line: #c5ccff;
+    --role-apagada: #1c2f37;
+    --role-apagada-line: #30505c;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-3: 0 20px 52px -12px rgba(0, 0, 0, 0.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b171c;
+  --surface: #11232b;
+  --surface-2: #162d37;
+  --surface-3: #1d3944;
+  --line: #223f4a;
+  --line-strong: #35596a;
+  --ink: #e6f0f2;
+  --ink-2: #a9bfc6;
+  --ink-3: #86a0a8;
+  --ink-inverse: #0b171c;
+  --brand: #3cc4bf;
+  --brand-ink: #5fd6d1;
+  --brand-strong: #7fe3de;
+  --brand-soft: #12403f;
+  --brand-softer: #0f3232;
+  --on-brand: #06302f;
+  --accent: #f5a05c;
+  --accent-ink: #f7b27a;
+  --accent-soft: #3c2a1a;
+  --danger: #ee6a64;
+  --danger-ink: #f58681;
+  --danger-soft: #3d1f1e;
+  --on-danger: #2a0b09;
+  --indigo: #8f9bf2;
+  --indigo-ink: #a3adff;
+  --indigo-soft: #232a52;
+  --tissue-skin: #2a3a40;
+  --tissue-skin-line: #55707a;
+  --tissue-muscle: #6a4f48;
+  --tissue-muscle-2: #5a413b;
+  --tissue-muscle-line: #a17c70;
+  --tissue-deep: #7a584f;
+  --tissue-tendon: #c9c5ba;
+  --tissue-tendon-line: #8f8a7c;
+  --tissue-bone: #d6cfbd;
+  --tissue-bone-line: #8c8168;
+  --tissue-nerve: #f0c64f;
+  --tissue-artery: #f0625f;
+  --role-ativa: #2fb8b3;
+  --role-ativa-line: #8fe9e4;
+  --role-secundaria: #ef9a54;
+  --role-secundaria-line: #ffd0a6;
+  --role-ideal: #2fb8b3;
+  --role-ideal-line: #8fe9e4;
+  --role-sobrecarga: #e8625b;
+  --role-sobrecarga-line: #ffb1ac;
+  --role-preso: #ef9a54;
+  --role-preso-line: #ffd0a6;
+  --role-fraco: #8794ef;
+  --role-fraco-line: #c5ccff;
+  --role-apagada: #1c2f37;
+  --role-apagada-line: #30505c;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 20px 52px -12px rgba(0, 0, 0, 0.7);
+}
