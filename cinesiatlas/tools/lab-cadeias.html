@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · laboratório das cadeias miofasciais</title>
+<meta name="description" content="Estúdio interativo de biomecânica: mapa anatômico em camadas, cadeias miofasciais e comparação de movimento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<link rel="stylesheet" href="../css/rig.css">
+<link rel="stylesheet" href="../css/inicio.css">
+<link rel="stylesheet" href="../css/anatomia.css">
+<link rel="stylesheet" href="../css/cadeias.css">
+<link rel="stylesheet" href="../css/comparacao.css">
+<link rel="stylesheet" href="../css/pratica.css">
+</head>
+<body>
+<!-- LABORATÓRIO DA TELA CADEIAS: o app inteiro (gerado a partir do index.html), escolhendo pelo endereço a geometria
+     do mapa e, se quiser, um movimento de ensaio para o bloco VEJA EM MOVIMENTO.
+     (sem nada) ou ?geo=ensaio   geometria de ensaio (tools/fixture-geo.js): cobre boa parte das cadeias, serve para testar a interação
+     ?geo=real                   os js/atlas/geo-*.js de verdade (igual ao index.html)
+     ?geo=base                   só a silhueta (js/atlas/geo-base.js): nenhuma estrutura desenhada
+     ?geo=vazio                  nenhuma geometria: o mapa mostra o estado vazio
+     &demo=1                     registra movimentos de ensaio (CA.RigDemos) para todas as cadeias, só neste laboratório,
+                                 para exercitar o bloco VEJA EM MOVIMENTO enquanto js/rig/movimentos.js não chega
+     Abre direto em #cadeias quando o endereço não traz rota.
+     Uso: node tools/shot.mjs --page "tools/lab-cadeias.html?geo=real" --route cadeias-lsp --out x.png
+     Para inspecionar a tela pelo console: CinesiAtlas.pages.cadeias.def._lab (atlas, estado e atalhos). -->
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="CinesiAtlas, página inicial">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--brand)" stroke-width="2.4"></circle>
+        <path d="M20 2c-7 5-7 31 0 36M20 2c7 5 7 31 0 36M3 15h34M3 25h34" fill="none" stroke="var(--brand)" stroke-width="1.2" opacity=".45"></path>
+        <path d="M22.5 7.500C17.500 11 16 15 19.500 19.500S21.500 28 17 32" fill="none" stroke="var(--accent)" stroke-width="3.400" stroke-linecap="round" stroke-dasharray="0.100 5.200"></path>
+      </svg>
+      <span>
+        <span class="brand__name">Cinesi<b>Atlas</b></span>
+        <span class="brand__tag">Anatomia · Movimento</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções"></nav>
+    <div class="sidebar__foot">
+      <div class="motto">
+        <span id="motto-icon" aria-hidden="true"></span>
+        <span>Ciência que move.<br>Precisão que transforma.</span>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-sobre">Sobre o CinesiAtlas</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Seções"></nav>
+</div>
+
+<noscript><p style="padding:24px">O CinesiAtlas precisa de JavaScript para funcionar.</p></noscript>
+
+<!-- núcleo -->
+<script src="../js/ns.js"></script>
+<script src="../js/data/registry.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/core.js"></script>
+<!-- conteúdo -->
+<script src="../js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="../js/data/estruturas-ombro.js"></script>
+<script src="../js/data/estruturas-tronco.js"></script>
+<script src="../js/data/estruturas-quadril.js"></script>
+<script src="../js/data/estruturas-coxa.js"></script>
+<script src="../js/data/estruturas-perna.js"></script>
+<script src="../js/data/ossos-articulacoes.js"></script>
+<script src="../js/data/neurovascular.js"></script>
+<script src="../js/data/cadeias-principais.js"></script>
+<script src="../js/data/cadeias-funcionais-braco.js"></script>
+<script src="../js/data/movimentos-1.js"></script>
+<script src="../js/data/movimentos-2.js"></script>
+<script src="../js/data/movimentos-3.js"></script>
+<!-- atlas 2D (geometria + motor) -->
+<script src="../js/atlas/geom.js"></script>
+<script>
+  (function () {
+    var m = /[?&]geo=([^&#]+)/.exec(window.location.search), val = m ? decodeURIComponent(m[1]) : 'ensaio';
+    var reais = ['geo-base', 'geo-anterior-superior', 'geo-anterior-inferior', 'geo-posterior-superior', 'geo-posterior-inferior',
+      'geo-profunda-anterior', 'geo-profunda-posterior', 'geo-esqueleto', 'geo-neurovascular'].map(function (f) { return '../js/atlas/' + f + '.js'; });
+    var files = val === 'real' ? reais : val === 'base' ? reais.slice(0, 1) : val === 'vazio' ? [] : ['fixture-geo.js'];
+    files.push('../js/atlas/atlas.js');
+    document.write(files.map(function (f) { return '<script src="' + f + '"><\/script>'; }).join(''));
+  })();
+</script>
+<!-- boneco 3D -->
+<script src="../vendor/three.min.js"></script>
+<script src="../js/rig/rig.js"></script>
+<script src="../js/rig/movimentos.js"></script>
+<script src="../js/rig/cadeias3d.js"></script>
+<script>
+  /* ?demo=1: movimentos de ensaio para o bloco VEJA EM MOVIMENTO (só aqui; os de verdade virão de js/rig/movimentos.js) */
+  (function () {
+    var CA = window.CinesiAtlas;
+    if (!/[?&]demo=1/.test(window.location.search) || !CA.RigDemos || !CA.Rig) return;
+    var onda = function (t) { return 0.5 - 0.5 * Math.cos(t * Math.PI * 2); };
+    (CA.registry.demosCadeia || []).forEach(function (id) {
+      if (CA.RigDemos[id]) return;
+      CA.RigDemos[id] = {
+        duracao: 5, vista: 'lateral', repouso: 0.5,
+        enquadre: { centro: [0, 0.95, 0.1], altura: 2.2, largura: 1.5 },
+        pose: function (t) { var k = onda(t); return { lombar: { flexao: 34 * k }, toracica: { flexao: 26 * k }, pelve: { anteversao: 22 * k }, braco: { ombro: { flexao: 40 * k } } }; }
+      };
+    });
+  })();
+</script>
+<!-- páginas -->
+<script src="../js/pages/inicio.js"></script>
+<script src="../js/pages/anatomia.js"></script>
+<script src="../js/pages/cadeias.js"></script>
+<script src="../js/pages/comparacao.js"></script>
+<script src="../js/pages/pratica.js"></script>
+<script>
+  (function () {
+    var CA = window.CinesiAtlas;
+    function start() { if (!window.location.hash) { try { window.history.replaceState(null, '', '#cadeias'); } catch (e) { window.location.hash = '#cadeias'; } } CA.boot(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
+</html>

@@ -24,7 +24,8 @@
          cotovelo, punho,                          // flexão (punho negativo = extensão)
          mao: 'aberta' | 'fechada',                // por padrão fecha sozinha quando segura o bastão
          alvo: null | 'chao' | 'bastao',           // cinemática inversa: mão ancorada no chão ou segurando o bastão
-         pega: 0.3,                                // com alvo 'bastao': distância do centro do bastão (m)
+         pega: 0.3,                                // com alvo 'bastao': distância do centro do bastão (m); a mão
+                                                   // esquerda vai para o lado + do eixo do bastão e a direita para o lado -
          abre: 0 }                                 // com alvo: quanto o cotovelo abre para fora (graus)
      perna: { ... } vale para as duas; pernaD / pernaE sobrepõem um lado:
        { modo: 'chao' | 'livre',
@@ -56,6 +57,9 @@
      adereco: 'bastao',             // 'bastao' | 'colchonete' | ['bastao', 'colchonete'] | null
      enquadre: { centro: [0, 1.0, 0.1], altura: 2.3, largura: 1.5 },   // o que a câmera precisa mostrar
      repouso: 0.5,                  // fase mostrada quando o sistema pede menos movimento
+     repousos: { '<compensação>': 0.97 },   // opcional: fase de repouso própria de uma variante (senão vale `repouso`)
+     vistas: { '<compensação>': 'frontal' }, // opcional: vista em que cada compensação se vê melhor (senão vale `vista`);
+                                    // quem monta a comparação lê def.vistas[variante] || def.vista para os dois bonecos
      params: { tornozelo: 1 },      // parâmetros livres com o valor do padrão ideal (laboratório)
      compensacoes: {                // presets: valores dos parâmetros com a compensação completa
        'tronco-inclina': { tornozelo: 0.3, tronco: 1 }
@@ -77,7 +81,8 @@
      { tipo: 'trilha', ponto: 'bastao', estilo }                       // trajetória do ponto ao longo do ciclo
      { tipo: 'marcador', em, sinal: 'certo' | 'falha' | 'ponto' }
      { tipo: 'angulo', vertice, a, b, estilo }                         // b: ponto ou 'vertical' | 'horizontal'
-   Qualquer guia aceita fase: [t0, t1] (só aparece nesse trecho do ciclo) e solida: true (linha contínua).
+   Qualquer guia aceita fase: [t0, t1] (só aparece nesse trecho do ciclo), solida: true (linha contínua) e
+   vista: 'frontal' ou ['frontal', 'posterior'] (só aparece quando o boneco está nessa vista nomeada).
 
    EXTENSÕES (js/rig/cadeias3d.js): CA.Rig.plugin(function (rig, interno) { ... }) roda a cada boneco criado.
    interno = { THREE, cena, nos, cores, ponto(nome), local(no, [x, y, z]), aposPose: [fn], aoDestruir: [fn],
@@ -712,7 +717,7 @@
         if (anc && anc['mao' + l]) { _a.x = anc['mao' + l].x; _a.z = anc['mao' + l].z; }
         _a.y = 0.03;
       } else {
-        _a.set(0, br.pega, 0).applyQuaternion(bt.quaternion).add(bt.position); comp2 += 0.07;
+        _a.set(0, s * br.pega, 0).applyQuaternion(bt.quaternion).add(bt.position); comp2 += 0.07;   // E no lado +, D no lado -
       }
       _h.setFromMatrixPosition(n['braco' + l].matrixWorld);
       _k.setFromMatrixPosition(n['antebraco' + l].matrixWorld).sub(_h);
@@ -1001,7 +1006,7 @@
     function atualizarGuias() {
       var t = relogio.t;
       for (var i = 0; i < guias.length; i++) {
-        var it = guias[i], g = it.g, ver = !!sobrepor[it.cat] && (!g.fase || (t >= g.fase[0] && t <= g.fase[1])), a, b, c;
+        var it = guias[i], g = it.g, ver = !!sobrepor[it.cat] && (!g.fase || (t >= g.fase[0] && t <= g.fase[1])) && (!g.vista || g.vista === vistaNome || g.vista.indexOf(vistaNome) >= 0), a, b, c;
         if (ver && g.tipo === 'linha') {
           a = ponto3(g.de, _g1); b = ponto3(g.ate, _g2);
           if (a && b) {
@@ -1162,7 +1167,7 @@
         if (d.vista && VISTAS[d.vista] && !opts.vistaFixa) vistaNome = d.vista;
         enq.centro.fromArray(e.centro); enq.altura = e.altura; enq.largura = e.largura;
         irPara({ az: VISTAS[vistaNome][0], el: VISTAS[vistaNome][1], zoom: 1 }, !!poseAnt);
-        if (CA.util && CA.util.reducedMotion && CA.util.reducedMotion()) { relogio.t = d.repouso != null ? d.repouso : 0.5; }
+        if (CA.util && CA.util.reducedMotion && CA.util.reducedMotion()) { relogio.t = d.repousos && d.repousos[variante] != null ? d.repousos[variante] : (d.repouso != null ? d.repouso : 0.5); }
         if (opts.pintura === 'auto') pintarMapa(d.pintura ? d.pintura(variante) : null);
       }
       montarGuias(); sujo = true; agendar();

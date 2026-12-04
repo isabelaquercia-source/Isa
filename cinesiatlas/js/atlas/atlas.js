@@ -677,7 +677,15 @@
       if (mode === 'oculto') { labelRecs.forEach(function (L) { L.ex = null; }); return; }
       var maxW = narrow ? U.clamp(room, 48, 112) : Math.min(212, room);
       labelsBox.style.setProperty('--atl-label-w', Math.round(maxW) + 'px');
-      labelRecs.forEach(function (L) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; });
+      /* texto que quebrou em duas linhas deixaria a caixa na largura máxima, com um vazio à direita: a caixa encolhe até a linha mais larga */
+      var rg = document.createRange ? document.createRange() : null;
+      labelRecs.forEach(function (L) {
+        L.el.style.width = '';
+        var sobra = Infinity;
+        if (rg && rg.getBoundingClientRect) for (var c = L.el.firstChild; c; c = c.nextSibling) { rg.selectNodeContents(c); sobra = Math.min(sobra, c.getBoundingClientRect().width - rg.getBoundingClientRect().width); }
+        if (sobra > 2 && sobra < Infinity) L.el.style.width = Math.ceil(L.el.getBoundingClientRect().width - sobra + 1) + 'px';
+        L.w = L.el.offsetWidth; L.h = L.el.offsetHeight;
+      });
       ['esq', 'dir'].forEach(function (side) {
         var col = labelRecs.filter(function (L) { return L.side === side; }).sort(function (a, b) { return a.anchor[1] - b.anchor[1] || a.order - b.order; });
         if (!col.length) return;

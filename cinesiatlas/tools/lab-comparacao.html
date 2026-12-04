@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · laboratório da Comparação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<link rel="stylesheet" href="../css/rig.css">
+<link rel="stylesheet" href="../css/inicio.css">
+<link rel="stylesheet" href="../css/anatomia.css">
+<link rel="stylesheet" href="../css/cadeias.css">
+<link rel="stylesheet" href="../css/comparacao.css">
+<link rel="stylesheet" href="../css/pratica.css">
+</head>
+<body>
+<!-- LABORATÓRIO DA TELA COMPARAÇÃO: o app inteiro, com o que ainda não chegou trocado por material de ensaio.
+     Serve para ver a tela "completa" antes de a biblioteca de movimentos e os desenhos do mapa ficarem prontos.
+
+     Parâmetros (na consulta do endereço; podem ser combinados com &):
+       ?movs=ensaio   completa CA.RigMovs com MOVIMENTOS DE ENSAIO para tudo o que o registro lista e ainda não tem
+                      definição (movimento ou compensação). As poses são aproximadas: servem para testar a
+                      composição (em pé, de bruços, de costas), NÃO são referência de biomecânica.
+       ?geo=real      usa os desenhos reais (js/atlas/geo-*.js). Padrão: geometria de ensaio (tools/fixture-geo.js).
+       ?sem3d=1       finge que o navegador não tem WebGL (testa o aviso no lugar dos bonecos).
+
+     Uso:
+       node tools/shot.mjs --page "tools/lab-comparacao.html?movs=ensaio" --route comparacao-prancha --wait 1500 --out x.png -->
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="CinesiAtlas, página inicial">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--brand)" stroke-width="2.4"></circle>
+        <path d="M20 2c-7 5-7 31 0 36M20 2c7 5 7 31 0 36M3 15h34M3 25h34" fill="none" stroke="var(--brand)" stroke-width="1.2" opacity=".45"></path>
+        <path d="M22.5 7.500C17.500 11 16 15 19.500 19.500S21.500 28 17 32" fill="none" stroke="var(--accent)" stroke-width="3.400" stroke-linecap="round" stroke-dasharray="0.100 5.200"></path>
+      </svg>
+      <span>
+        <span class="brand__name">Cinesi<b>Atlas</b></span>
+        <span class="brand__tag">Anatomia · Movimento</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções"></nav>
+    <div class="sidebar__foot">
+      <div class="motto">
+        <span id="motto-icon" aria-hidden="true"></span>
+        <span>Ciência que move.<br>Precisão que transforma.</span>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-sobre">Sobre o CinesiAtlas</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Seções"></nav>
+</div>
+
+<script>
+  /* parâmetros do laboratório */
+  (function () {
+    var q = window.location.search;
+    window.__cpLab = { movs: /[?&]movs=ensaio/.test(q), real: /[?&]geo=real/.test(q), sem3d: /[?&]sem3d=1/.test(q) };
+  })();
+</script>
+<!-- núcleo -->
+<script src="../js/ns.js"></script>
+<script src="../js/data/registry.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/core.js"></script>
+<!-- conteúdo -->
+<script src="../js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="../js/data/estruturas-ombro.js"></script>
+<script src="../js/data/estruturas-tronco.js"></script>
+<script src="../js/data/estruturas-quadril.js"></script>
+<script src="../js/data/estruturas-coxa.js"></script>
+<script src="../js/data/estruturas-perna.js"></script>
+<script src="../js/data/ossos-articulacoes.js"></script>
+<script src="../js/data/neurovascular.js"></script>
+<script src="../js/data/cadeias-principais.js"></script>
+<script src="../js/data/cadeias-funcionais-braco.js"></script>
+<script src="../js/data/movimentos-1.js"></script>
+<script src="../js/data/movimentos-2.js"></script>
+<script src="../js/data/movimentos-3.js"></script>
+<!-- atlas 2D: geometria de ensaio ou real, depois o motor -->
+<script src="../js/atlas/geom.js"></script>
+<script>
+  (function () {
+    var files = window.__cpLab.real
+      ? ['geo-base', 'geo-anterior-superior', 'geo-anterior-inferior', 'geo-posterior-superior', 'geo-posterior-inferior',
+        'geo-profunda-anterior', 'geo-profunda-posterior', 'geo-esqueleto', 'geo-neurovascular'].map(function (f) { return '../js/atlas/' + f + '.js'; })
+      : ['fixture-geo.js'];
+    files.push('../js/atlas/atlas.js');
+    document.write(files.map(function (f) { return '<script src="' + f + '"><\/script>'; }).join(''));
+  })();
+</script>
+<!-- boneco 3D -->
+<script src="../vendor/three.min.js"></script>
+<script src="../js/rig/rig.js"></script>
+<script src="../js/rig/movimentos.js"></script>
+<script src="../js/rig/cadeias3d.js"></script>
+<script>
+/* MOVIMENTOS DE ENSAIO (só deste laboratório): poses aproximadas para o que ainda não tem definição real. */
+(function () {
+  'use strict';
+  var CA = window.CinesiAtlas, lab = window.__cpLab;
+  if (lab.sem3d && CA.Rig) CA.Rig.supported = function () { return false; };
+  if (!lab.movs || !CA.Rig) return;
+  var u = CA.Rig.util, ciclo = u.ciclo, onda = u.onda;
+  /* k = quanto da compensação (0..1); cada receita devolve uma pose no formato de js/rig/rig.js */
+  var RECEITAS = {
+    'em-pe': function (t, k) {
+      var c = ciclo(t);
+      return { pelve: { anteversao: 30 * c + 22 * c * k }, lombar: { flexao: 6 * c - 14 * k * c }, toracica: { flexao: 4 * c + 12 * k * c },
+        braco: { ombro: { flexao: 20 * c, abducao: 8 } }, perna: { afasta: 0.14, joelho: 70 * c, tornozelo: 22 * c - 12 * c * k, joelhoDentro: 14 * c * k } };
+    },
+    'bracos': function (t, k) {
+      var c = ciclo(t);
+      return { lombar: { flexao: -16 * c * k }, pelve: { anteversao: 8 * c * k },
+        braco: { escapula: { elevacao: 6 * c + 16 * c * k }, ombro: { flexao: 172 * c - 20 * c * k, abducao: 10 }, cotovelo: 4 } };
+    },
+    'prono': function (t, k) {
+      var r = onda(t);
+      return { base: 'prono', apoio: ['antebracos', 'pes'],
+        pelve: { anteversao: 16 * k * (0.5 + 0.5 * r) }, lombar: { flexao: -20 * k * (0.5 + 0.5 * r) }, cervical: { flexao: -12 + 22 * k },
+        braco: { ombro: { flexao: 88 }, cotovelo: 90 }, perna: { modo: 'livre', tornozelo: 4, antepe: 55 } };
+    },
+    'supino': function (t, k) {
+      var c = ciclo(t);
+      return { base: 'supino', apoio: ['costas', 'pes'],
+        pelve: { anteversao: 14 * c * k }, lombar: { flexao: -18 * c * k },
+        braco: { ombro: { flexao: 0, abducao: 24 }, cotovelo: 4 },
+        perna: { modo: 'livre', quadril: { flexao: 62 - 58 * c }, joelho: 108 - 22 * c, tornozelo: 12, plantado: true } };
+    }
+  };
+  var TIPO = { 'prancha': 'prono', 'flexao-de-braco': 'prono', 'ponte-de-gluteo': 'supino', 'elevacao-dos-bracos': 'bracos' };
+  var ENQ = { 'prono': { centro: [0, 0.42, 0], altura: 1.25, largura: 2.4 }, 'supino': { centro: [0, 0.45, 0], altura: 1.3, largura: 2.3 } };
+  (CA.registry.movimentos || []).forEach(function (reg) {
+    var real = CA.RigMovs[reg.id], tipo = TIPO[reg.id] || 'em-pe', receita = RECEITAS[tipo];
+    var def = real || {
+      duracao: 6, vista: reg.vista || 'lateral', repouso: 0.5, enquadre: ENQ[tipo], adereco: ENQ[tipo] ? 'colchonete' : null,
+      params: { desvio: 0 }, compensacoes: {}, vistas: {}, _ensaio: true,
+      pose: function (t, comp, p) { return receita(t, p.desvio || 0); },
+      guias: function (variante) {
+        var e = variante === 'ideal' ? 'ideal' : 'falha';
+        return [{ tipo: 'linha', de: 'tornozeloD', ate: 'ombroD', estender: [0.1, 0.2], estilo: e }, { tipo: 'marcador', em: 'quadrilD' }, { tipo: 'marcador', em: 'ombroD' }];
+      }
+    };
+    if (!real) {
+      (reg.compensacoes || []).forEach(function (c) { def.compensacoes[c.id] = { desvio: 1 }; if (c.vista) def.vistas[c.id] = c.vista; });
+      CA.RigMovs[reg.id] = def;
+    }
+  });
+})();
+</script>
+<!-- páginas -->
+<script src="../js/pages/inicio.js"></script>
+<script src="../js/pages/anatomia.js"></script>
+<script src="../js/pages/cadeias.js"></script>
+<script src="../js/pages/comparacao.js"></script>
+<script src="../js/pages/pratica.js"></script>
+<script>
+  (function () {
+    var CA = window.CinesiAtlas;
+    function start() { CA.boot(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
+</html>
