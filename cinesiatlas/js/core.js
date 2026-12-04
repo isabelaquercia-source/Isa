@@ -167,7 +167,7 @@
     { id: 'inicio', rotulo: 'Início', icone: 'house' },
     { id: 'anatomia', rotulo: 'Anatomia', icone: 'bone' },
     { id: 'cadeias', rotulo: 'Cadeias', icone: 'waypoints' },
-    { id: 'comparacao', rotulo: 'Comparação', icone: 'git-compare-arrows' },
+    { id: 'comparacao', rotulo: 'Comparação', curto: 'Comparar', icone: 'git-compare-arrows' },
     { id: 'pratica', rotulo: 'Prática', icone: 'graduation-cap' }
   ];
   CA.pages = {};
@@ -359,7 +359,7 @@
       if (!CA.pages[n.id]) return;
       [nav, tabbar].forEach(function (host) {
         if (!host) return;
-        host.appendChild(CA.h('a', { class: 'nav-item', href: router.href(n.id), dataset: { nav: n.id } }, CA.icon(n.icone, { size: 22 }), CA.h('span', null, n.rotulo)));
+        host.appendChild(CA.h('a', { class: 'nav-item', href: router.href(n.id), dataset: { nav: n.id }, 'aria-label': n.rotulo }, CA.icon(n.icone, { size: 22 }), CA.h('span', null, host === tabbar && n.curto ? n.curto : n.rotulo)));
       });
     });
     var mi = document.getElementById('motto-icon');
