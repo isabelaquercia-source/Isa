@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · Articulações</title>
+<meta name="description" content="Panorama completo do sistema de articulações: o papel de cada uma, o que costuma prender, o que costuma enfraquecer, teste em casa e a sequência do preso ao forte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/atlas.css">
+<style>
+  /* Página do panorama das articulações: o corpo com as 11 articulações marcadas, a pilha ao lado e a ficha de cada uma.
+     Cores com sentido: círculo verde-azulado = mobilidade, quadrado escuro = estabilidade, laranja = costuma prender, azul = costuma enfraquecer. */
+  :root {
+    --ar-mob: var(--brand); --ar-est: var(--ink);
+    --ar-preso: var(--role-preso); --ar-fraco: var(--role-fraco);
+  }
+  html, body { margin: 0; }
+  body { min-height: 100%; height: auto; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+
+  .ar-topo { position: sticky; top: 0; z-index: 6; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .ar-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+  .ar-marca { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ar-marca__sobre { white-space: nowrap; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .ar-marca__titulo { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+  .ar-controles { display: flex; gap: 8px; }
+  .ar-seg { flex: 1 1 0; display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); }
+  .ar-seg__b { flex: 1 1 0; min-height: 40px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; }
+  .ar-seg__b[aria-pressed="true"] { background: var(--brand); color: var(--ink-inverse); }
+  .ar-seg__b:focus-visible, .ar-item:focus-visible, .ar-chip:focus-visible, .ar-cartao:focus-visible, .ar-faixa__ir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .ar-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: clamp(440px, calc(100dvh - 216px), 560px) auto auto; grid-template-areas: "palco pilha" "faixa faixa" "ficha ficha"; }
+  .ar-palco { grid-area: palco; position: relative; min-height: 0; }
+  .ar-atlas { position: absolute; inset: 0; }
+
+  .ar-pilha { grid-area: pilha; display: flex; flex-direction: column; gap: 3px; min-height: 0; padding: 10px 12px 10px 2px; overflow-y: auto; }
+  .ar-pilha__grupo { margin: 4px 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .ar-item { display: flex; align-items: center; gap: 8px; flex: 1 1 28px; min-height: 28px; max-height: 46px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; cursor: pointer; }
+  .ar-item[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+  .ar-item[data-vizinha="true"] { border-style: dashed; border-color: var(--ink-3); }
+  .ar-item--geral { justify-content: center; background: var(--surface-2); border-color: var(--line-strong); }
+  .ar-forma { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--ar-mob); }
+  .ar-forma[data-papel="estabilidade"] { border-radius: 3px; background: var(--ar-est); }
+  .ar-legenda { flex: none; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+  .ar-legenda li { display: flex; align-items: center; gap: 8px; }
+
+  .ar-faixa { grid-area: faixa; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 10px 16px; border-block: 1px solid var(--line); background: var(--surface); }
+  .ar-faixa__txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .ar-faixa__titulo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.2; }
+  .ar-faixa__sub { font-size: 0.85rem; line-height: 1.45; color: var(--ink-2); }
+  .ar-faixa__ir { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+
+  .ar-ficha { grid-area: ficha; padding: 22px 16px 48px; outline: none; }
+  .ar-ficha > * { max-width: 62ch; }
+  .ar-sobre { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  .ar-nome { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.1; }
+  .ar-tipo { margin: 8px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); }
+  .ar-bloco { margin-top: 26px; }
+  .ar-rotulo { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .ar-amostra { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--ar-preso); }
+  .ar-amostra[data-papel="fraco"] { background: var(--ar-fraco); }
+  .ar-texto { margin: 0; font-size: 1rem; line-height: 1.6; }
+  .ar-texto + .ar-texto { margin-top: 10px; }
+  .ar-lista { margin: 0; padding: 0 0 0 20px; font-size: 1rem; line-height: 1.5; }
+  .ar-lista li + li { margin-top: 8px; }
+  .ar-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ar-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 42px; padding: 6px 12px; border: 1px solid var(--line-strong); border-left: 4px solid var(--ar-preso); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1.3; text-align: left; }
+  .ar-chip[data-papel="fraco"] { border-left-color: var(--ar-fraco); }
+  .ar-chip[data-papel="vizinha"] { border-left-width: 1px; border-left-color: var(--line-strong); }
+  button.ar-chip { cursor: pointer; }
+  .ar-chip[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); }
+  .ar-chip--fora { border-style: dashed; color: var(--ink-2); }
+  .ar-chip__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .ar-teste { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .ar-teste__nome { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+  .ar-teste__r { margin: 12px 0 4px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .ar-passos { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .ar-passo { --c: var(--ar-preso); display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; background: var(--surface); }
+  .ar-passo[data-tom="ativar"] { --c: var(--ar-fraco); }
+  .ar-passo[data-tom="integrar"] { --c: var(--brand); }
+  .ar-passo__n { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--c); border-radius: 50%; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; }
+  .ar-passo__t { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ar-passo__d { font-size: 0.95rem; line-height: 1.5; }
+  .ar-nota { margin: 12px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--ink-2); }
+  .ar-cartoes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .ar-cartao { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .ar-cartao__t { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ar-cartao__papel { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-3); }
+  .ar-cartao__d { display: block; margin-top: 6px; font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); }
+  .ar-cartao__l { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
+  .ar-cartao__l .ar-amostra { position: relative; top: 2px; width: 12px; height: 12px; }
+  .ar-rodape { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.85rem; line-height: 1.5; color: var(--ink-3); }
+
+  /* Marcas das articulações sobre o desenho (ficam dentro da câmera do atlas, então acompanham zoom e arrasto). */
+  .ar-elo { fill: none; stroke: var(--ink); stroke-width: 1.4px; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.4; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .ar-elo[data-on="true"] { stroke: var(--brand-strong); stroke-width: 2.6px; stroke-dasharray: none; opacity: 0.95; }
+  .ar-m { cursor: pointer; }
+  .ar-m__toque { fill: transparent; pointer-events: all; }
+  .ar-m__forma { fill: var(--ar-mob); stroke: var(--surface); stroke-width: 2; }
+  .ar-m[data-papel="estabilidade"] .ar-m__forma { fill: var(--ar-est); }
+  .ar-m__anel { fill: none; stroke: var(--brand-strong); stroke-width: 2.4; opacity: 0; }
+  .ar-m[data-on="true"] .ar-m__anel { opacity: 1; animation: ar-pulso 1.8s ease-in-out infinite; }
+  .ar-m[data-vizinha="true"] .ar-m__anel { opacity: 0.9; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .ar-marcas[data-sel="true"] .ar-m:not([data-on="true"]):not([data-vizinha="true"]) { opacity: 0.4; }
+  .ar-marcas[data-vista="anterior"] .ar-m[data-id="escapula"] .ar-m__forma { fill: var(--surface); fill-opacity: 0.55; stroke: var(--ar-est); stroke-dasharray: 3 2; }
+  @keyframes ar-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+  @media (prefers-reduced-motion: reduce) { .ar-m[data-on="true"] .ar-m__anel { animation: none; } }
+
+  /* Tablet e computador: pilha à esquerda, corpo no meio, ficha rolando à direita. */
+  @media (min-width: 700px) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+    .ar-topo { position: static; flex: none; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+    .ar-cabeca { flex: 1 1 auto; justify-content: flex-start; gap: 28px; }
+    .ar-legenda { flex-direction: row; gap: 16px; }
+    .ar-controles { flex: 0 1 440px; }
+    .ar-grade { flex: 1 1 auto; min-height: 0; grid-template-columns: 196px minmax(0, 1fr) minmax(300px, 40%); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "pilha palco ficha" "pilha faixa ficha"; }
+    .ar-pilha { padding: 14px 6px 14px 14px; gap: 5px; }
+    .ar-item { flex: 0 0 auto; min-height: 42px; }
+    .ar-faixa { border-bottom: 0; }
+    .ar-faixa__ir { display: none; }
+    .ar-ficha { min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: var(--bg); padding: 24px 24px 56px; }
+  }
+</style>
+</head>
+<body>
+<header class="ar-topo">
+  <div class="ar-cabeca">
+    <div class="ar-marca">
+      <span class="ar-marca__sobre">CinesiAtlas · Panorama</span>
+      <h1 class="ar-marca__titulo">Articulações</h1>
+    </div>
+    <ul class="ar-legenda" aria-label="Legenda">
+      <li><span class="ar-forma" data-papel="mobilidade" aria-hidden="true"></span>Mobilidade</li>
+      <li><span class="ar-forma" data-papel="estabilidade" aria-hidden="true"></span>Estabilidade</li>
+    </ul>
+  </div>
+  <div class="ar-controles">
+    <div class="ar-seg" role="group" aria-label="Vista">
+      <button type="button" class="ar-seg__b" data-vista="anterior" aria-pressed="true">Frente</button>
+      <button type="button" class="ar-seg__b" data-vista="posterior" aria-pressed="false">Costas</button>
+    </div>
+    <div class="ar-seg" role="group" aria-label="Camada">
+      <button type="button" class="ar-seg__b" data-camada="musculos" aria-pressed="true">Músculos</button>
+      <button type="button" class="ar-seg__b" data-camada="ossos" aria-pressed="false">Ossos</button>
+    </div>
+  </div>
+</header>
+<main class="ar-grade" id="grade">
+  <section class="ar-palco" aria-label="Corpo com as articulações marcadas"><div class="ar-atlas" id="atlas"></div></section>
+  <nav class="ar-pilha" id="pilha" aria-label="Articulações do sistema"></nav>
+  <div class="ar-faixa" id="faixa" aria-live="polite"></div>
+  <article class="ar-ficha" id="ficha" tabindex="-1"></article>
+</main>
+
+<noscript><p style="padding:24px">Esta página precisa de JavaScript para funcionar.</p></noscript>
+
+<script src="js/ns.js"></script>
+<script src="js/data/registry.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="js/data/estruturas-ombro.js"></script>
+<script src="js/data/estruturas-tronco.js"></script>
+<script src="js/data/estruturas-quadril.js"></script>
+<script src="js/data/estruturas-coxa.js"></script>
+<script src="js/data/estruturas-perna.js"></script>
+<script src="js/data/ossos-articulacoes.js"></script>
+<script src="js/data/neurovascular.js"></script>
+<script src="js/data/cadeias-principais.js"></script>
+<script src="js/data/cadeias-funcionais-braco.js"></script>
+<script src="js/atlas/geom.js"></script>
+<script src="js/atlas/geo-base.js"></script>
+<script src="js/atlas/geo-anterior-superior.js"></script>
+<script src="js/atlas/geo-anterior-inferior.js"></script>
+<script src="js/atlas/geo-posterior-superior.js"></script>
+<script src="js/atlas/geo-posterior-inferior.js"></script>
+<script src="js/atlas/geo-profunda-anterior.js"></script>
+<script src="js/atlas/geo-profunda-posterior.js"></script>
+<script src="js/atlas/geo-esqueleto.js"></script>
+<script src="js/atlas/geo-neurovascular.js"></script>
+<script src="js/atlas/atlas.js"></script>
+<script>
+  (function () {
+    'use strict';
+    var CA = window.CinesiAtlas;
+
+    /* ---------- o sistema: ordem, posição no desenho, elos e a sequência do preso ao forte ---------- */
+    var GRUPOS = [
+      { nome: 'Eixo', ids: ['cervical', 'toracica', 'lombar', 'quadril', 'joelho', 'tornozelo', 'pe'] },
+      { nome: 'Braço', ids: ['escapula', 'ombro', 'cotovelo', 'punho'] }
+    ];
+    /* posição na prancha de 600 × 1400 (lado esquerdo; 'par' é espelhado em x = 300) */
+    var POS = {
+      cervical: [300, 236, 'meio'], toracica: [300, 364, 'meio'], lombar: [300, 540, 'meio'],
+      escapula: [240, 332, 'par'], ombro: [173, 292, 'par'], cotovelo: [114.5, 510.3, 'par'], punho: [80.2, 695.2, 'par'],
+      quadril: [241, 671, 'par'], joelho: [239.6, 982, 'par'], tornozelo: [239.2, 1286, 'par'], pe: [229, 1346, 'par']
+    };
+    var ELOS = [['pe', 'tornozelo'], ['tornozelo', 'joelho'], ['joelho', 'quadril'], ['quadril', 'lombar'], ['lombar', 'toracica'],
+      ['toracica', 'cervical'], ['toracica', 'escapula'], ['escapula', 'ombro'], ['ombro', 'cotovelo'], ['cotovelo', 'punho']];
+    var PASSOS = {
+      pe: ['Bolinha na planta do pé, 60 s.', 'Abrir e fechar os dedos; levantar o dedão.', 'Pé curto: puxar a base do dedão para o calcanhar sem dobrar os dedos, 5 × 10 s. Depois subir só o dedão e só os outros dedos.', 'Equilíbrio numa perna mantendo o tripé do pé; elevação de calcanhar com o arco firme.'],
+      tornozelo: ['Rolo ou bolinha na panturrilha, 30 a 60 s.', 'Joelho na parede, 10 a 15 por lado. Panturrilha na parede com o joelho reto e com o joelho dobrado, 30 a 60 s.', 'Elevação de calcanhar lenta; levantar a ponta do pé; equilíbrio numa perna.', 'Agachamento com o calcanhar no chão; afundo com o joelho passando o pé.'],
+      joelho: ['Rolo na frente da coxa e na lateral do quadril. Nunca em cima do joelho.', 'O joelho costuma ser a vítima: mobilizar as vizinhas. Joelho na parede (tornozelo) e afundo ajoelhado (quadril).', 'Ostra, abdução deitada de lado, ponte.', 'Descida lenta do degrau com o joelho apontando para o segundo dedo; agachamento empurrando o chão para fora com os pés.'],
+      quadril: ['Bolinha no glúteo; rolo na frente, na lateral e na parte interna da coxa.', 'Afundo ajoelhado com o glúteo contraído, 90/90, sapo, figura 4.', 'Ponte, ponte unilateral, ostra, abdução deitada.', 'Agachamento, afundo, terra romeno unilateral, passada lateral.'],
+      lombar: ['Não rolar direto na lombar nem forçar alongamento. Soltar as vizinhas: bolinha no glúteo e rolo atravessado no meio das costas.', 'Mobilizar quadril e torácica: afundo ajoelhado e livro abrindo.', 'Respiração 360° com dead bug, perdigueiro, prancha.', 'Dobrar o quadril com o cabo de vassoura nas costas, tocando cabeça, entre as escápulas e sacro; carregar peso.'],
+      toracica: ['Rolo atravessado no meio das costas, braços cruzados, sem descer para a lombar.', 'Livro abrindo, gato-camelo, extensão sobre o rolo, rotação em quatro apoios com a mão na nuca.', 'Y deitada de bruços.', 'Agachamento com o cabo de vassoura acima da cabeça, lenhador, remada.'],
+      escapula: ['Bolinha no peitoral contra a parede; bolinha suave no trapézio superior.', 'Peitoral no batente da porta; cabo de vassoura passando por cima da cabeça.', 'Y-T-W, deslizar os braços na parede, flexão "plus": no fim da flexão, empurrar o chão afastando as escápulas.', 'Flexão, remada, carregar peso.'],
+      ombro: ['Bolinha atrás do ombro contra a parede; rolo na lateral das costas (latíssimo).', 'Latíssimo e peitoral no batente da porta; cabo de vassoura passando por cima da cabeça.', 'Rotação externa com elástico; deslizar os braços na parede.', 'Desenvolvimento, flexão, remada.'],
+      cervical: ['Bolinha suave na base do crânio e no trapézio.', 'Inclinação lateral com a mão apoiada leve, 30 s.', 'Queixo para trás (fazer "papada"), 10 × 5 s, deitada.', 'Pescoço neutro na prancha, na remada e na flexão.'],
+      cotovelo: ['Automassagem leve no antebraço, por dentro e por fora, 30 a 60 s.', 'Dobrar e esticar o cotovelo devagar; girar a palma para cima e para baixo.', 'Em quatro apoios, balançar o peso para a frente e para trás sobre as mãos, com os cotovelos firmes sem travar.', 'Flexão e remada com o cotovelo alinhado ao punho.'],
+      punho: ['Automassagem leve no antebraço, 30 a 60 s.', 'Círculos, posição de oração e oração invertida, abrir e fechar a mão, dedos um a um.', 'Em quatro apoios, balançar o peso para a frente e para trás sobre as mãos.', 'Apoio no chão na prancha e na flexão, com o peso espalhado pela mão inteira.']
+    };
+    var NOME_PASSO = ['Soltar', 'Mobilizar', 'Ativar', 'Integrar'], TOM_PASSO = ['soltar', 'soltar', 'ativar', 'integrar'];
+    var REGRAS = [
+      { id: 'tornozelo', t: 'Tornozelo travado', d: 'O joelho cai para dentro, o calcanhar sobe e o tronco inclina no agachamento.' },
+      { id: 'quadril', t: 'Quadril travado', d: 'A lombar arqueia, dobra ou roda no lugar do quadril.' },
+      { id: 'toracica', t: 'Torácica travada', d: 'A lombar arqueia e o ombro trabalha demais ao levantar o braço.' }
+    ];
+    var PAPEL = { mobilidade: 'Mobilidade', estabilidade: 'Estabilidade' };
+    var VISTA = { anterior: 'frente', posterior: 'costas' };
+
+    /* ---------- utilitários de DOM ---------- */
+    var SVG = 'http://www.w3.org/2000/svg';
+    function h(tag, attrs) {
+      var el = document.createElement(tag), i, c;
+      if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] != null && attrs[k] !== false) el.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
+      for (i = 2; i < arguments.length; i++) { c = arguments[i]; if (c == null || c === false) continue; el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+      return el;
+    }
+    function S(tag, attrs) {
+      var el = document.createElementNS(SVG, tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+      return el;
+    }
+    function limpar(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+    function forma(papel) { return h('span', { class: 'ar-forma', 'data-papel': papel, 'aria-hidden': 'true' }); }
+    function amostra(papel) { return h('span', { class: 'ar-amostra', 'data-papel': papel, 'aria-hidden': 'true' }); }
+    function bloco(rotulo) {
+      var b = h('section', { class: 'ar-bloco' }, typeof rotulo === 'string' ? h('h3', { class: 'ar-rotulo' }, rotulo) : rotulo), i;
+      for (i = 1; i < arguments.length; i++) if (arguments[i]) b.appendChild(arguments[i]);
+      return b;
+    }
+
+    function start() {
+      var dados = CA.data, arts = dados.articulacoes || [], porId = {}, musc = {}, camada = {}, viz = {}, onde = {};
+      arts.forEach(function (a) { porId[a.id] = a; viz[a.id] = []; });
+      (dados.estruturas || []).forEach(function (e) { musc[e.id] = e; });
+      ((CA.registry && CA.registry.estruturas) || []).forEach(function (e) { camada[e.id] = e.camada; });
+      ELOS.forEach(function (e) { if (porId[e[0]] && porId[e[1]]) { viz[e[0]].push(e[1]); viz[e[1]].push(e[0]); } });
+      /* em quais articulações cada músculo costuma prender ou enfraquecer */
+      arts.forEach(function (a) {
+        (a.prende || []).forEach(function (id) { (onde[id] = onde[id] || { preso: [], fraco: [] }).preso.push(a.nome); });
+        (a.enfraquece || []).forEach(function (id) { (onde[id] = onde[id] || { preso: [], fraco: [] }).fraco.push(a.nome); });
+      });
+      function nomeDe(id) { return musc[id] ? musc[id].nome : String(id).replace(/-/g, ' '); }
+      function fichaDe(id) {
+        var tipos = ['estruturas', 'ossos', 'neurovascular'], i, j, lista;
+        for (i = 0; i < tipos.length; i++) { lista = dados[tipos[i]] || []; for (j = 0; j < lista.length; j++) if (lista[j].id === id) return lista[j]; }
+        return null;
+      }
+
+      var elAtlas = document.getElementById('atlas'), elPilha = document.getElementById('pilha'), elFaixa = document.getElementById('faixa'),
+        elFicha = document.getElementById('ficha'), elGrade = document.getElementById('grade');
+      var atlas = CA.Atlas.create(elAtlas, { view: 'anterior', interactive: true, zoomable: true, controls: true, labels: false });
+      var sel = null;                                          // articulação aberta (null = panorama)
+      var estreito = window.matchMedia('(max-width: 699px)');
+
+      /* ---------- marcas sobre o desenho ---------- */
+      var cam = atlas.el.querySelector('.atl-cam'), svg = atlas.el.querySelector('.atl-svg');
+      var marcas = S('g', { class: 'ar-marcas', 'aria-hidden': 'true', 'data-vista': 'anterior' }), gElos = S('g', {}), gPontos = S('g', {});
+      var elos = [], pontos = [], escalaveis = [], px = 0.4;
+      marcas.appendChild(gElos); marcas.appendChild(gPontos);
+      function lados(id) { var p = POS[id]; return p[2] === 'par' ? [[p[0], p[1]], [600 - p[0], p[1]]] : [[p[0], p[1]]]; }
+      ELOS.forEach(function (e) {
+        if (!POS[e[0]] || !POS[e[1]] || !porId[e[0]] || !porId[e[1]]) return;
+        var a = lados(e[0]), b = lados(e[1]), n = Math.max(a.length, b.length), i, p, q, ln;
+        for (i = 0; i < n; i++) {
+          p = a[Math.min(i, a.length - 1)]; q = b[Math.min(i, b.length - 1)];
+          ln = S('line', { class: 'ar-elo', x1: p[0], y1: p[1], x2: q[0], y2: q[1] });
+          gElos.appendChild(ln); elos.push({ a: e[0], b: e[1], el: ln });
+        }
+      });
+      arts.forEach(function (a) {
+        if (!POS[a.id]) return;
+        lados(a.id).forEach(function (p) {
+          var g = S('g', { class: 'ar-m', 'data-id': a.id, 'data-papel': a.papel, transform: 'translate(' + p[0] + ' ' + p[1] + ')' }), dentro = S('g', {});
+          dentro.appendChild(S('circle', { class: 'ar-m__toque', r: 19 }));
+          dentro.appendChild(S('circle', { class: 'ar-m__anel', r: 14.5 }));
+          dentro.appendChild(a.papel === 'estabilidade'
+            ? S('rect', { class: 'ar-m__forma', x: -7.5, y: -7.5, width: 15, height: 15, rx: 2.5 })
+            : S('circle', { class: 'ar-m__forma', r: 8.5 }));
+          g.appendChild(dentro); gPontos.appendChild(g);
+          pontos.push({ id: a.id, el: g }); escalaveis.push(dentro);
+          /* toque na marca abre a articulação; se o dedo arrastou, o gesto é do atlas */
+          var x0 = 0, y0 = 0;
+          g.addEventListener('pointerdown', function (ev) { x0 = ev.clientX; y0 = ev.clientY; });
+          g.addEventListener('click', function (ev) {
+            if (Math.abs(ev.clientX - x0) > 8 || Math.abs(ev.clientY - y0) > 8) return;
+            ev.stopPropagation();
+            abrir(sel === a.id ? null : a.id);
+          });
+        });
+      });
+      if (cam) cam.appendChild(marcas);
+      /* as marcas têm tamanho de tela quase fixo: desfazem a escala da prancha e a maior parte do zoom */
+      function ajustarEscala() {
+        var k = atlas.getZoom ? atlas.getZoom() : 1, f = Math.max(0.74, Math.min(1.25, px * 3)), m = f / (px * Math.pow(k, 0.8));
+        escalaveis.forEach(function (g) { g.setAttribute('transform', 'scale(' + m.toFixed(3) + ')'); });
+      }
+      function medir() {
+        if (!svg) return;
+        var r = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal;
+        if (!r.width || !r.height || !vb || !vb.width) return;
+        px = Math.min(r.width / vb.width, r.height / vb.height);
+        ajustarEscala();
+      }
+      function pintarMarcas() {
+        marcas.setAttribute('data-sel', String(sel != null));
+        pontos.forEach(function (p) {
+          p.el.setAttribute('data-on', String(p.id === sel));
+          p.el.setAttribute('data-vizinha', String(sel != null && viz[sel].indexOf(p.id) >= 0));
+        });
+        elos.forEach(function (e) { e.el.setAttribute('data-on', String(sel != null && (e.a === sel || e.b === sel))); });
+      }
+
+      /* ---------- pilha ---------- */
+      var itens = {}, btGeral;
+      (function montarPilha() {
+        btGeral = h('button', { type: 'button', class: 'ar-item ar-item--geral', 'aria-pressed': 'true' }, 'Panorama');
+        btGeral.addEventListener('click', function () { abrir(null); });
+        elPilha.appendChild(btGeral);
+        GRUPOS.forEach(function (g) {
+          elPilha.appendChild(h('p', { class: 'ar-pilha__grupo' }, g.nome));
+          g.ids.forEach(function (id) {
+            var a = porId[id]; if (!a) return;
+            var b = h('button', { type: 'button', class: 'ar-item', 'aria-pressed': 'false', title: PAPEL[a.papel] }, forma(a.papel), h('span', {}, a.nome === 'Coluna lombar e pelve' ? 'Lombar' : a.nome === 'Coluna torácica' ? 'Torácica' : a.nome),
+              h('span', { class: 'sr-only' }, ', ' + PAPEL[a.papel]));
+            b.addEventListener('click', function () { abrir(id); });
+            itens[id] = b; elPilha.appendChild(b);
+          });
+        });
+      })();
+      function pintarPilha() {
+        btGeral.setAttribute('aria-pressed', String(sel == null));
+        Object.keys(itens).forEach(function (id) {
+          itens[id].setAttribute('aria-pressed', String(id === sel));
+          itens[id].setAttribute('data-vizinha', String(sel != null && viz[sel].indexOf(id) >= 0));
+        });
+      }
+
+      /* ---------- faixa sob o corpo ---------- */
+      function contar(a, vista) {
+        var c = { p: 0, f: 0 };
+        (a.prende || []).forEach(function (id) { if (atlas.has(id, vista)) c.p++; });
+        (a.enfraquece || []).forEach(function (id) { if (atlas.has(id, vista)) c.f++; });
+        c.t = c.p + c.f; return c;
+      }
+      function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+      function faixa(titulo, sub, comFicha) {
+        limpar(elFaixa);
+        elFaixa.appendChild(h('div', { class: 'ar-faixa__txt' }, h('span', { class: 'ar-faixa__titulo' }, titulo), sub ? h('span', { class: 'ar-faixa__sub' }, sub) : null));
+        if (comFicha) {
+          var b = h('button', { type: 'button', class: 'ar-faixa__ir' }, 'Ver ficha');
+          b.addEventListener('click', function () { elFicha.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          elFaixa.appendChild(b);
+        }
+      }
+      function faixaPadrao() {
+        if (sel == null) { faixa('O sistema inteiro', 'Toque numa articulação ou num músculo.', false); return; }
+        var a = porId[sel], v = atlas.getView(), outra = v === 'anterior' ? 'posterior' : 'anterior', c = contar(a, v), o = contar(a, outra);
+        var t = h('span', {}, a.nome + ' · ' + PAPEL[a.papel]);
+        var sub = 'Nesta vista: ' + c.p + ' em laranja (costuma prender) e ' + c.f + ' em azul (costuma enfraquecer).';
+        if (o.t > 0) sub += ' Na vista de ' + VISTA[outra] + ': ' + plural(o.t, 'músculo', 'músculos') + '.';
+        faixa(h('span', { style: 'display:inline-flex;align-items:center;gap:8px' }, forma(a.papel), t), sub, true);
+      }
+      function faixaEstrutura(id) {
+        var f = fichaDe(id), w = onde[id], partes = [];
+        if (w && w.preso.length) partes.push('Costuma prender: ' + w.preso.join(', ') + '.');
+        if (w && w.fraco.length) partes.push('Costuma enfraquecer: ' + w.fraco.join(', ') + '.');
+        if (!partes.length && f && f.funcaoSimples) partes.push(f.funcaoSimples);
+        faixa(f && f.nome ? f.nome : String(id).replace(/-/g, ' '), partes.join(' '), sel != null);
+      }
+
+      /* ---------- ficha ---------- */
+      function chipMusculo(id, papel) {
+        var vs = atlas.viewsOf(id), tag = vs.length === 2 ? 'frente e costas' : vs.length === 1 ? VISTA[vs[0]] : (camada[id] === 'profunda' ? 'profundo' : 'sem desenho');
+        if (!vs.length) return h('li', {}, h('span', { class: 'ar-chip ar-chip--fora', 'data-papel': papel }, nomeDe(id), h('span', { class: 'ar-chip__tag' }, tag)));
+        var b = h('button', { type: 'button', class: 'ar-chip', 'data-papel': papel, 'data-musculo': id, 'aria-pressed': 'false' }, nomeDe(id), h('span', { class: 'ar-chip__tag' }, tag));
+        b.addEventListener('click', function () {
+          atlas.reveal(id); atlas.select(id);
+          if (estreito.matches) elGrade.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return h('li', {}, b);
+      }
+      function listaMusculos(ids, papel) {
+        var ul = h('ul', { class: 'ar-chips' });
+        (ids || []).forEach(function (id) { ul.appendChild(chipMusculo(id, papel)); });
+        return ul;
+      }
+      function nomes(ids) { return (ids || []).map(nomeDe).join(', ') || 'nenhum listado'; }
+      function fichaArticulacao(a) {
+        var ps = PASSOS[a.id], ol, ulMov, ulViz, teste;
+        limpar(elFicha);
+        elFicha.appendChild(h('p', { class: 'ar-sobre' }, forma(a.papel), 'Papel principal: ' + PAPEL[a.papel]));
+        elFicha.appendChild(h('h2', { class: 'ar-nome' }, a.nome));
+        if (a.tipoArticular) elFicha.appendChild(h('p', { class: 'ar-tipo' }, a.tipoArticular));
+        if (a.id === 'escapula') elFicha.appendChild(h('p', { class: 'ar-nota' }, 'A escápula fica nas costas: na vista de frente a marca aparece tracejada.'));
+        if (a.funcao) elFicha.appendChild(bloco('Função', h('p', { class: 'ar-texto' }, a.funcao)));
+        if (a.quandoFalha) elFicha.appendChild(bloco('Quando falha', h('p', { class: 'ar-texto' }, a.quandoFalha)));
+
+        ulViz = h('ul', { class: 'ar-chips' });
+        viz[a.id].forEach(function (id) {
+          var v = porId[id], b = h('button', { type: 'button', class: 'ar-chip', 'data-papel': 'vizinha' }, forma(v.papel), v.nome, h('span', { class: 'ar-chip__tag' }, PAPEL[v.papel]));
+          b.addEventListener('click', function () { abrir(id); });
+          ulViz.appendChild(h('li', {}, b));
+        });
+        elFicha.appendChild(bloco('Vizinhas na cadeia',
+          h('p', { class: 'ar-texto', style: 'margin-bottom:10px' }, a.papel === 'mobilidade'
+            ? 'Se faltar movimento aqui, as vizinhas de estabilidade passam a se mexer demais para compensar.'
+            : 'Se esta região reclama, olhe as vizinhas de mobilidade: muitas vezes é lá que falta movimento.'),
+          ulViz));
+
+        elFicha.appendChild(bloco(h('h3', { class: 'ar-rotulo' }, amostra('preso'), 'Costuma prender'), listaMusculos(a.prende, 'preso')));
+        elFicha.appendChild(bloco(h('h3', { class: 'ar-rotulo' }, amostra('fraco'), 'Costuma enfraquecer'), listaMusculos(a.enfraquece, 'fraco')));
+        elFicha.appendChild(h('p', { class: 'ar-nota' }, 'Toque num músculo para vê-lo no corpo. "Costuma" é padrão frequente em quem passa muito tempo sentado: o teste é que confirma.'));
+
+        if (a.movimentos && a.movimentos.length) {
+          ulMov = h('ul', { class: 'ar-lista' });
+          a.movimentos.forEach(function (m) { ulMov.appendChild(h('li', {}, m)); });
+          elFicha.appendChild(bloco('Movimentos', ulMov));
+        }
+        if (a.teste) {
+          teste = h('div', { class: 'ar-teste' }, h('p', { class: 'ar-teste__nome' }, a.teste.nome),
+            h('p', { class: 'ar-teste__r', style: 'margin-top:0' }, 'Como fazer'), h('p', { class: 'ar-texto' }, a.teste.como),
+            h('p', { class: 'ar-teste__r' }, 'O que observar'), h('p', { class: 'ar-texto' }, a.teste.referencia));
+          elFicha.appendChild(bloco('Teste em casa', teste));
+        }
+        if (ps) {
+          ol = h('ol', { class: 'ar-passos' });
+          ps.forEach(function (txt, i) {
+            ol.appendChild(h('li', { class: 'ar-passo', 'data-tom': TOM_PASSO[i] }, h('span', { class: 'ar-passo__n', 'aria-hidden': 'true' }, String(i + 1)),
+              h('span', { class: 'ar-passo__t' }, NOME_PASSO[i]), h('span', { class: 'ar-passo__d' }, txt)));
+          });
+          elFicha.appendChild(bloco('Do preso ao forte', ol,
+            h('p', { class: 'ar-nota' }, 'Uma ou duas voltas, 5 a 10 min, 3 a 5 vezes por semana. Refaça o teste logo depois para ver o efeito na hora.')));
+        }
+        elFicha.appendChild(rodape());
+      }
+      function rodape() {
+        return h('p', { class: 'ar-rodape' }, 'Conteúdo educativo, não é diagnóstico. Dor aguda, em pontada, formigamento ou perda de força: pare e procure um profissional.');
+      }
+      function fichaPanorama() {
+        var mob = arts.filter(function (a) { return a.papel === 'mobilidade'; }).length, ulR = h('ul', { class: 'ar-cartoes' }), ulT = h('ul', { class: 'ar-cartoes' });
+        limpar(elFicha);
+        elFicha.appendChild(h('p', { class: 'ar-sobre' }, 'Panorama do sistema'));
+        elFicha.appendChild(h('h2', { class: 'ar-nome' }, 'Articulação por articulação'));
+        elFicha.appendChild(bloco('A ideia',
+          h('p', { class: 'ar-texto' }, 'O corpo funciona como cadeia. Ao longo dela, as articulações alternam o papel principal: uma pede mobilidade, a seguinte pede estabilidade. Na lista, o círculo marca as ' + mob + ' de mobilidade e o quadrado marca as ' + (arts.length - mob) + ' de estabilidade.'),
+          h('p', { class: 'ar-texto' }, 'É um mapa para pensar, não uma lei: toda articulação precisa das duas coisas em algum grau.')));
+        REGRAS.forEach(function (r) {
+          if (!porId[r.id]) return;
+          var b = h('button', { type: 'button', class: 'ar-cartao' }, h('span', { class: 'ar-cartao__t' }, forma('mobilidade'), r.t), h('span', { class: 'ar-cartao__d' }, r.d));
+          b.addEventListener('click', function () { abrir(r.id); });
+          ulR.appendChild(h('li', {}, b));
+        });
+        elFicha.appendChild(bloco('A regra da vizinha',
+          h('p', { class: 'ar-texto', style: 'margin-bottom:12px' }, 'Quando uma articulação de mobilidade trava, a vizinha de estabilidade passa a se mexer demais e reclama. Por isso o lugar que reclama nem sempre é o lugar que causa.'),
+          ulR));
+        GRUPOS.forEach(function (g) {
+          g.ids.forEach(function (id) {
+            var a = porId[id]; if (!a) return;
+            var b = h('button', { type: 'button', class: 'ar-cartao' },
+              h('span', { class: 'ar-cartao__t' }, forma(a.papel), a.nome, h('span', { class: 'ar-cartao__papel' }, PAPEL[a.papel])),
+              h('span', { class: 'ar-cartao__l' }, amostra('preso'), h('span', {}, 'Costuma prender: ' + nomes(a.prende) + '.')),
+              h('span', { class: 'ar-cartao__l' }, amostra('fraco'), h('span', {}, 'Costuma enfraquecer: ' + nomes(a.enfraquece) + '.')));
+            b.addEventListener('click', function () { abrir(id); });
+            ulT.appendChild(h('li', {}, b));
+          });
+        });
+        elFicha.appendChild(bloco('Todas de uma vez', ulT));
+        elFicha.appendChild(rodape());
+      }
+
+      /* ---------- abrir uma articulação (ou voltar ao panorama) ---------- */
+      function abrir(id, o) {
+        var a = id != null ? porId[id] : null, mapa = {}, v, outra;
+        sel = a ? a.id : null;
+        atlas.select(null, { silent: true });
+        if (a) {
+          (a.prende || []).forEach(function (m) { mapa[m] = 'preso'; });
+          (a.enfraquece || []).forEach(function (m) { if (!mapa[m]) mapa[m] = 'fraco'; });
+          (dados.ossos || []).forEach(function (b) { if (!mapa[b.id]) mapa[b.id] = 'neutra'; });   // os ossos não apagam com o resto
+          atlas.paint(mapa, { fade: true });
+          v = atlas.getView(); outra = v === 'anterior' ? 'posterior' : 'anterior';
+          if (a.id === 'escapula' ? v !== 'posterior' : (contar(a, v).t === 0 && contar(a, outra).t > 0)) atlas.setView(outra);
+          fichaArticulacao(a);
+        } else { atlas.paint(null); fichaPanorama(); }
+        pintarMarcas(); pintarPilha(); faixaPadrao();
+        if (!estreito.matches) elFicha.scrollTop = 0;
+        if (o && o.rolar && estreito.matches) elFicha.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* ---------- vista e camada ---------- */
+      var btVista = Array.prototype.slice.call(document.querySelectorAll('[data-vista]')), btCamada = Array.prototype.slice.call(document.querySelectorAll('[data-camada]'));
+      btVista.forEach(function (b) { b.addEventListener('click', function () { atlas.select(null, { silent: true }); atlas.setView(b.getAttribute('data-vista')); faixaPadrao(); }); });
+      btCamada.forEach(function (b) { b.addEventListener('click', function () { atlas.setDepth(b.getAttribute('data-camada') === 'ossos' ? 3 : 1); }); });
+      atlas.on('view', function (e) {
+        btVista.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista') === e.view)); });
+        marcas.setAttribute('data-vista', e.view);
+        if (atlas.getSelected() == null) faixaPadrao();
+      });
+      atlas.on('layers', function (e) {
+        var ossos = !!(e.layers && e.layers.esqueleto);
+        btCamada.forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-camada') === 'ossos') === ossos)); });
+      });
+      atlas.on('zoom', ajustarEscala);
+      atlas.on('select', function (e) {
+        var id = e && e.id;
+        Array.prototype.forEach.call(elFicha.querySelectorAll('[data-musculo]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-musculo') === id)); });
+        if (id == null) faixaPadrao(); else faixaEstrutura(id);
+      });
+      if (window.ResizeObserver) new ResizeObserver(medir).observe(elAtlas);
+      window.addEventListener('resize', function () { atlas.resize(); medir(); });
+
+      var inicial = (window.location.hash || '').replace('#', '');
+      abrir(porId[inicial] ? inicial : null);
+      medir();
+      if (window.requestAnimationFrame) window.requestAnimationFrame(function () { medir(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
+</html>
