@@ -157,11 +157,12 @@
       canto(GMAX_CRISTA), crista(0.83), [EIPS[0] - 0.5, EIPS[1] + 0.5],           // crista ilíaca posterior até a eips
       [272, 630], [280.5, 643.5], [289, 656.5], [295.5, 667],                     // borda do sacro
       [299.2, L.apiceDoSacro[1] + 10], [299.2, L.coccix[1] + 2], [299.2, 700],    // sulco interglúteo (encosta na linha média)
-      [296, 711], [287, 720.5], [274, 733.5], [259, 748], [243, 762.5], [227, 776.5], [213, 788.5], [205.5, 795.5],   // borda inferior, em diagonal
+      /* borda inferior: em diagonal e levemente abaulada para baixo (a massa do glúteo não acaba em linha reta) */
+      [296, 711], [288.4, 722], [277.1, 736.8], [263.1, 752.4], [247.1, 766.9], [230.1, 779.8], [214.4, 790], [205.5, 795.5],
       [203.4, 799],                                                               // ponta: fim da inserção no trato iliotibial
       tratoMed(780, -1), tratoMed(760, -1), tratoMed(740, -1), tratoMed(720, -1), tratoMed(700, -1), tratoMed(680, -1),   // inserção no trato
       [199.3, 672],                                                               // acima do trocanter maior
-      [204, 663], [213, 648], [224, 630], [234.5, 613.5]                          // borda superior
+      [203.6, 662.2], [210.8, 646.4], [221.6, 628.4], [233.4, 612.4]              // borda superior, levemente abaulada para cima
     ])]
   };
 

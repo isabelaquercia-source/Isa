@@ -56,7 +56,7 @@
       E('triceps-braquial', 'Tríceps braquial', M, 'braco', S, P),
       E('braquiorradial', 'Braquiorradial', M, 'braco', S, AP),
       E('pronador-redondo', 'Pronador redondo', M, 'braco', S, A),
-      E('flexores-do-antebraco', 'Flexores do punho e dos dedos', M, 'braco', S, A),
+      E('flexores-do-antebraco', 'Flexores do punho e dos dedos', M, 'braco', S, AP),
       E('extensores-do-antebraco', 'Extensores do punho e dos dedos', M, 'braco', S, P),
       E('musculos-tenares', 'Músculos tenares (base do polegar)', M, 'braco', S, A),
       E('musculos-hipotenares', 'Músculos hipotenares (base do dedo mínimo)', M, 'braco', S, A),

@@ -1,8 +1,10 @@
 /* CinesiAtlas · geometria: geo-posterior-superior · vista posterior, camada superficial da metade de cima do corpo.
    Desenha, de costas e com a pele retirada: o ventre occipital do occipitofrontal e a aponeurose epicrânica; o trapézio
    (partes descendente, transversa e ascendente, com a aponeurose em volta de C7); deltoide, infraespinal, redondo menor,
-   redondo maior e latíssimo do dorso; tríceps braquial (cabeças longa, lateral e medial e o tendão), braquiorradial e
-   extensores do antebraço (ventres e tendões); e a fáscia toracolombar.
+   redondo maior e latíssimo do dorso; tríceps braquial (cabeças longa, lateral e medial, o tendão e o ancôneo), braquiorradial
+   (ventre e tendão até o estiloide do rádio), extensores do antebraço (ventres, lâmina de tendões no punho e fitas até os nós
+   dos dedos), flexor ulnar do carpo visto de trás (id flexores-do-antebraco); e a fáscia toracolombar.
+   Os tendões entram em `tendons` (tom claro, sem fibras). A margem posterior da ulna e o olécrano ficam sem músculo: são subcutâneos.
 
    Só a metade esquerda da prancha é desenhada (itens 'par', espelho automático); as duas peças da linha média (aponeurose
    epicrânica e fáscia toracolombar) são montadas com metade + espelho. Na vista posterior, a metade esquerda da prancha é o
@@ -17,7 +19,7 @@
      e no sentido contrário pelo outro: assim as duas formas coincidem exatamente, sem vão e sem sobreposição.
 
    ORDEM (z) NA CAMADA DOS MÚSCULOS, de baixo para cima
-     redondo maior (1) < latíssimo do dorso e infraespinal (2) < tríceps, braquiorradial e extensores (3) < redondo menor (4)
+     redondo maior (1) < latíssimo do dorso e infraespinal (2) < ancôneo (2,5) < tríceps, braquiorradial, extensores e flexor ulnar (3) < redondo menor (4)
      < trapézio (5) < deltoide (6). O latíssimo passa por cima do ângulo inferior da escápula e da borda de baixo do redondo
      maior; a cabeça longa do tríceps desce entre o redondo menor (atrás dela) e o redondo maior (na frente dela).
 
@@ -41,6 +43,17 @@
     return b;
   }
   function inv(b) { return b.slice().reverse(); }
+  /* fita fina (tendão) ao longo de uma linha central [[x, y], ...], com largura w */
+  function fita(c, w) {
+    var a = [], b = [], i, p, q, dx, dy, n, h = w / 2, u = c.length - 1;
+    for (i = 0; i <= u; i++) {
+      p = c[Math.max(0, i - 1)]; q = c[Math.min(u, i + 1)];
+      dx = q[0] - p[0]; dy = q[1] - p[1]; n = Math.sqrt(dx * dx + dy * dy) || 1;
+      a.push([r(c[i][0] + dy / n * h), r(c[i][1] - dx / n * h)]);
+      b.push([r(c[i][0] - dy / n * h), r(c[i][1] + dx / n * h)]);
+    }
+    return { blob: a.concat(b.reverse()), smooth: 0.8 };
+  }
   /* contorno fechado: emenda bordas (o fim de uma é o começo da seguinte) sem repetir o ponto da emenda */
   function contorno() {
     var out = [];
@@ -202,7 +215,8 @@
   var tricLateralFim = BR(0.78, 11);          // fim da cabeça lateral na margem lateral do tendão
   var tricLongaFim = BR(0.76, -13.5);         // fim da cabeça longa na margem medial do tendão
   var tricContornoMedial = BR(0.66, -25);     // onde a cabeça medial aparece no contorno medial do braço
-  var brTopo = BR(0.705, 23);                 // ponta de cima do braquiorradial, na crista supraepicondilar lateral
+  var brTopo = BR(0.705, 23);                 // ponta de cima do braquiorradial, onde ele aparece no contorno lateral do braço
+  var septo = BR(0.755, 15.5);                // septo intermuscular lateral: aqui se encontram cabeça lateral, cabeça medial e braquiorradial
   var extTopo = BR(0.935, 20.5);              // crista supraepicondilar, logo acima do epicôndilo lateral: ponta de cima dos extensores
   var tendaoLat = BR(0.955, 7.5), tendaoMed = BR(0.955, -10.5);   // cantos do tendão sobre o olécrano
 
@@ -212,8 +226,11 @@
   var bTendaoMedialCima = borda([tricApice, BR(0.54, -2.5), BR(0.6, -7), BR(0.68, -11), tricLongaFim]); // tendão | cabeça longa
   var bTendaoMedialBaixo = borda([tricLongaFim, BR(0.88, -13), tendaoMed]);                             // tendão | cabeça medial (lado medial)
   var bLongaMedial = borda([tricContornoMedial, BR(0.71, -19.5), tricLongaFim]);                        // cabeça longa | cabeça medial
-  var bLateralMedial = borda([brTopo, BR(0.745, 17.5), tricLateralFim]);                                // cabeça lateral | cabeça medial
-  var bBraquiorradialBraco = borda([brTopo, BR(0.78, 18), BR(0.87, 19), extTopo]);                      // braquiorradial | cabeça medial
+  var bLateralMedial = borda([septo, BR(0.77, 13.2), tricLateralFim]);                                  // cabeça lateral | cabeça medial
+  var bBraquiorradialCima = borda([brTopo, BR(0.73, 19.2), septo]);                                     // braquiorradial | cabeça lateral
+  /* braquiorradial | cabeça medial: corre junto da crista supracondilar lateral do úmero, que é a ORIGEM do braquiorradial
+     (conferido por tools/check-fixacoes.mjs: a borda fica a menos de 8 unidades da margem lateral do úmero desenhado) */
+  var bBraquiorradialBraco = borda([septo, BR(0.82, 13.5), BR(0.89, 15.5), extTopo]);
 
   var tricLonga = contorno(
     /* do tubérculo infraglenoidal, pela prega axilar posterior e pelo contorno medial do braço (3 de margem) */
@@ -225,7 +242,7 @@
   var tricLateral = contorno(
     /* da face posterior do úmero (por baixo do deltoide) pelo contorno lateral do braço */
     borda([tricTopo, BR(0.13, 2), BR(0.17, 10), BR(0.25, 16), BR(0.34, 20.5), BR(0.43, 23.8), BR(0.51, 25.6), BR(0.59, 25.3), BR(0.66, 24.4), brTopo]),
-    bLateralMedial, inv(bTendaoLateralCima), bLongaLateral
+    bBraquiorradialCima, bLateralMedial, inv(bTendaoLateralCima), bLongaLateral
   );
   var tricMedialMedial = contorno(
     bLongaMedial, bTendaoMedialBaixo,
@@ -247,30 +264,68 @@
      ANTEBRAÇO: braquiorradial e extensores
      ===================================================================================================== */
   var brFim = AB(0.56, 20.8);                 // fim do ventre do braquiorradial (daí em diante é tendão, até o estiloide do rádio)
-  var extLat = AB(0.87, 15.8), extMed = AB(0.85, -11);   // fim dos ventres dos extensores, dos dois lados
-  var punhoLat = AB(0.975, 14.6), punhoMed = AB(0.975, -12.4);   // tendões no dorso do punho, do estiloide do rádio à cabeça da ulna
+  var extLat = AB(0.87, 12.8), extMed = AB(0.85, -11);   // fim dos ventres dos extensores, dos dois lados
+  var punhoLat = AB(0.975, 11.4), punhoMed = AB(0.975, -12.4);   // tendões no dorso do punho, do estiloide do rádio à cabeça da ulna
   /* braquiorradial | extensores: passa pelo epicôndilo lateral */
   var bBraquiorradialExt = borda([extTopo, epiLat, AB(0.07, 18.8), AB(0.17, 18.8), AB(0.29, 18.3), AB(0.42, 18.3), brFim]);
   var braquiorradial = contorno(
     /* contorno lateral do cotovelo e do antebraço (2,5 de margem) */
     borda([brTopo, BR(0.78, 24.4), BR(0.87, 23.7), BR(0.97, 23.3), AB(0.07, 25), AB(0.17, 27), AB(0.29, 26.4), AB(0.42, 23.9), AB(0.5, 22.2), brFim]),
-    inv(bBraquiorradialExt), inv(bBraquiorradialBraco)
+    inv(bBraquiorradialExt), inv(bBraquiorradialBraco), inv(bBraquiorradialCima)
+  );
+  /* tendão do braquiorradial: fita clara pela margem lateral do antebraço até o processo estiloide do rádio (INSERÇÃO).
+     A margem de dentro da fita é a borda lateral dos extensores e dos tendões deles. */
+  var brEstiloide = AB(0.99, 14.6), brEstiloideDentro = AB(0.99, 11.2);
+  var bBrTendaoExt = borda([brFim, AB(0.6, 17.4), AB(0.7, 15), extLat]);              // tendão do braquiorradial | ventres dos extensores
+  var bBrTendaoTend = borda([extLat, AB(0.92, 12.2), punhoLat]);                      // tendão do braquiorradial | tendões dos extensores
+  var brTendao = contorno(
+    borda([brFim, AB(0.7, 18), AB(0.87, 15.8), AB(0.92, 15.3), AB(0.975, 14.6), brEstiloide]),   // contorno lateral (2,5 de margem)
+    borda([brEstiloide, brEstiloideDentro]),
+    borda([brEstiloideDentro, punhoLat]),
+    inv(bBrTendaoTend), inv(bBrTendaoExt)
   );
   /* ventres | tendões dos extensores: os tendões sobem em ponta entre os ventres */
-  var bExtTendoes = borda([extLat, AB(0.79, 11.5), AB(0.72, 6.5), AB(0.695, 2), AB(0.725, -3), AB(0.79, -7.6), extMed]);
+  var bExtTendoes = borda([extLat, AB(0.79, 10.6), AB(0.72, 6.5), AB(0.695, 2), AB(0.725, -3), AB(0.79, -7.6), extMed]);
+  /* extensores | ancôneo: do epicôndilo lateral, em diagonal, até a margem posterior da ulna */
+  var anconeoTopo = [epiLat[0] + 5.6, epiLat[1] + 1.4], anconeoPonta = AB(0.3, -4.8);
+  var bExtAnconeo = borda([anconeoPonta, AB(0.22, -0.5), AB(0.14, 5), AB(0.07, 10.5), anconeoTopo]);
   var extVentres = contorno(
     bBraquiorradialExt,
-    borda([brFim, AB(0.7, 18), extLat]),                                                                // contorno lateral, abaixo do braquiorradial
+    bBrTendaoExt,                                                                                       // margem lateral, por dentro do tendão do braquiorradial
     bExtTendoes,
-    /* margem posterior da ulna (subcutânea) e, mais acima, a borda do ancôneo até o epicôndilo lateral */
-    borda([extMed, AB(0.7, -9.4), AB(0.56, -7.8), AB(0.42, -6.3), AB(0.3, -4.8), AB(0.22, -0.5), AB(0.14, 5), AB(0.07, 10.5),
-      [epiLat[0] + 5.6, epiLat[1] + 1.4], extTopo])
+    borda([extMed, AB(0.7, -9.4), AB(0.56, -7.8), AB(0.42, -6.3), anconeoPonta]),                       // margem posterior da ulna (subcutânea)
+    bExtAnconeo,
+    borda([anconeoTopo, extTopo])
   );
   var extTendoes = contorno(
     inv(bExtTendoes),
-    borda([extLat, AB(0.92, 15.3), punhoLat]),
+    bBrTendaoTend,
     borda([punhoLat, AB(0.985, 1), punhoMed]),
     borda([punhoMed, AB(0.92, -11.8), extMed])
+  );
+  /* ancôneo: triângulo do epicôndilo lateral ao olécrano e ao quarto de cima da ulna. Entra no desenho como parte do tríceps
+     (decisão de modelagem: ele continua a cabeça medial e também estende o cotovelo); passa por baixo do tendão (z menor). */
+  var anconeo = contorno(
+    inv(bExtAnconeo),
+    borda([anconeoTopo, BR(0.95, 12), BR(0.95, 4), [olec[0] - 3, olec[1] - 1.5]]),                      // some por baixo do tríceps
+    borda([[olec[0] - 3, olec[1] - 1.5], AB(0.04, -1.8), AB(0.12, -4.6), AB(0.21, -5.8), anconeoPonta]) // margem lateral do olécrano e da ulna
+  );
+  /* flexor ulnar do carpo, visto de trás: ocupa a margem medial do antebraço, do epicôndilo medial e do olécrano (ORIGEM)
+     até o pisiforme (INSERÇÃO). Entre ele e os extensores fica a margem posterior da ulna, que é subcutânea (sem músculo). */
+  var fcuTopo = [epiMed[0] - 2.3, epiMed[1] - 2.5], fcuFimFora = AB(0.62, -19.9), fcuFimDentro = AB(0.6, -15);
+  var fcuPunhoFora = AB(1.0, -16.6), fcuPunhoDentro = AB(1.0, -13.6);
+  var bFcuTendao = borda([fcuFimFora, AB(0.61, -17.4), fcuFimDentro]);                                  // ventre | tendão
+  var flexorUlnar = contorno(
+    borda([fcuTopo, AB(0.03, -24.3), AB(0.07, -25.1), AB(0.15, -25.9), AB(0.25, -25.9), AB(0.35, -25), AB(0.45, -23.3), AB(0.56, -21), fcuFimFora]),   // contorno medial (2,5 de margem)
+    bFcuTendao,
+    borda([fcuFimDentro, AB(0.5, -12.8), AB(0.4, -11.8), AB(0.3, -11.2), AB(0.2, -10.8), AB(0.1, -10), AB(0.025, -8.6)]),   // ao lado da margem posterior da ulna
+    borda([AB(0.025, -8.6), AB(0.0, -14), fcuTopo])                                                     // do olécrano ao epicôndilo medial
+  );
+  var flexorUlnarTendao = contorno(
+    inv(bFcuTendao),
+    borda([fcuFimFora, AB(0.7, -18.3), AB(0.8, -17.1), AB(0.87, -16.4), AB(0.92, -15.9), AB(0.975, -16), fcuPunhoFora]),
+    borda([fcuPunhoFora, fcuPunhoDentro]),
+    borda([fcuPunhoDentro, AB(0.92, -13.4), AB(0.8, -14.2), AB(0.7, -14.8), fcuFimDentro])
   );
   /* tendões no dorso da mão: saem do punho e vão às cabeças dos metacarpos (nós dos dedos) e ao polegar */
   var no2 = L.cabecaDoSegundoMetacarpo, no3 = L.cabecaDoTerceiroMetacarpo, no5 = L.cabecaDoQuintoMetacarpo;
@@ -304,26 +359,35 @@
       lines: [{ pts: [[acr[0] + 14, acr[1] + 7.5], [166, 310], [151, 350], [138, 386], [tubDelt[0] + 0.3, tubDelt[1] + 1]], w: 0.8 }] },   // limite entre a parte acromial (média) e a espinal (posterior)
 
     /* ---- tríceps braquial ---- */
-    { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricLonga }], fibers: { angle: 105 }, label: BR(0.42, -14) },          // cabeça longa
+    { id: 'triceps-braquial', side: 'par', z: 2.5, shapes: [{ blob: anconeo }], fibers: { fan: [epiLat[0] - 4, epiLat[1] - 3] }, label: AB(0.1, 3) },   // ancôneo (ver nota acima)
+    { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricLonga }], tendons: [{ blob: tricTendao }], fibers: { angle: 105 }, label: BR(0.42, -14) },   // cabeça longa + tendão (claro)
     { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricLateral }], fibers: { angle: 96 }, label: BR(0.6, 15) },           // cabeça lateral
     { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricMedialMedial }], fibers: { angle: 118 }, label: BR(0.84, -18) },   // cabeça medial, lado medial
     { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricMedialLateral }], fibers: { angle: 92 }, label: BR(0.88, 14.5) },  // cabeça medial, lado lateral
-    { id: 'triceps-braquial', side: 'par', z: 3, shapes: [{ blob: tricTendao }], fibers: null, label: BR(0.8, -1) },                     // tendão
 
     /* ---- antebraço ---- */
-    { id: 'braquiorradial', side: 'par', z: 3, shapes: [{ blob: braquiorradial }], fibers: { angle: 101 }, label: AB(0.2, 22.8) },
-    { id: 'extensores-do-antebraco', side: 'par', z: 3, shapes: [{ blob: extVentres }], fibers: { fan: [epiLat[0] + 1.5, epiLat[1] - 26] }, label: AB(0.42, 6),
+    { id: 'braquiorradial', side: 'par', z: 3, shapes: [{ blob: braquiorradial }], tendons: [{ blob: brTendao }], fibers: { angle: 101 }, label: AB(0.2, 22.8) },
+    { id: 'flexores-do-antebraco', side: 'par', z: 3, shapes: [{ blob: flexorUlnar }], tendons: [{ blob: flexorUlnarTendao }], fibers: { angle: 99 }, label: AB(0.3, -18.5) },   // flexor ulnar do carpo, visto de trás
+    { id: 'extensores-do-antebraco', side: 'par', z: 3, shapes: [{ blob: extVentres }],
+      /* tendões (claros): a lâmina no dorso do punho e, daí, uma fita para cada dedo, até os nós, e uma para o polegar */
+      tendons: [
+        { blob: extTendoes },
+        fita([AB(0.975, 3.5), [no2[0] + 0.5, no2[1] - 3.5]], 2.2),                         // extensor dos dedos: indicador
+        fita([AB(0.975, 1.2), [no3[0] + 0.2, no3[1] - 3.5]], 2.2),                         // dedo médio
+        fita([AB(0.975, -1.2), [no4[0], no4[1] - 3.5]], 2.2),                              // anelar
+        fita([AB(0.975, -4.5), [no5[0] - 0.3, no5[1] - 3.5]], 2),                          // extensor do dedo mínimo
+        fita([AB(0.975, 7.5), [57, 715], [45, 731.5], [35.5, 748.5]], 2)                   // extensor longo do polegar
+      ],
+      fibers: { fan: [epiLat[0] + 1.5, epiLat[1] - 26] }, label: AB(0.42, 6),
       lines: [
-        { pts: [AB(0.1, 14.5), AB(0.3, 13), AB(0.55, 12), AB(0.79, 11.5)], w: 0.8 },     // entre os extensores radiais do carpo e o extensor dos dedos
-        { pts: [AB(0.12, 9.5), AB(0.3, 2.5), AB(0.55, -1.8), AB(0.725, -3)], w: 0.8 }   // entre o extensor dos dedos e o extensor ulnar do carpo
-      ] },
-    { id: 'extensores-do-antebraco', side: 'par', z: 3, shapes: [{ blob: extTendoes }], fibers: null, label: AB(0.9, 1),
-      lines: [
-        { pts: [AB(0.77, 8), AB(0.975, 3.5), [no2[0] + 0.5, no2[1] - 3.5]], w: 0.9, smooth: 0.6 },   // extensor dos dedos: indicador
-        { pts: [AB(0.72, 4.5), AB(0.975, 1.2), [no3[0] + 0.2, no3[1] - 3.5]], w: 0.9, smooth: 0.6 },   // dedo médio
-        { pts: [AB(0.72, 2.5), AB(0.975, -1.2), [no4[0], no4[1] - 3.5]], w: 0.9, smooth: 0.6 },        // anelar
-        { pts: [AB(0.76, -3.5), AB(0.975, -4.5), [no5[0] - 0.3, no5[1] - 3.5]], w: 0.9, smooth: 0.6 },   // extensor do dedo mínimo
-        { pts: [AB(0.87, 10.5), AB(0.975, 7.5), [57, 715], [45, 731.5], [35.5, 748.5]], w: 0.9, smooth: 0.8 }   // extensor longo do polegar
+        { pts: [AB(0.1, 14.5), AB(0.3, 13), AB(0.55, 12), AB(0.79, 10.6)], w: 0.8 },     // entre os extensores radiais do carpo e o extensor dos dedos
+        { pts: [AB(0.12, 9.5), AB(0.3, 2.5), AB(0.55, -1.8), AB(0.725, -3)], w: 0.8 },   // entre o extensor dos dedos e o extensor ulnar do carpo
+        /* divisão dos tendões dentro da lâmina, do fim dos ventres ao punho */
+        { pts: [AB(0.77, 8), AB(0.975, 3.5)], w: 0.7 },
+        { pts: [AB(0.72, 4.5), AB(0.975, 1.2)], w: 0.7 },
+        { pts: [AB(0.72, 2.5), AB(0.975, -1.2)], w: 0.7 },
+        { pts: [AB(0.76, -3.5), AB(0.975, -4.5)], w: 0.7 },
+        { pts: [AB(0.87, 9.5), AB(0.975, 7.5)], w: 0.7 }
       ] }
   ]);
 })(window.CinesiAtlas);

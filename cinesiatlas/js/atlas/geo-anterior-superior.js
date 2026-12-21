@@ -382,8 +382,9 @@
       B.lat(0.78, 3), B.lat(0.87, 3), B.lat(0.96, 3), F.lat(0.07, 3), F.lat(0.17, 3), F.lat(0.29, 3), F.lat(0.42, 3), F.lat(0.52, 3.2),
       /* fim do ventre, no meio do antebraço */
       F(0.63, -15.4, 'c'),
-      /* borda medial */
-      F(0.54, -12.6), F(0.44, -10.2), F(0.32, -6.2), F(0.20, -3.6), F(0.15, -3.4), F(0.09, -5.2), B(0.98, -10), B(0.92, -14.5), B(0.85, -18), B(0.78, -20.8)
+      /* borda medial; no braço ela corre junto da crista supracondilar lateral do úmero, que é a ORIGEM
+         (conferido por tools/check-fixacoes.mjs) */
+      F(0.54, -12.6), F(0.44, -10.2), F(0.32, -6.2), F(0.20, -3.6), F(0.15, -3.4), F(0.09, -5.2), B(0.98, -10), B(0.92, -12.4), B(0.85, -14.6), B(0.78, -17)
     ], smooth: 1 }],
     /* tendão chato até a base do processo estiloide do rádio */
     tendons: [fita([F(0.60, -15.2), F(0.74, -15.3), F(0.88, -14.6), [L.estiloideDoRadio[0] + 0.5, L.estiloideDoRadio[1] + 0.2]], 2.6)]

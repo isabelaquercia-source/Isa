@@ -21,7 +21,9 @@ e no celular, em tema claro e escuro.
   11 articulações, 16 nervos e artérias. Confere com `node tools/validate-data.mjs`.
 - **Mapa 2D** (`js/atlas/`): silhueta e pontos de referência, músculos superficiais da frente e de trás e os
   21 ossos nas duas vistas. Os dois lados do corpo são espelho exato: `node tools/check-geo.mjs` confere simetria,
-  pontos de referência e limites.
+  pontos de referência e limites. `node tools/check-fixacoes.mjs` confere se cada músculo começa e termina no
+  ponto certo (98 origens e inserções, tolerância de 8 unidades, cerca de 1 cm): mede a coerência do desenho com
+  os próprios ossos e pontos, não é validação anatômica de pessoa real.
 - **Telas**: Início, Anatomia (modos Cadeias, Músculos, Esqueleto e Camadas; busca, lista e fichas), Comparação
   (dois bonecos lado a lado, correto x compensação, com controles ligados) e Prática (seis modos de perguntas).
 - **Boneco 3D** (`js/rig/rig.js`, `js/rig/movimentos.js`): manequim articulado, guias de alinhamento e pintura.
