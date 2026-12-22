@@ -42,6 +42,31 @@
   .c3-so { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
   .c3-so[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--ink-inverse); }
   .c3-so[hidden] { display: none; }
+  /* mover: troca o rodapé do nome pelo das juntas. Três linhas sempre no mesmo lugar: junta, direção, ângulo */
+  .c3-mover { position: absolute; left: 12px; bottom: 12px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
+  .c3-etiqueta { position: absolute; left: 12px; bottom: 68px; max-width: calc(100% - 84px); margin: 0; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+  .c3-etiqueta:empty { display: none; }
+  /* movendo: os botões viram uma linha em cima, e os braços abertos cabem livres embaixo */
+  .c3-palco[data-movendo] .c3-cena { top: 68px; }
+  .c3-palco[data-movendo] .c3-seg { flex-direction: row; gap: 2px; padding: 3px; }
+  .c3-palco[data-movendo] .c3-seg__b { padding: 0 clamp(4px, 1.6vw, 14px); letter-spacing: 0.03em; }
+  .c3-junta { flex: none; box-sizing: border-box; height: 188px; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+  .c3-junta[hidden], .c3-nome[hidden] { display: none; }
+  .c3-fila { display: flex; flex: none; gap: 8px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .c3-fila::-webkit-scrollbar { display: none; }
+  .c3-fila .c3-so { white-space: nowrap; }
+  .c3-linha { display: flex; flex: none; align-items: center; gap: 8px; height: 48px; }
+  .c3-linha .c3-seg { flex: 1 1 auto; min-width: 0; padding: 2px; }
+  .c3-linha .c3-seg__b { min-height: 42px; padding: 0 6px; font-size: 0.75rem; letter-spacing: 0.05em; }
+  .c3-lados { flex: none; width: 104px; padding: 0 6px; font-size: 0.75rem; letter-spacing: 0.05em; }
+  .c3-angulos { display: grid; flex: 1 1 auto; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+  .c3-angulos div { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .c3-angulos dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+  .c3-angulos dd { margin: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .c3-angulos[hidden], .c3-linha .c3-seg[hidden], .c3-lados[hidden] { display: none; }
+  .c3-toca { flex: none; width: 48px; height: 48px; border-radius: 12px; }
+  .c3-regua { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--brand); touch-action: pan-y; }
+  .c3-valor { flex: none; width: 52px; text-align: right; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   @media (min-width: 700px) { .c3-nome { height: 124px; } }
 </style>
 </head>
@@ -61,9 +86,25 @@
     <button type="button" class="c3-seg__b" data-camada="musculos" aria-pressed="true">Músculos</button>
     <button type="button" class="c3-seg__b" data-camada="ossos" aria-pressed="false">Ossos</button>
   </div>
+  <button type="button" class="c3-so c3-mover" id="mover" aria-pressed="false" aria-controls="junta">Mover</button>
+  <p class="c3-etiqueta" id="etiqueta" aria-live="polite"></p>
   <div class="atl-ctrl" id="zoom" role="group" aria-label="Zoom do corpo"></div>
 </main>
-<footer class="c3-nome">
+<section class="c3-junta" id="junta" aria-label="Mover o corpo" hidden>
+  <div class="c3-fila" id="juntas" role="group" aria-label="O que mover"></div>
+  <div class="c3-linha">
+    <dl class="c3-angulos" id="angulos"></dl>
+    <div class="c3-seg" id="eixos" role="group" aria-label="Direção do movimento"></div>
+    <button type="button" class="c3-so c3-lados" id="lados">Os dois</button>
+  </div>
+  <div class="c3-linha">
+    <button type="button" class="icon-btn icon-btn--solid c3-toca" id="toca"></button>
+    <input type="range" class="c3-regua" id="regua" min="0" max="100" step="1" value="0">
+    <span class="c3-valor" id="valor">0%</span>
+    <button type="button" class="c3-so" id="zerar">Zerar</button>
+  </div>
+</section>
+<footer class="c3-nome" id="painel-nome">
   <div class="c3-nome__linha">
     <div class="c3-nome__quem" aria-live="polite">
       <span class="c3-nome__rotulo" id="rotulo">Toque em um músculo</span>
@@ -90,6 +131,7 @@
 <script src="js/data/estruturas-perna.js"></script>
 <script src="js/data/ossos-articulacoes.js"></script>
 <script src="js/nosso3d/malhas.js"></script>
+<script src="js/nosso3d/rig.js"></script>
 <script src="js/corpo3d/corpo3d.js"></script>
 <script>
   (function () {
@@ -100,7 +142,7 @@
       return null;
     }
     function start() {
-      var c = CA.Corpo3d.create($('cena'), { traco: 'desenho' }), aviso = $('aviso'), dica = $('sub').textContent;
+      var c = CA.Corpo3d.create($('cena'), { traco: 'desenho', rig: CA.nossoRig }), aviso = $('aviso'), dica = $('sub').textContent;
       CA.data.finalize();
       if (c.semWebGL) { aviso.textContent = 'Este navegador não conseguiu abrir o 3D. Feche outras abas e abra de novo, ou use a página do corpo em 2D.'; return; }
       aviso.hidden = true; window.corpo3d = c;
@@ -125,7 +167,56 @@
         $('nome').textContent = e.id ? (f && f.nome) || c.nome(e.id) || e.id.replace(/-/g, ' ') : '';
         $('sub').textContent = e.id ? (f && (f.funcaoSimples || f.descricao || f.grupo)) || 'Aparece no corpo, mas ainda não tem ficha.' : dica;
         so.hidden = !e.id || c.camadaDe(e.id) === 'O'; so.setAttribute('aria-pressed', String(!!e.so)); so.textContent = e.so ? 'Ver tudo' : 'Só ele';
+        etiquetar();
       });
+      function etiquetar() { $('etiqueta').textContent = $('mover').getAttribute('aria-pressed') === 'true' ? $('nome').textContent : ''; }
+
+      /* ---------- mover ---------- */
+      var R = CA.nossoRig, p = R.neutra(), AGACHA = 'agachamento', LADOS = { DE: 'Os dois', D: 'Direito', E: 'Esquerdo' }, SO_UM = { D: 'D', E: 'E' };
+      var qual = AGACHA, eixo = 0, lado = 'DE', fundo = 0, tocando = false, fase = 0, antes = 0, calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var regua = $('regua'), toca = $('toca');
+      function chaves() { var e = R.movimentos[qual].eixos[eixo][0]; return R.movimentos[qual].par ? (SO_UM[lado] ? [lado] : ['D', 'E']).map(function (l) { return qual + '.' + e + '.' + l; }) : [qual + '.' + e]; }
+      function botao(pai, classe, texto, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = classe; b.textContent = texto; b.addEventListener('click', fn); pai.appendChild(b); return b; }
+      function valorAtual() { return qual === AGACHA ? Math.round(fundo * 100) : Math.round(p[chaves()[0]]); }
+      function mostrar() {
+        var v = valorAtual(), un = qual === AGACHA ? '%' : '°'; regua.value = v; $('valor').textContent = v + un; regua.setAttribute('aria-valuetext', v + (qual === AGACHA ? ' por cento da descida' : ' graus'));
+        if (qual === AGACHA) { var m = R.agachar(fundo).medidas; Object.keys(m).forEach(function (k) { $('ang-' + k).textContent = m[k] + '°'; }); }
+      }
+      function por(v, seg) {
+        if (qual === AGACHA) fundo = v / 100; else chaves().forEach(function (k) { p[k] = v; });
+        var e = qual === AGACHA ? R.agachar(fundo) : R.livre(p); if (seg) c.irPara(e, seg); else c.pose(e); mostrar();
+      }
+      function icone() { toca.textContent = ''; toca.appendChild(CA.icon(tocando ? 'pause' : 'play', { size: 22 })); toca.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar o movimento'); }
+      function parar() { tocando = false; icone(); }
+      function tocar() {   // começa de onde a régua está
+        var a = +regua.min, b = +regua.max, v = (valorAtual() - a) / (b - a); fase = Math.acos(1 - 2 * Math.max(0, Math.min(1, v))) / (2 * Math.PI); tocando = true; antes = 0; icone(); requestAnimationFrame(passo);
+      }
+      function passo(t) {
+        if (!tocando) return; var dt = antes ? Math.min(0.05, (t - antes) / 1000) : 0; antes = t; fase = (fase + dt / 4.4) % 1;
+        var a = +regua.min, b = +regua.max; por(a + (b - a) * (1 - Math.cos(fase * 2 * Math.PI)) / 2); requestAnimationFrame(passo);
+      }
+      function montar() {
+        var ag = qual === AGACHA, m = ag ? null : R.movimentos[qual], ex = ag ? null : m.eixos[eixo];
+        Array.prototype.forEach.call($('juntas').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.junta === qual)); });
+        $('angulos').hidden = !ag; $('eixos').hidden = ag; $('lados').hidden = ag || !m.par; $('lados').textContent = LADOS[lado]; $('eixos').textContent = '';
+        if (!ag) m.eixos.forEach(function (e, i) { botao($('eixos'), 'c3-seg__b', e[1], function () { parar(); eixo = i; montar(); }).setAttribute('aria-pressed', String(i === eixo)); });
+        regua.min = ag ? 0 : ex[2]; regua.max = ag ? 100 : ex[3]; regua.setAttribute('aria-label', ag ? 'Descida do agachamento' : m.nome + ', ' + ex[1]); mostrar();
+      }
+      function escolher(k) { parar(); var mudou = (k === AGACHA) !== (qual === AGACHA); qual = k; eixo = 0; montar(); if (mudou) c.irPara(k === AGACHA ? R.agachar(fundo) : R.livre(p), 0.6); }
+      [[AGACHA, 'Agachamento'], ['ombro'], ['cotovelo'], ['mao'], ['quadril'], ['joelho'], ['tornozelo'], ['tronco'], ['pescoco']].forEach(function (j) {
+        var b = botao($('juntas'), 'c3-so', j[1] || R.movimentos[j[0]].nome, function () { escolher(j[0]); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); b.dataset.junta = j[0];
+      });
+      [['quadril', 'Quadril'], ['joelho', 'Joelho'], ['tornozelo', 'Tornoz.'], ['tronco', 'Tronco']].forEach(function (a) { var d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a[1]; v.id = 'ang-' + a[0]; d.appendChild(t); d.appendChild(v); $('angulos').appendChild(d); });
+      regua.addEventListener('input', function () { parar(); por(+regua.value); });
+      toca.addEventListener('click', function () { if (tocando) parar(); else tocar(); });
+      $('lados').addEventListener('click', function () { parar(); lado = { DE: 'D', D: 'E', E: 'DE' }[lado]; montar(); });
+      $('zerar').addEventListener('click', function () { parar(); fundo = 0; p = R.neutra(); c.irPara(qual === AGACHA ? R.agachar(0) : R.livre(p), 0.5); mostrar(); });
+      $('mover').addEventListener('click', function () {
+        var abre = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(abre)); $('junta').hidden = !abre; $('painel-nome').hidden = abre; document.querySelector('.c3-palco').toggleAttribute('data-movendo', abre); etiquetar();
+        if (!abre) { parar(); return; }                                                  // fecha e deixa o corpo na pose, para tocar nos músculos
+        montar(); if (qual === AGACHA && !fundo) c.irPara(R.agachar(0), 0.5, function () { if (!calmo && qual === AGACHA && $('mover').getAttribute('aria-pressed') === 'true') tocar(); });
+      });
+      icone();
       var h = location.hash.slice(1); if (h && c.ids.indexOf(h) >= 0) c.select(h);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

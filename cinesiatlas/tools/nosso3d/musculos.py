@@ -101,8 +101,9 @@ def esculpe(prancha, corpo, dens=1.0):
     g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
     braco = LT.eh_braco(X, y) & (y > 240); lado = (g[:, 0] > 0) & (np.abs(g[:, 2]) < .68) & np.where(braco, (y < 692) & (g[:, 1] > -.75), ((y < 262) | (y > 355)) & (y < 1290))
     setor = np.where(lado, np.where(braco, 3, 2), np.where(g[:, 2] > 0, 0, 1))
+    setor[(g[:, 0] < 0) & (np.abs(g[:, 2]) < .80) & (y > 1012) & (y < 1290)] = 4                    # face de dentro da perna
     nos, cob = [], np.full(nv, 50.0)
-    for s, (itens, dc) in enumerate((mapas(prancha, 'anterior', M), mapas(prancha, 'posterior', M), mapas_lado(LT.CORPO), mapas_lado(LT.BRACO))):
+    for s, (itens, dc) in enumerate((mapas(prancha, 'anterior', M), mapas(prancha, 'posterior', M), mapas_lado(LT.CORPO), mapas_lado(LT.BRACO), mapas_lado(LT.DENTRO))):
         q = np.flatnonzero(setor == s); pega = (lambda m: amostra(m, X[q], y[q])) if s < 2 else (lambda m: amostra_lado(m, z[q], y[q])); cob[q] = pega(dc)
         for i in itens:
             d = np.full(nv, 4.0); dv = np.full(nv, 12.0); ten = np.zeros(nv); d[q] = np.clip(pega(i['d']), -4, 4); dv[q] = np.clip(pega(i['dv']), -4, 12)
@@ -135,6 +136,7 @@ def esculpe(prancha, corpo, dens=1.0):
         if pid == 'reto-do-abdome':
             for y0 in (437, 497, 552): ten = np.maximum(ten, .85 * np.exp(-((y - y0 - 2.2 * np.sin(X * .3)) / 3.6) ** 2))        # as três interseções da nossa prancha
         if pid.startswith('trapezio'): ten = np.maximum(ten, np.clip(1.6 - 1.3 * np.hypot(X / 17, (y - 240) / 40), 0, 1) * (g[:, 2] < 0))   # losango tendíneo em C7
+        ten = np.where((y > 1225) & ~braco, 1.0, ten)                                    # do tornozelo para baixo só passa tendão
         if pid == 'ligamento-da-patela' or not mus: ten = np.zeros(nv)
         perto = d < 6; F = f[perto[f].all(1)]; u, inv = np.unique(F, return_inverse=True); P = dict(v=cama[u], n=g[u], dv=dv[u], ten=ten[u], dir=D[u], f=inv.reshape(-1, 3)); P, _ = K.recorta(P, d[u] + 1e-6, ['v', 'n', 'dv', 'ten', 'dir'])
         if len(P['f']) < 30: return None

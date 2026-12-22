@@ -10,4 +10,7 @@ apenas na outra página (corpo3d.html, js/corpo3d/malhas.js) e tem licença pró
 O que é observado na prancha: contornos de frente e de costas. O que é reconstruído por nós: tudo o que é profundidade,
 a lateral, o crânio, as vértebras, as costelas, a bacia e o pé. É material educativo e esquemático, não é medida de um corpo real.
 
+Movimento (rig.js): posição das juntas tirada dos marcos da nossa prancha e dos nossos ossos. Ritmo do ombro e massas dos segmentos
+são valores usuais de livro. Pesos de deformação e limites das juntas são escolhas nossas. Nenhum rig ou captura de terceiros foi usado.
+
 Programas de terceiros que a página usa: three.js (MIT, vendor/LICENSE-three.txt) e ícones Lucide (ISC, vendor/LICENSE-lucide.txt).

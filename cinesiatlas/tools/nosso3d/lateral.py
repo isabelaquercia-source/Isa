@@ -33,6 +33,12 @@ BRACO = [
     ('braquiorradial', [(-12, 464), (-4, 470), (8, 490), (24, 500), (60, 512), (60, 585), (30, 615), (24, 660), (24, 690), (18, 690), (18, 640), (13, 600), (7, 568), (-1, 530), (-9, 500)], 592),
     ('deltoide', [(60, 245), (40, 300), (27, 340), (13, 380), (-3, 406), (-11, 415), (-20, 404), (-34, 372), (-49, 335), (-72, 290), (-75, 245)], None),
 ]
+# lado de dentro da perna (entre a borda da tíbia e a panturrilha), que nem a frente nem as costas da prancha mostram
+DENTRO = [
+    ('soleo', [(25, 1066), (21, 1115), (14, 1170), (2, 1218), (-16, 1240), (-34, 1236), (-80, 1200), (-80, 1050)], None),
+    ('tendao-calcaneo', [(-34, 1180), (-31, 1240), (-31, 1290), (-35, 1328), (-80, 1328), (-80, 1150), (-44, 1150)], None),
+    ('gastrocnemio', [(30, 985), (22, 1030), (13, 1075), (6, 1112), (-4, 1142), (-17, 1160), (-32, 1168), (-48, 1164), (-80, 1158), (-80, 985)], None),
+]
 # direção das fibras vistas de lado, em (z, y): vetor ou ponto de onde abrem em leque
 FIBRA = {'escalenos': {'dir': (.5, .87)}, 'levantador-da-escapula': {'dir': (.28, .96)}, 'gluteo-maximo': {'dir': (.62, .78)}, 'gluteo-medio': {'fan': (-2, 716)}, 'deltoide': {'fan': (-10, 432)}, 'obliquo-externo': {'dir': (.62, .78)}, 'serratil-anterior': {'dir': (.82, .57)}, 'latissimo-do-dorso': {'dir': (.34, -.94)},
          'vasto-lateral': {'dir': (.22, .97)}, 'tensor-da-fascia-lata': {'dir': (-.3, .95)}, 'trapezio-descendente': {'dir': (.22, .97)}, 'esternocleidomastoideo': {'dir': (.42, .9)}, 'occipitofrontal': {'dir': (.5, .86)},

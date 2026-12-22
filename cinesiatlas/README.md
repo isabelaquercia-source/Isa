@@ -30,6 +30,9 @@ e no celular, em tema claro e escuro.
   profundidade (z) é reconstrução nossa, esquemática. Ainda não tem músculos profundos. Usa o mesmo visor (`js/corpo3d/corpo3d.js`)
   com `{ traco: 'desenho' }`: cor limpa, fibra em traço fino e contorno riscado, como a prancha 2D.
   `malhas.js` é gerado por `tools/nosso3d/gerar.sh`; teste: `node tools/check-corpo3d.mjs --pagina nosso-corpo3d.html`.
+  **Rig** (`js/nosso3d/rig.js`): 18 juntas por lado, pesos como função contínua do lugar no corpo, quatérnios duplos, repouso intacto (cada
+  pose é recalculada a partir dele). Botão **Mover** na página: agachamento e juntas soltas. É cinemática: não mede força nem ativação, e os
+  limites são de trabalho do modelo, não a amplitude de uma pessoa. Teste: `node tools/check-rig.mjs`.
 - **Corpo 3D** (`corpo3d.html`, `js/corpo3d/`): malhas reais do BodyParts3D (CC BY-SA 2.1 JP, crédito em
   `js/corpo3d/LICENCA.txt`) ligadas aos mesmos ids do registro. Gira com o dedo, toque escolhe a estrutura, camadas
   músculos, profundos e ossos, e "Só ele" isola. Só a metade direita é guardada; a esquerda é espelho exato.
