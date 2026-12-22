@@ -1,0 +1,13 @@
+NOSSO CORPO 3D: DE ONDE VEM CADA PARTE
+
+As malhas de malhas.js foram geradas pelos programas de tools/nosso3d a partir de:
+1. Contornos, marcos e direção das fibras da prancha 2D do CinesiAtlas (frente e costas).
+2. Vista de lado, profundidades, volumes e formas dos ossos definidos à mão neste projeto, com anatomia de livro como guia.
+
+Nenhuma malha, medida ou textura de modelo 3D de terceiros foi usada aqui. Em especial, nada vem do BodyParts3D, que é usado
+apenas na outra página (corpo3d.html, js/corpo3d/malhas.js) e tem licença própria (js/corpo3d/LICENCA.txt).
+
+O que é observado na prancha: contornos de frente e de costas. O que é reconstruído por nós: tudo o que é profundidade,
+a lateral, o crânio, as vértebras, as costelas, a bacia e o pé. É material educativo e esquemático, não é medida de um corpo real.
+
+Programas de terceiros que a página usa: three.js (MIT, vendor/LICENSE-three.txt) e ícones Lucide (ISC, vendor/LICENSE-lucide.txt).

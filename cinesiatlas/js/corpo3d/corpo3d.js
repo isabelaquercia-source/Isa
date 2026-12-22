@@ -59,10 +59,11 @@
     S: { claro: '#f3c4b5', meio: '#c9705c', escuro: '#64251d', fio: '#8a3a2e', risco: 1 },
     P: { claro: '#e9b3a3', meio: '#b8604e', escuro: '#57211a', fio: '#7d3329', risco: 0.9 },
     F: { claro: '#fbf7ec', meio: '#ddd2ba', escuro: '#82745a', fio: '#b9ad92', risco: 0.35 },
-    O: { claro: '#fbf5e6', meio: '#dccfae', escuro: '#6d5c3f', fio: '#b5a888', risco: 0 },
+    O: { claro: '#fbf5e6', meio: '#dccfae', escuro: '#6d5c3f', fio: '#b5a888', risco: 0, tendao: '#cfe0e2', tendaoSombra: '#56737a' },
     C: { claro: '#f6f0e2', meio: '#dcd2bd', escuro: '#6f6552', fio: '#b5a888', risco: 0 }
   };
   var TINTA_ID = {
+    'x-pele': { claro: '#fbf1e8', meio: '#e3cdbd', escuro: '#8a6a5a', fio: '#c9b3a4', risco: 0, tendao: '#a4564a', tendaoSombra: '#5a241c' },
     'x-olhos': { claro: '#ffffff', meio: '#dfe3e2', escuro: '#6d7a80', fio: '#a9aca0', risco: 0, tendao: '#5d6f74', tendaoSombra: '#0f1c22' },
     'x-gengiva': { claro: '#eeb3aa', meio: '#c4776e', escuro: '#5c2a26', fio: '#8a3a2e', risco: 0 },
     'x-dentes': { claro: '#ffffff', meio: '#e8e2d0', escuro: '#7d7460', fio: '#b5a888', risco: 0 }

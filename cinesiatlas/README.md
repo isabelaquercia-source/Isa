@@ -24,6 +24,11 @@ e no celular, em tema claro e escuro.
   pontos de referência e limites. `node tools/check-fixacoes.mjs` confere se cada músculo começa e termina no
   ponto certo (98 origens e inserções, tolerância de 8 unidades, cerca de 1 cm): mede a coerência do desenho com
   os próprios ossos e pontos, não é validação anatômica de pessoa real.
+- **Nosso corpo 3D** (`nosso-corpo3d.html`, `js/nosso3d/`): corpo próprio, sem malha nem medida de terceiros (origem em
+  `js/nosso3d/ORIGEM.txt`). A silhueta da nossa prancha é inflada num volume, cada músculo da frente e das costas é esculpido
+  sobre ele, a vista de lado foi desenhada em `tools/nosso3d/lateral.py` e o esqueleto em `tools/nosso3d/ossos.py`. A
+  profundidade (z) é reconstrução nossa, esquemática. Ainda não tem músculos profundos. Usa o mesmo visor (`js/corpo3d/corpo3d.js`).
+  `malhas.js` é gerado por `tools/nosso3d/gerar.sh`; teste: `node tools/check-corpo3d.mjs --pagina nosso-corpo3d.html`.
 - **Corpo 3D** (`corpo3d.html`, `js/corpo3d/`): malhas reais do BodyParts3D (CC BY-SA 2.1 JP, crédito em
   `js/corpo3d/LICENCA.txt`) ligadas aos mesmos ids do registro. Gira com o dedo, toque escolhe a estrutura, camadas
   músculos, profundos e ossos, e "Só ele" isola. Só a metade direita é guardada; a esquerda é espelho exato.
