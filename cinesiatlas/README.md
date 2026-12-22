@@ -27,7 +27,8 @@ e no celular, em tema claro e escuro.
 - **Nosso corpo 3D** (`nosso-corpo3d.html`, `js/nosso3d/`): corpo próprio, sem malha nem medida de terceiros (origem em
   `js/nosso3d/ORIGEM.txt`). A silhueta da nossa prancha é inflada num volume, cada músculo da frente e das costas é esculpido
   sobre ele, a vista de lado foi desenhada em `tools/nosso3d/lateral.py` e o esqueleto em `tools/nosso3d/ossos.py`. A
-  profundidade (z) é reconstrução nossa, esquemática. Ainda não tem músculos profundos. Usa o mesmo visor (`js/corpo3d/corpo3d.js`).
+  profundidade (z) é reconstrução nossa, esquemática. Ainda não tem músculos profundos. Usa o mesmo visor (`js/corpo3d/corpo3d.js`)
+  com `{ traco: 'desenho' }`: cor limpa, fibra em traço fino e contorno riscado, como a prancha 2D.
   `malhas.js` é gerado por `tools/nosso3d/gerar.sh`; teste: `node tools/check-corpo3d.mjs --pagina nosso-corpo3d.html`.
 - **Corpo 3D** (`corpo3d.html`, `js/corpo3d/`): malhas reais do BodyParts3D (CC BY-SA 2.1 JP, crédito em
   `js/corpo3d/LICENCA.txt`) ligadas aos mesmos ids do registro. Gira com o dedo, toque escolhe a estrutura, camadas

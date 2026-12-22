@@ -100,7 +100,7 @@
       return null;
     }
     function start() {
-      var c = CA.Corpo3d.create($('cena')), aviso = $('aviso'), dica = $('sub').textContent;
+      var c = CA.Corpo3d.create($('cena'), { traco: 'desenho' }), aviso = $('aviso'), dica = $('sub').textContent;
       CA.data.finalize();
       if (c.semWebGL) { aviso.textContent = 'Este navegador não conseguiu abrir o 3D. Feche outras abas e abra de novo, ou use a página do corpo em 2D.'; return; }
       aviso.hidden = true; window.corpo3d = c;

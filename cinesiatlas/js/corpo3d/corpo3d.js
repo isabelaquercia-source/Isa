@@ -1,5 +1,5 @@
 /* CinesiAtlas · corpo 3D: monta as malhas de js/corpo3d/malhas.js numa cena que gira com o dedo.
-   Uso: var c = CA.Corpo3d.create(container);
+   Uso: var c = CA.Corpo3d.create(container, { traco: 'desenho' });   sem traco: acabamento com luz e brilho
      c.setVista('frente'|'lado'|'costas')   gira a câmera até a vista
      c.setCamada('musculos'|'profundos'|'ossos')
      c.select(id | null)   c.isolar(true|false)   c.zoom(fator)   c.enquadrar()
@@ -54,6 +54,49 @@
     '  gl_FragColor = vec4(cor, 1.0);',
     '}'].join('\n');
 
+  /* ---------- traço 'desenho': como a prancha 2D. Cor limpa em poucos tons, fibra em traço fino, contorno riscado, sem brilho ---------- */
+  var FRAG_DES = [
+    'varying vec3 vN; varying vec3 vP; varying vec3 vF; varying vec2 vX;',
+    'uniform vec3 uClaro, uMeio, uEscuro, uFio, uTendao, uTendaoSombra, uMarca; uniform float uRisco, uMarcado, uApagado;',
+    'float h1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+    'float onda(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1,0)), f.x), mix(h1(i + vec2(0,1)), h1(i + vec2(1,1)), f.x), f.y); }',
+    /* traços ao longo da fibra: distância até a linha mais próxima, medida em pontos da tela, com começo e fim irregulares */
+    'float tracos(float passo, float grosso) { float s = vF.x / passo + (onda(vec2(vF.x / passo * 0.4, vF.z / 45.0)) - 0.5) * 0.5; float k = floor(s + 0.5), w = max(fwidth(s), 0.00001);',
+    '  float l = 1.0 - smoothstep(grosso - 0.5, grosso + 0.5, abs(s - k) / w); float corta = smoothstep(0.30, 0.52, onda(vec2(k * 7.3, vF.z / 38.0))); return l * corta * (1.0 - smoothstep(0.16, 0.34, w)); }',
+    'void main() {',
+    '  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float ndv = clamp(dot(n, normalize(-vP)), 0.0, 1.0);',
+    '  float l = dot(n, normalize(vec3(-0.35, 0.50, 0.80))) * 0.5 + 0.5; float ao = smoothstep(0.10, 0.62, vX.y);',
+    '  float tom = smoothstep(0.30, 0.80, l) * 0.62 + smoothstep(0.35, 0.95, ndv) * 0.38; tom *= mix(0.62, 1.0, ao);',
+    '  float ten = smoothstep(0.42, 0.58, vX.x);',
+    '  vec3 cM = tom < 0.6 ? mix(uEscuro, uMeio, smoothstep(0.08, 0.60, tom)) : mix(uMeio, uClaro, smoothstep(0.72, 1.06, tom));',
+    '  vec3 cT = mix(uTendaoSombra, uTendao, smoothstep(0.10, 0.85, tom)); vec3 cor = mix(cM, cT, ten);',
+    '  float tr = max(tracos(11.0, 0.55), tracos(5.5, 0.45) * 0.8) * uRisco; cor = mix(cor, uFio, tr * mix(0.62, 0.22, ten));',
+    '  float cinza = dot(cor, vec3(0.3, 0.55, 0.15)); cor = mix(cor, mix(vec3(cinza), vec3(0.96), 0.66), uApagado); cor = mix(cor, uMarca * (0.52 + cinza * 0.72), uMarcado);',
+    '  gl_FragColor = vec4(cor, 1.0);',
+    '}'].join('\n');
+  var FRAG_ID = ['varying vec3 vP; uniform float uId, uClasse, uPerto, uLonge;',
+    'void main() { float z = clamp((-vP.z - uPerto) / (uLonge - uPerto), 0.0, 0.9999) * 255.0; gl_FragColor = vec4(uId / 255.0, uClasse / 255.0, floor(z) / 255.0, fract(z)); }'].join('\n');
+  /* contorno: risca onde muda a peça (ou onde a profundidade dá um salto na mesma peça, como dedos e orelha) */
+  var FRAG_CON = ['uniform sampler2D tId; uniform vec2 uPonto; uniform float uGrosso, uFaixa, uSalto; varying vec2 vUv;',
+    'float prof(vec4 a) { return a.r < 0.002 ? 1.0 : (floor(a.b * 255.0 + 0.5) + a.a) / 255.0; }',
+    'void main() {',
+    '  vec4 c = texture2D(tId, vUv); float dif = 0.0, sal = 0.0, cl = c.g, zc = prof(c), sol = c.g > 0.49 ? 1.0 : 0.0, tem = c.r;',
+    '  for (int i = 0; i < 8; i++) { float o = float(i) * 0.392699; vec2 d = vec2(cos(o), sin(o)) * uPonto * uGrosso; float m = mod(float(i), 2.0) < 0.5 ? 1.0 : 0.55;',
+    '    vec4 a = texture2D(tId, vUv + d * m), b = texture2D(tId, vUv - d * m); dif += step(0.002, abs(a.r - c.r)) + step(0.002, abs(b.r - c.r)); tem = max(tem, max(a.r, b.r));',
+    '    float ga = a.g > 0.49 ? a.g - 0.502 : a.g, gb = b.g > 0.49 ? b.g - 0.502 : b.g; sol = max(sol, max(step(0.49, a.g), step(0.49, b.g))); cl = max(cl > 0.49 ? cl - 0.502 : cl, max(ga, gb));',
+    '    if (m > 0.9 && abs(a.r - c.r) < 0.002 && abs(b.r - c.r) < 0.002) sal = max(sal, abs(prof(a) + prof(b) - 2.0 * zc) * uFaixa); }',
+    '  if (tem < 0.002) discard;',
+    '  float r = max(smoothstep(0.06, 0.42, dif / 16.0), smoothstep(uSalto, uSalto * 2.2, sal) * 0.8);',
+    '  float k = floor(cl * 255.0 + 0.5); vec3 cor = k > 25.0 ? vec3(0.545, 0.275, 0.227) : k > 15.0 ? vec3(0.58, 0.50, 0.37) : vec3(0.73, 0.61, 0.54);',
+    '  gl_FragColor = vec4(cor, r * (uApaga > 0.5 && sol < 0.5 ? 0.42 : 1.0));',
+    '}'].join('\n').replace('uSalto; varying', 'uSalto, uApaga; varying');
+  var TINTA_DES = {
+    S: { claro: '#f1cbc1', meio: '#dd9a8b', escuro: '#b56a5b', fio: '#a3574a', risco: 1, tendao: '#f4efe1', tendaoSombra: '#cfc6b0' },
+    F: { claro: '#f8f4e8', meio: '#ebe5d3', escuro: '#c9c0a8', fio: '#c2b89d', risco: 0.7 },
+    O: { claro: '#fdf9ee', meio: '#f1e9d3', escuro: '#cdc09d', fio: '#b5a888', risco: 0, tendao: '#dfeaea', tendaoSombra: '#a9bdc0' },
+    C: { claro: '#fdf4ee', meio: '#f5e5db', escuro: '#cfae9d', fio: '#c9b3a4', risco: 0, tendao: '#c98577', tendaoSombra: '#a3574a' }
+  }; TINTA_DES.P = TINTA_DES.S;
+
   function rgb(hex) { var c = new THREE.Color(hex); return new THREE.Vector3(c.r, c.g, c.b); }
   var TINTA = {
     S: { claro: '#f3c4b5', meio: '#c9705c', escuro: '#64251d', fio: '#8a3a2e', risco: 1 },
@@ -85,7 +128,7 @@
     return b;
   }
 
-  function create(caixa) {
+  function create(caixa, op) {
     var ouvintes = {}, api = {};
     function emitir(t, e) { (ouvintes[t] || []).forEach(function (f) { f(e); }); }
     api.on = function (t, f) { (ouvintes[t] = ouvintes[t] || []).push(f); return api; };
@@ -101,10 +144,11 @@
     var cena = new THREE.Scene(), corpo = new THREE.Group(), cam = new THREE.PerspectiveCamera(22, 1, 1, 200);
     corpo.scale.setScalar(0.01); cena.add(corpo);
 
+    var des = !!(op && op.traco === 'desenho'), uPerto = { value: 1 }, uLonge = { value: 100 };
     var M = CA.corpo3dMalhas, buf = bytes(), pecas = {}, lista = [], malhas = [];   // pecas[id] = primeira malha da estrutura; lista = todas
     M.pecas.forEach(function (p) {
       if (FORA[p.id]) return;
-      var g = new THREE.BufferGeometry(), t = TINTA_ID[p.id] || TINTA[p.c];
+      var g = new THREE.BufferGeometry(), t = des ? TINTA_DES[p.c] : TINTA_ID[p.id] || TINTA[p.c];
       g.setAttribute('position', new THREE.BufferAttribute(com4(Int16Array, buf, p.p, p.v), 4));
       g.setAttribute('normal', new THREE.BufferAttribute(com4(Int8Array, buf, p.n, p.v), 4, true));
       g.setAttribute('aFib', new THREE.BufferAttribute(com4(Int16Array, buf, p.f, p.v), 4));
@@ -112,7 +156,7 @@
       g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, p.i, p.t * 3), 1));
       g.computeBoundingSphere(); g.computeBoundingBox();
       var mat = new THREE.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: FRAG, side: p.d ? THREE.DoubleSide : THREE.FrontSide, extensions: { derivatives: true },
+        vertexShader: VERT, fragmentShader: des ? FRAG_DES : FRAG, side: p.d ? THREE.DoubleSide : THREE.FrontSide, extensions: { derivatives: true },
         uniforms: {
           uFibra: { value: M.fibra }, uClaro: { value: rgb(t.claro) }, uMeio: { value: rgb(t.meio) }, uEscuro: { value: rgb(t.escuro) }, uFio: { value: rgb(t.fio) },
           uTendao: { value: rgb(t.tendao || '#f8f2e4') }, uTendaoSombra: { value: rgb(t.tendaoSombra || '#7d6a58') }, uMarca: { value: rgb('#22b8b2') },
@@ -121,11 +165,32 @@
       });
       var par = [1, -1].map(function (s) {
         var m = new THREE.Mesh(g, mat); m.scale.set(s / M.escala, 1 / M.escala, 1 / M.escala); m.userData.id = p.id; m.matrixAutoUpdate = false; m.updateMatrix();
-        corpo.add(m); malhas.push(m); return m;
+        corpo.add(m); malhas.push(m);
+        if (des) m.userData.trocas = [mat, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG_ID, side: mat.side, blending: THREE.NoBlending, uniforms: {
+          uFibra: { value: 1 }, uId: { value: p.c === 'S' || p.c === 'P' ? malhas.length : malhas.length - (s < 0 ? 1 : 0) }, uClasse: { value: { S: 30, P: 30, O: 20 }[p.c] || 10 }, uPerto: uPerto, uLonge: uLonge } })];
+        return m;
       });
       var peca = { id: p.id, camada: p.c, so: p.so || null, nome: p.nome || null, par: par, mat: mat, geo: g };
       lista.push(peca); if (!pecas[p.id] || pecas[p.id].so) pecas[p.id] = peca;
     });
+
+    /* contorno do traço 'desenho': pinta cada peça com o seu número numa imagem escondida e risca as divisas por cima da cena */
+    var idT, cenaCon, camCon, conMat;
+    if (des) {
+      idT = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); cenaCon = new THREE.Scene(); camCon = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      conMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, fragmentShader: FRAG_CON, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        uniforms: { tId: { value: idT.texture }, uPonto: { value: new THREE.Vector2(1, 1) }, uGrosso: { value: 1 }, uFaixa: { value: 24 }, uSalto: { value: 0.1 }, uApaga: { value: 0 } } });
+      var q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), conMat); q.frustumCulled = false; cenaCon.add(q);
+    }
+    function pintar() {
+      if (!des) { r.render(cena, cam); return; }
+      var d = cam.position.distanceTo(ctl.target), tinha = chao.visible, i; uPerto.value = Math.max(0.5, d - 12); uLonge.value = uPerto.value + 24;
+      conMat.uniforms.uSalto.value = Math.max(0.035, d * 0.0024);
+      for (i = 0; i < malhas.length; i++) malhas[i].material = malhas[i].userData.trocas[1];
+      chao.visible = false; r.setRenderTarget(idT); r.clear(); r.render(cena, cam); r.setRenderTarget(null);
+      for (i = 0; i < malhas.length; i++) malhas[i].material = malhas[i].userData.trocas[0];
+      chao.visible = tinha; r.render(cena, cam); r.autoClear = false; r.render(cenaCon, camCon); r.autoClear = true;
+    }
 
     /* sombra no chão */
     var cs = document.createElement('canvas'); cs.width = cs.height = 128; var cx = cs.getContext('2d'), gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64);
@@ -162,7 +227,7 @@
       }
       ctl.update();
       chao.visible = cam.position.y > chao.position.y + 0.2;
-      r.render(cena, cam);
+      pintar();
       if (sujo) sujar(); else antes = 0;
     }
     ctl.addEventListener('change', function () { sujar(); });
@@ -177,6 +242,7 @@
         else if (p.so) on = on && estado.camada === 'profundos';
         p.par[0].visible = p.par[1].visible = on;
         p.mat.uniforms.uMarcado.value = id === sel && !(estado.so && p.camada !== 'O') ? 0.82 : 0;
+        if (des) p.par.forEach(function (m) { var u = m.userData.trocas[1].uniforms.uClasse, b = u.value % 128; u.value = b + (id === sel ? 128 : 0); }); if (des) conMat.uniforms.uApaga.value = sel ? 1 : 0;
         p.mat.uniforms.uApagado.value = sel && id !== sel ? (estado.so ? 0.62 : 0.5) : 0;
       });
       sujar();
@@ -231,7 +297,7 @@
     api.resize = function () {
       var w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h) return api;
       var primeira = !larg, k = primeira ? 1 : esfera().radius / distancia(enquadre); larg = w; alt = h;
-      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); limites();
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(w, h, false); if (des) { var pr = r.getPixelRatio(); idT.setSize(Math.round(w * pr), Math.round(h * pr)); conMat.uniforms.uPonto.value.set(1 / Math.round(w * pr), 1 / Math.round(h * pr)); conMat.uniforms.uGrosso.value = Math.max(1, pr * 0.62); } cam.aspect = w / h; cam.updateProjectionMatrix(); limites();
       if (primeira) por(TODO.alvo, distancia(TODO), 0, Math.PI / 2 - 0.03);
       else { var s = esfera(); por(ctl.target.clone(), distancia(enquadre) * k, s.theta, s.phi); }
       sujar(); return api;
@@ -243,7 +309,7 @@
     api.medidas = function () { return { quadros: r.info.render.calls, triangulos: r.info.render.triangles }; };
     api.destroy = function () {
       vivo = false; if (raf) cancelAnimationFrame(raf); window.removeEventListener('pointerup', sobe); window.removeEventListener('pointercancel', cancela); obs && obs.disconnect();
-      ctl.dispose(); lista.forEach(function (p) { p.geo.dispose(); p.mat.dispose(); }); r.dispose(); caixa.removeChild(tela); return api;
+      ctl.dispose(); lista.forEach(function (p) { p.geo.dispose(); p.mat.dispose(); }); if (des) { malhas.forEach(function (m) { m.userData.trocas[1].dispose(); }); idT.dispose(); conMat.dispose(); } r.dispose(); caixa.removeChild(tela); return api;
     };
     tela.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); tela.addEventListener('webglcontextrestored', sujar);
     var obs = window.ResizeObserver ? new ResizeObserver(function () { api.resize(); }) : null; if (obs) obs.observe(caixa);
