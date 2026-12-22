@@ -24,6 +24,12 @@ e no celular, em tema claro e escuro.
   pontos de referência e limites. `node tools/check-fixacoes.mjs` confere se cada músculo começa e termina no
   ponto certo (98 origens e inserções, tolerância de 8 unidades, cerca de 1 cm): mede a coerência do desenho com
   os próprios ossos e pontos, não é validação anatômica de pessoa real.
+- **Corpo 3D** (`corpo3d.html`, `js/corpo3d/`): malhas reais do BodyParts3D (CC BY-SA 2.1 JP, crédito em
+  `js/corpo3d/LICENCA.txt`) ligadas aos mesmos ids do registro. Gira com o dedo, toque escolhe a estrutura, camadas
+  músculos, profundos e ossos, e "Só ele" isola. Só a metade direita é guardada; a esquerda é espelho exato.
+  Forma e posição vêm do modelo; fibras, tendões e sombras são calculados. `malhas.js` é gerado por
+  `tools/corpo3d/gerar.sh` (peças em `pecas.json`); não editar à mão. `node tools/check-corpo3d.mjs` testa a página.
+  Sem malha 3D: assoalho pélvico, fáscia esternal, fáscia plantar e ligamento sacrotuberal; a bainha do reto existe, mas fica escondida para o reto aparecer.
 - **Telas**: Início, Anatomia (modos Cadeias, Músculos, Esqueleto e Camadas; busca, lista e fichas), Comparação
   (dois bonecos lado a lado, correto x compensação, com controles ligados) e Prática (seis modos de perguntas).
 - **Boneco 3D** (`js/rig/rig.js`, `js/rig/movimentos.js`): manequim articulado, guias de alinhamento e pintura.

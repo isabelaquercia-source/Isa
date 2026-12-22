@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinesiAtlas · Corpo 3D</title>
+<meta name="description" content="O corpo do CinesiAtlas em 3D: gire com o dedo, toque em um músculo para ver o nome e o que ele faz, e veja os músculos profundos e os ossos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/atlas.css">
+<style>
+  /* Página do corpo em 3D: mesma estrutura de corpo.html (barra, palco em tela cheia, faixa do nome). */
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+  .c3-topo { flex: none; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .c3-titulo { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .c3-titulo b { color: var(--brand-ink); font-weight: inherit; }
+  .c3-seg { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); }
+  .c3-seg__b { flex: 1 1 auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .c3-seg__b[aria-pressed="true"] { background: var(--brand); color: var(--ink-inverse); }
+  .c3-seg__b:focus-visible, .c3-so:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .c3-palco { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, var(--surface), var(--bg) 72%); }
+  .c3-cena { position: absolute; inset: 0; }
+  .c3-tela { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+  .c3-tela:active { cursor: grabbing; }
+  /* o corpo é estreito e o palco sobra dos lados: camadas à esquerda, vistas à direita, zoom embaixo */
+  .c3-palco .c3-seg { position: absolute; top: 12px; flex-direction: column; background: color-mix(in srgb, var(--surface) 90%, transparent); }
+  .c3-camadas { left: 12px; }
+  .c3-vistas { right: 12px; }
+  .c3-palco .c3-seg__b { flex: none; padding: 0 10px; font-size: 0.75rem; letter-spacing: 0.06em; }
+  .c3-aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+  .c3-aviso[hidden] { display: none; }
+  .c3-nome { flex: none; box-sizing: border-box; height: 148px; overflow-y: auto; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); }   /* altura fixa: o corpo não pula quando o texto muda */
+  .c3-nome__linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+  .c3-nome__quem { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .c3-nome__rotulo { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .c3-nome__texto { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
+  .c3-nome__sub { margin: 6px 0 0; max-width: 72ch; font-size: 0.9375rem; color: var(--ink-2); line-height: 1.45; }
+  .c3-so { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .c3-so[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--ink-inverse); }
+  .c3-so[hidden] { display: none; }
+  .c3-credito { flex: none; margin: 0; padding: 6px 16px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--surface); font-size: 0.75rem; line-height: 1.4; color: var(--ink-3); }
+  @media (min-width: 700px) { .c3-nome { height: 124px; } }
+</style>
+</head>
+<body>
+<header class="c3-topo">
+  <h1 class="c3-titulo">Cinesi<b>Atlas</b> · Corpo 3D</h1>
+</header>
+<main class="c3-palco">
+  <div class="c3-cena" id="cena"></div>
+  <p class="c3-aviso" id="aviso">Montando o corpo</p>
+  <div class="c3-seg c3-vistas" role="group" aria-label="Vista">
+    <button type="button" class="c3-seg__b" data-vista="frente" aria-pressed="true">Frente</button>
+    <button type="button" class="c3-seg__b" data-vista="lado" aria-pressed="false">Lado</button>
+    <button type="button" class="c3-seg__b" data-vista="costas" aria-pressed="false">Costas</button>
+  </div>
+  <div class="c3-seg c3-camadas" role="group" aria-label="Camada">
+    <button type="button" class="c3-seg__b" data-camada="musculos" aria-pressed="true">Músculos</button>
+    <button type="button" class="c3-seg__b" data-camada="profundos" aria-pressed="false">Profundos</button>
+    <button type="button" class="c3-seg__b" data-camada="ossos" aria-pressed="false">Ossos</button>
+  </div>
+  <div class="atl-ctrl" id="zoom" role="group" aria-label="Zoom do corpo"></div>
+</main>
+<footer class="c3-nome">
+  <div class="c3-nome__linha">
+    <div class="c3-nome__quem" aria-live="polite">
+      <span class="c3-nome__rotulo" id="rotulo">Toque em um músculo</span>
+      <span class="c3-nome__texto" id="nome"></span>
+    </div>
+    <button type="button" class="c3-so" id="so" aria-pressed="false" hidden>Só ele</button>
+  </div>
+  <p class="c3-nome__sub" id="sub">Arraste para girar. Dois dedos aproximam e movem.</p>
+</footer>
+<p class="c3-credito">Malhas: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japão, adaptadas.</p>
+
+<noscript><p style="padding:24px">Esta página precisa de JavaScript para funcionar.</p></noscript>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="js/ns.js"></script>
+<script src="js/data/registry.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data/estruturas-cabeca-pescoco-braco.js"></script>
+<script src="js/data/estruturas-ombro.js"></script>
+<script src="js/data/estruturas-tronco.js"></script>
+<script src="js/data/estruturas-quadril.js"></script>
+<script src="js/data/estruturas-coxa.js"></script>
+<script src="js/data/estruturas-perna.js"></script>
+<script src="js/data/ossos-articulacoes.js"></script>
+<script src="js/corpo3d/malhas.js"></script>
+<script src="js/corpo3d/corpo3d.js"></script>
+<script>
+  (function () {
+    var CA = window.CinesiAtlas, $ = function (id) { return document.getElementById(id); };
+    function ficha(id) {
+      var tipos = ['estruturas', 'ossos'], i, f;
+      for (i = 0; i < tipos.length; i++) { try { f = CA.data.get(tipos[i], id); } catch (e) { f = null; } if (f) return f; }
+      return null;
+    }
+    function start() {
+      var c = CA.Corpo3d.create($('cena')), aviso = $('aviso'), dica = $('sub').textContent;
+      CA.data.finalize();
+      if (c.semWebGL) { aviso.textContent = 'Este navegador não conseguiu abrir o 3D. Feche outras abas e abra de novo, ou use a página do corpo em 2D.'; return; }
+      aviso.hidden = true; window.corpo3d = c;
+      function grupo(sel, attr, fn) {
+        var bs = Array.prototype.slice.call(document.querySelectorAll(sel));
+        function marcar(v) { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === v)); }); }
+        bs.forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute(attr); fn(v); marcar(v); }); });
+        return marcar;
+      }
+      var vista = grupo('[data-vista]', 'data-vista', function (v) { c.setVista(v); });
+      grupo('[data-camada]', 'data-camada', function (v) { c.setCamada(v); });
+      c.on('mexer', function () { vista(null); });   // girou com o dedo: já não é nenhuma das três vistas
+      [['plus', 'Aproximar', function () { c.zoom(1.5); }], ['minus', 'Afastar', function () { c.zoom(1 / 1.5); }], ['maximize', 'Corpo inteiro', function () { c.enquadrar(); }]].forEach(function (d) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn'; b.setAttribute('aria-label', d[1]); b.title = d[1];
+        b.appendChild(CA.icon(d[0], { size: 20 })); b.addEventListener('click', d[2]); $('zoom').appendChild(b);
+      });
+      var so = $('so');
+      so.addEventListener('click', function () { c.isolar(!c.estado().so); });
+      c.on('select', function (e) {
+        var f = e.id ? ficha(e.id) : null;
+        $('rotulo').textContent = e.id ? (c.camadaDe(e.id) === 'O' ? 'Osso' : c.camadaDe(e.id) === 'P' ? 'Músculo profundo' : c.camadaDe(e.id) === 'F' ? 'Tecido conectivo' : 'Músculo') : 'Toque em um músculo';
+        $('nome').textContent = e.id ? (f && f.nome) || c.nome(e.id) || e.id.replace(/-/g, ' ') : '';
+        $('sub').textContent = e.id ? (f && (f.funcaoSimples || f.descricao || f.grupo)) || 'Aparece no corpo, mas ainda não tem ficha.' : dica;
+        so.hidden = !e.id || c.camadaDe(e.id) === 'O'; so.setAttribute('aria-pressed', String(!!e.so)); so.textContent = e.so ? 'Ver tudo' : 'Só ele';
+      });
+      var h = location.hash.slice(1); if (h && c.ids.indexOf(h) >= 0) c.select(h);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
+</html>
