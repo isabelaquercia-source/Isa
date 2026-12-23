@@ -11,7 +11,7 @@
   var CA = window.CinesiAtlas, THREE = window.THREE;
   var CAMADAS = { musculos: 'OPSFC', profundos: 'OPC', ossos: 'O' };
   var FORA = { 'bainha-do-reto': true };   // cobre o reto do abdome inteiro: fica fora para o músculo aparecer, como na prancha 2D
-  var AZIMUTE = { frente: 0, lado: -Math.PI / 2, costas: Math.PI };
+  var AZIMUTE = { frente: 0, lado: -Math.PI / 2, costas: Math.PI, diagonal: -0.72 };
 
   var VERT = [
     'attribute vec4 aFib; attribute vec2 aExt;',
@@ -108,7 +108,7 @@
     F: { claro: '#f8f4e8', meio: '#ebe5d3', escuro: '#c9c0a8', fio: '#c2b89d', risco: 0.7 },
     O: { claro: '#fdf9ee', meio: '#f1e9d3', escuro: '#cdc09d', fio: '#b5a888', risco: 0, tendao: '#dfeaea', tendaoSombra: '#a9bdc0' },
     C: { claro: '#fdf4ee', meio: '#f5e5db', escuro: '#cfae9d', fio: '#c9b3a4', risco: 0, tendao: '#c98577', tendaoSombra: '#a3574a' }
-  }; TINTA_DES.P = TINTA_DES.S;
+  }; TINTA_DES.P = TINTA_DES.S; var TINTA_DES_ID = { 'x-rosto': { claro: '#8d5a49', meio: '#7d4c3d', escuro: '#6b3e31', fio: '#6b3e31', risco: 0, tendao: '#7d4c3d', tendaoSombra: '#6b3e31' } };
 
   function rgb(hex) { var c = new THREE.Color(hex); return new THREE.Vector3(c.r, c.g, c.b); }
   var TINTA = {
@@ -163,7 +163,7 @@
     var R = op && op.rig, jun = R ? { D: { value: new Float32Array(R.NJ * 8) }, E: { value: new Float32Array(R.NJ * 8) } } : null, atual = null;
     M.pecas.forEach(function (p) {
       if (FORA[p.id]) return;
-      var g = new THREE.BufferGeometry(), t = des ? TINTA_DES[p.c] : TINTA_ID[p.id] || TINTA[p.c];
+      var g = new THREE.BufferGeometry(), t = des ? TINTA_DES_ID[p.id] || TINTA_DES[p.c] : TINTA_ID[p.id] || TINTA[p.c];
       g.setAttribute('position', new THREE.BufferAttribute(com4(Int16Array, buf, p.p, p.v), 4));
       g.setAttribute('normal', new THREE.BufferAttribute(com4(Int8Array, buf, p.n, p.v), 4, true));
       g.setAttribute('aFib', new THREE.BufferAttribute(com4(Int16Array, buf, p.f, p.v), 4));
@@ -181,15 +181,15 @@
         }, 1)
       }), matE = mat;
       if (R) matE = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: mat.fragmentShader, side: mat.side, extensions: { derivatives: true }, defines: { RIG: R.NJ * 2 }, uniforms: comRig(Object.assign({}, mat.uniforms), -1) });   // mesmo material, juntas do outro lado
-      var par = [1, -1].map(function (s) {
+      var numero = 0, par = [1, -1].map(function (s) {
         var m = new THREE.Mesh(g, s > 0 ? mat : matE); if (R) m.frustumCulled = false; m.scale.set(s / M.escala, 1 / M.escala, 1 / M.escala); m.userData.id = p.id; m.matrixAutoUpdate = false; m.updateMatrix();
         corpo.add(m); malhas.push(m);
-        var num = p.c === 'S' || p.c === 'P' ? malhas.length : malhas.length - (s < 0 ? 1 : 0); porCor[num] = p.id;
+        var num = p.c === 'S' || p.c === 'P' ? malhas.length : malhas.length - (s < 0 ? 1 : 0); if (p.id === 'x-rosto' && pecas['x-pele'] && des) num = pecas['x-pele'].num; else porCor[num] = p.id; numero = num;   // o traço do rosto conta como pele: não ganha contorno próprio nem atrapalha o toque
         if (des) m.userData.trocas = [m.material, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG_ID, side: mat.side, blending: THREE.NoBlending, defines: R ? { RIG: R.NJ * 2 } : {}, uniforms: comRig({
           uFibra: { value: 1 }, uId: { value: num }, uClasse: { value: { S: 30, P: 30, O: 20 }[p.c] || 10 }, uPerto: uPerto, uLonge: uLonge }, s) })];
         return m;
       });
-      var peca = { id: p.id, camada: p.c, so: p.so || null, nome: p.nome || null, par: par, mat: mat, matE: matE, geo: g };
+      var peca = { id: p.id, camada: p.c, so: p.so || null, nome: p.nome || null, par: par, num: numero, mat: mat, matE: matE, geo: g };
       lista.push(peca); if (!pecas[p.id] || pecas[p.id].so) pecas[p.id] = peca;
     });
 

@@ -54,8 +54,8 @@
     l[J.lombar] = lado(balanco([flex * 0.5, giro * 0.25, incl * 0.5]), s); l[J.torax] = lado(balanco([flex * 0.5, giro * 0.75, incl * 0.5]), s);
     l[J.pescoco] = lado(balanco([pf * 0.55, pg * 0.45, pl * 0.6]), s); l[J.cabeca] = lado(balanco([pf * 0.45, pg * 0.55, pl * 0.4]), s);
   }
-  function braco(l, flex, abd, giro, cot, prono, punho, fecha) {
-    var v = [-flex, 0, -abd], total = qm(balanco(v), gira(EIXO_BRACO, giro)), el = tam([Math.max(0, flex), 0, abd]), esca = Math.max(0, el - 30) / 3; esca = esca * esca / (esca + 4);
+  function braco(l, flex, abd, giro, cot, prono, punho, fecha, junta) {   // junta = fecha o braço para o meio antes de subir (em repouso ele já nasce aberto uns 15 graus)
+    var v = [-flex, 0, -abd], total = qm(balanco(v), qm(gira([0, 0, 1], junta || 0), gira(EIXO_BRACO, giro))), el = tam([Math.max(0, flex), 0, abd]), esca = Math.max(0, el - 30) / 3.6; esca = esca * esca / (esca + 4);
     l[J.clavicula] = gira(ESCAPULA, esca * 0.45); l[J.escapula] = gira(ESCAPULA, esca * 0.55); l[J.braco] = qm(gira(ESCAPULA, -esca), total);
     l[J.antebraco] = gira(DOBRA_COTOVELO, cot); l[J.giro] = gira(EIXO_GIRO, -prono); l[J.mao] = gira([-1, 0, 0], punho); l[J.dedos] = gira(DOBRA_DEDOS, fecha); l[J.falanges] = gira(DOBRA_DEDOS, fecha * 1.15);
   }
@@ -63,7 +63,7 @@
     var e = { D: [], E: [], raiz: { q: I, t: [0, 0, 0] } };
     ['D', 'E'].forEach(function (s) {
       var l = e[s], g = function (k) { return p[k + '.' + s] || 0; }; l[J.pelve] = I; tronco(l, s, p['tronco.flex'] || 0, p['tronco.giro'] || 0, p['tronco.lado'] || 0, p['pescoco.flex'] || 0, p['pescoco.giro'] || 0, p['pescoco.lado'] || 0);
-      braco(l, g('ombro.flex'), g('ombro.abd'), g('ombro.giro'), g('cotovelo.flex'), g('cotovelo.prono'), g('mao.punho'), g('mao.fecha'));
+      braco(l, g('ombro.flex'), g('ombro.abd'), g('ombro.giro'), g('cotovelo.flex'), g('cotovelo.prono'), g('mao.punho'), g('mao.fecha'), 13 * sm(5, 70, g('ombro.flex')) * (1 - sm(0, 60, g('ombro.abd'))));
       l[J.coxa] = qm(balanco([-g('quadril.flex'), 0, -g('quadril.abd')]), gira(EIXO_COXA, g('quadril.giro'))); l[J.perna] = gira([1, 0, 0], g('joelho.flex')); l[J.pe] = gira([-1, 0, 0], g('tornozelo.flex')); l[J.ponta] = gira([-1, 0, 0], Math.max(0, -g('tornozelo.flex')));   // na ponta do pé os dedos continuam apoiados no chão
       l[J.patela] = gira([1, 0, 0], g('joelho.flex') * PATELA);
     });
@@ -93,7 +93,7 @@
 
   /* ---------- agachamento: s = 0 (em pé, pronto) a 1 (coxa na horizontal). Pés fixos no chão; o tronco inclina o quanto for preciso
      para o centro de massa ficar sobre o meio do pé (é isso que decide a inclinação, não um número escolhido) ---------- */
-  var AG = { coxa: 88, canela: 31, fora: 14, tornozelo: 84 }, H0 = JUNTAS[J.coxa][2], K0 = JUNTAS[J.perna][2], A0 = JUNTAS[J.pe][2], L1 = tam(sub(K0, H0)), L2 = tam(sub(A0, K0)), zPe = JUNTAS[J.pe][2][2] + 42, zPronto = null;
+  var AG = { coxa: 86, canela: 28, fora: 27, tornozelo: 126 }, H0 = JUNTAS[J.coxa][2], K0 = JUNTAS[J.perna][2], A0 = JUNTAS[J.pe][2], L1 = tam(sub(K0, H0)), L2 = tam(sub(A0, K0)), zPe = JUNTAS[J.pe][2][2] + 42, zPronto = null;
   var B1 = qi(base(sub(K0, H0), [1, 0, 0])), B2 = qi(base(sub(A0, K0), [1, 0, 0]));
   function comTronco(s, incl) {
     var T = AG.coxa * s * G, S = AG.canela * s * G, A = [-AG.tornozelo * U, A0[1], A0[2]], dx = A[0] - H0[0], dz = (L2 * Math.sin(S) - L1 * Math.sin(T)) * Math.cos(AG.fora * G), dy = L1 * Math.cos(T) + L2 * Math.cos(S), max = 0.9985 * (L1 + L2);
@@ -101,7 +101,7 @@
     var e = { D: [], E: [], raiz: { q: qp, t: sub([0, H[1], H[2]], qv(qp, [0, H0[1], H0[2]])) } }, d = sub(A, H), n = tam(d), u = uni(d), a = (L1 * L1 - L2 * L2 + n * n) / (2 * n), h = Math.sqrt(Math.max(0, L1 * L1 - a * a)), f = [-Math.sin(AG.fora * G), 0, Math.cos(AG.fora * G)], fr = uni(sub(f, vez(u, esc(f, u)))), K = som(H, som(vez(u, a), vez(fr, h))), dobra = cruz(fr, u);
     var q1 = qm(base(sub(K, H), dobra), B1), q2 = qm(base(sub(A, K), dobra), B2), qf = gira([0, 1, 0], -AG.fora);
     ['D', 'E'].forEach(function (l) {
-      var o = e[l]; o[J.pelve] = I; tronco(o, l, -incl * 0.12, 0, 0, -incl * 0.62, 0, 0); braco(o, 86 * s + incl * 0.88, 0, 0, 6 * s, 80 * s, 0, 8 * s);
+      var o = e[l]; o[J.pelve] = I; tronco(o, l, -incl * 0.12, 0, 0, -incl * 0.62, 0, 0); braco(o, 82 * s + incl * 0.9, 0, 0, 8 + 4 * s, 65 + 65 * s, 0, 12, 13 * Math.min(1, s * 2.5));
       o[J.coxa] = qm(qi(qp), q1); o[J.perna] = qm(qi(q1), q2); o[J.pe] = qm(qi(q2), qf); o[J.ponta] = I; o[J.patela] = mistQ(I, o[J.perna], PATELA);
     });
     e.medidas = { quadril: Math.round(Math.acos(Math.max(-1, Math.min(1, esc(uni(sub(K, H)), qv(qp, EIXO_COXA))))) / G), joelho: Math.round(Math.acos(Math.max(-1, Math.min(1, esc(uni(sub(K, H)), uni(sub(A, K)))))) / G), tornozelo: Math.round(Math.atan2(K[2] - A[2], K[1] - A[1]) / G), tronco: Math.round(incl) };
@@ -122,14 +122,14 @@
   var DIV_Y = [240, 262, 300, 340, 376, 420, 470, 510, 560, 620, 900], DIV_X = [156, 152, 143, 133, 124, 125, 127, 128, 133, 145, 150];
   function campo(X, y, z, w) {
     var i; for (i = 0; i < NJ; i++) w[i] = 0; X = Math.abs(X);
-    var tras = sm(8, -22, z), xd = lin(y, DIV_Y, DIV_X), wb = y < 235 ? 0 : rampa(-34, 34, X - xd) * sm(238, 262, y); if (y > 370) { var k = 1 - rampa(0, X > xd ? 52 : 84, y - 370); wb = (X > xd ? 1 : 0) * (1 - k) + wb * k; }
+    var tras = sm(8, -22, z), xd = lin(y, DIV_Y, DIV_X), wb = y < 235 ? 0 : rampa(-40, 22, X - xd) * sm(238, 262, y); if (y > 370) { var k = 1 - rampa(0, X > xd ? 46 : 64, y - 370); wb = (X > xd ? 1 : 0) * (1 - k) + wb * k; }
     if (wb > 0) {
       var sE = (X - 184) * 0.24 + (y - 505) * 0.97, wE = sm(-32, 30, sE), wG = teto((sE - 14) / 150, 0, 1), wM = sm(-15, 15, (X - 217) * 0.17 + (y - 697) * 0.985), dedao = X > 257.5 + (y - 757) * 0.1, wD = dedao ? 0 : sm(-8, 8, y - 756 - (X - 225) * 0.05), wF = dedao ? 0 : sm(-6, 6, y - 782 - (X - 201) * 0.13);
       w[J.braco] = wb * (1 - wE); w[J.antebraco] = wb * wE * (1 - wG); w[J.giro] = wb * wE * wG * (1 - wM); w[J.mao] = wb * wM * (1 - wD); w[J.dedos] = wb * wM * wD * (1 - wF); w[J.falanges] = wb * wM * wD * wF;
     }
     var r = 1 - wb; if (r <= 0) return w;
     /* cintura escapular: na frente e em cima acompanha a clavícula; atrás e na lateral, a escápula (é ela que leva a axila junto quando o braço sobe) */
-    var cint = sm(15, 105, X) * (1 - sm(385, 520, y)) * sm(228, 264, y), atr = Math.max(sm(25, -15, z), sm(300, 352, y)); w[J.escapula] = r * cint * atr; w[J.clavicula] = r * cint * (1 - atr); r *= 1 - cint;
+    var cint = sm(15, 105, X) * sm(228, 264, y) * (1 - sm(300, 440, y) * (0.55 + 0.45 * sm(-20, 10, z))) * (1 - sm(400, 500, y)), atr = Math.max(sm(25, -15, z), sm(300, 352, y)); w[J.escapula] = r * cint * atr; w[J.clavicula] = r * cint * (1 - atr); r *= 1 - cint;
     var larg = 40 + 46 * tras, ref = lin(X, [0, 16, 57, 84, 112], [738, 715, 676, 655, 650]) + 14 * tras, wC = rampa(-larg, larg, y - ref) * rampa(0, 24, X + Math.max(0, y - 722) * 0.75);
     if (wC > 0) {
       var wK = sm(-(52 - 12 * tras), 52 - 12 * tras, y - 968), wA = sm(-24, 24, y - 1288 + teto(z - 20, 0, 60) * 0.5), wT = y > 1300 ? sm(-9, 9, z - 83 + (X - 50) * 0.5) : 0;
@@ -166,5 +166,5 @@
     var n = Math.sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2] + r[3] * r[3]); r = r.map(function (x) { return x / n; }); d = d.map(function (x) { return x / n; });
     return som(qv(r, p), vez(som(sub(vez([d[0], d[1], d[2]], r[3]), vez([r[0], r[1], r[2]], d[3])), cruz(r, d)), 2));
   }
-  CA.nossoRig = { juntas: JUNTAS, J: J, NJ: NJ, chao: CHAO, movimentos: MOVIMENTOS, neutra: neutra, livre: livre, agachar: agachar, mistura: mistura, globais: globais, duplos: duplos, centro: centro, campo: campo, pesos: pesos, pele: pele, leva: leva, sola: SOLA };
+  CA.nossoRig = { agacha: AG, juntas: JUNTAS, J: J, NJ: NJ, chao: CHAO, movimentos: MOVIMENTOS, neutra: neutra, livre: livre, agachar: agachar, mistura: mistura, globais: globais, duplos: duplos, centro: centro, campo: campo, pesos: pesos, pele: pele, leva: leva, sola: SOLA };
 })(typeof window !== 'undefined' ? window : globalThis);

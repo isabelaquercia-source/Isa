@@ -214,7 +214,8 @@
       $('mover').addEventListener('click', function () {
         var abre = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(abre)); $('junta').hidden = !abre; $('painel-nome').hidden = abre; document.querySelector('.c3-palco').toggleAttribute('data-movendo', abre); etiquetar();
         if (!abre) { parar(); return; }                                                  // fecha e deixa o corpo na pose, para tocar nos músculos
-        montar(); if (qual === AGACHA && !fundo) c.irPara(R.agachar(0), 0.5, function () { if (!calmo && qual === AGACHA && $('mover').getAttribute('aria-pressed') === 'true') tocar(); });
+        montar(); if (c.camera().az * c.camera().az < 0.01) { c.setVista('diagonal'); vista(null); }   // de frente o agachamento some na profundidade: abre na diagonal
+        if (qual === AGACHA && !fundo) c.irPara(R.agachar(0), 0.5, function () { if (!calmo && qual === AGACHA && $('mover').getAttribute('aria-pressed') === 'true') tocar(); });
       });
       icone();
       var h = location.hash.slice(1); if (h && c.ids.indexOf(h) >= 0) c.select(h);
